@@ -75,7 +75,7 @@ $data = [
 ];
 
 // Mismo criterio que demo.js: más de un profesional y con intención de empezar
-// pasa a demo 1:1; el resto va directo a la prueba de 30 días guiada.
+// pasa a demo 1:1; el resto va directo a la prueba de 15 días guiada.
 $ruta = ($data['profesionales'] !== '' && $data['profesionales'] !== '1' && $data['cuando'] !== 'mirando')
     ? 'demo'
     : 'prueba';
