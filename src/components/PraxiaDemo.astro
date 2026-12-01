@@ -1,0 +1,151 @@
+---
+// PraxIA en tres usos (la demo del sitio anterior, en el estilo nuevo).
+// Pestañas accesibles: flechas para moverse, una sola en el orden de tabulación.
+const pestanas = [
+  { id: 'evolucion', label: 'Evolución' },
+  { id: 'preconsulta', label: 'Pre-consulta' },
+  { id: 'presupuesto', label: 'Presupuesto' },
+];
+---
+<div class="piece praxia">
+  <div class="tabs" role="tablist" aria-label="Qué hace PraxIA">
+    {pestanas.map((p, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${p.id}`}
+        aria-controls={`panel-${p.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+      >
+        {p.label}
+      </button>
+    ))}
+  </div>
+
+  <div role="tabpanel" id="panel-evolucion" aria-labelledby="tab-evolucion">
+    <p class="rot">Lo que escribió la odontóloga · Gómez, Lucía</p>
+    <p class="entrada">36 cond 2da ses. anest artic 4% 1 tubo. instrum + irrig hipoclorito, medicac hidróxido ca. refiere menos dolor q la vez pasada. prox: obturación conductos y ver 19</p>
+    <p class="rot ia">✦ Borrador de PraxIA · revisalo antes de guardar</p>
+    <p class="salida">
+      Segunda sesión del tratamiento de conducto en 36, con anestesia de articaína al 4 % (1 tubo).
+      Instrumentación e irrigación con hipoclorito de sodio; medicación intraconducto con hidróxido de calcio.
+      Refiere menos dolor que en la sesión anterior. Próximo paso: obturación de conductos y <mark>control de 19</mark>.
+    </p>
+    <span class="typed bad">Revisá “19”: no es una pieza en notación FDI. PraxIA no lo corrige sola.</span>
+  </div>
+
+  <div role="tabpanel" id="panel-preconsulta" aria-labelledby="tab-preconsulta" hidden>
+    <p class="rot">Turno de hoy · 9:30 · Gómez, Lucía · Conducto 36, 3.ª sesión</p>
+    <p class="rot ia">✦ Nota pre-consulta</p>
+    <ul class="salida nota">
+      <li>Conducto 36, 3.ª sesión: hoy toca la obturación.</li>
+      <li><strong>Alergia a la penicilina.</strong> Sin medicación registrada.</li>
+      <li>Última vez: instrumentación y medicación con hidróxido de calcio; refirió menos dolor.</li>
+      <li>Pendiente del presupuesto: obturación compuesta en 16.</li>
+    </ul>
+  </div>
+
+  <div role="tabpanel" id="panel-presupuesto" aria-labelledby="tab-presupuesto" hidden>
+    <table class="tabla num">
+      <tbody>
+        <tr><td>Consulta y diagnóstico</td><td>$ 25.000</td></tr>
+        <tr><td>Obturación compuesta · 16</td><td>$ 68.000</td></tr>
+        <tr><td>Tratamiento de conducto · 36</td><td>$ 210.000</td></tr>
+      </tbody>
+    </table>
+    <p class="rot ia">✦ Mensaje para Lucía · lo revisás y lo mandás por WhatsApp</p>
+    <p class="salida">
+      Hola Lucía, te cuento en palabras simples lo que vamos a hacer. Primero, una consulta para revisar todo.
+      Después arreglamos la muela 16 con una obturación del color del diente. En la 36 hacemos un tratamiento de
+      conducto, que limpia el interior del diente para conservarlo y que deje de doler. En total son $ 303.000.
+    </p>
+  </div>
+
+  <p class="aclara">Ejemplo con datos inventados. En la app, cada uso consume uno de los usos del mes.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.praxia [role="tablist"]').forEach((lista) => {
+    const tabs = [...lista.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const elegir = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        if (panel) panel.hidden = !activa;
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => elegir(tab));
+      tab.addEventListener('keydown', (e) => {
+        const paso = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!paso) return;
+        const sig = tabs[(i + paso + tabs.length) % tabs.length];
+        sig.focus();
+        elegir(sig);
+      });
+    });
+  });
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  [role='tab'] {
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font: 600 15px/1 Outfit, system-ui, sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  [role='tab'][aria-selected='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--spark);
+  }
+  .rot {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .rot.ia {
+    margin-top: 16px;
+    font-weight: 600;
+    color: var(--spark-text);
+  }
+  .entrada {
+    margin-top: 6px;
+    color: var(--graphite);
+    font-style: italic;
+  }
+  .salida {
+    margin-top: 6px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--spark);
+    background: rgba(46, 142, 168, 0.08);
+    border-radius: 2px;
+  }
+  .nota {
+    display: grid;
+    gap: 6px;
+  }
+  mark {
+    background: rgba(192, 90, 62, 0.18);
+    color: inherit;
+  }
+  .praxia .typed {
+    margin-top: 12px;
+    white-space: normal;
+  }
+  .aclara {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

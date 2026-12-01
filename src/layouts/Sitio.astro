@@ -12,13 +12,12 @@ interface Props {
 }
 const { title, description, inicio = false } = Astro.props;
 
-// Fase 5: Precios y Seguridad pasan a precios.html y seguridad.html.
 const enInicio = (ancla: string) => (inicio ? ancla : `index.html${ancla}`);
 const nav = [
   { href: enInicio('#como-funciona'), label: 'Cómo funciona' },
   { href: 'especialidades.html', label: 'Especialidades' },
-  { href: enInicio('#precios'), label: 'Precios' },
-  { href: enInicio('#seguridad'), label: 'Seguridad' },
+  { href: 'precios.html', label: 'Precios' },
+  { href: 'seguridad.html', label: 'Seguridad e IA' },
 ];
 ---
 <!doctype html>
