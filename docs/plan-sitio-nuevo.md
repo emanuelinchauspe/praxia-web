@@ -45,6 +45,8 @@ PraxIA no va en el hero: ahí lo hace ver como un SaaS más "con IA"; en el mome
 
 ## Piezas de UI recreada (componentes Astro)
 
+**Cambio del 01/12/2026:** después de construir las fases 3 a 5 y de la auditoría, el producto pasa a mostrarse con capturas reales (ver "Captura real" en `DESIGN.md`). Siguen recreados solo la calculadora, el WhatsApp del paciente, el odontograma táctil y los ejemplos de PraxIA. La lista de abajo queda como registro.
+
 Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion`:
 
 - Agenda semanal con varios profesionales y sala de espera.

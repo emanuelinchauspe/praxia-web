@@ -1,0 +1,138 @@
+---
+// Odontograma de pocas piezas: cada cara pasa de sin marcar a "a realizar"
+// (celeste) y a "realizado" (ladrillo), como en la app.
+const caras = [
+  { id: 'v', nombre: 'vestibular', d: 'M0 0H60L42 18H18Z' },
+  { id: 'm', nombre: 'mesial', d: 'M60 0V60L42 42V18Z' },
+  { id: 'l', nombre: 'lingual', d: 'M0 60H60L42 42H18Z' },
+  { id: 'd', nombre: 'distal', d: 'M0 0L18 18V42L0 60Z' },
+  { id: 'o', nombre: 'oclusal', d: 'M18 18H42V42H18Z' },
+];
+const piezas = [
+  { n: 34, marcas: {} as Record<string, string> },
+  { n: 35, marcas: { o: 'realizado' } },
+  { n: 36, marcas: { o: 'a-realizar', m: 'a-realizar' } },
+  { n: 37, marcas: { d: 'realizado' } },
+];
+const etiqueta = { '': 'sin marcar', 'a-realizar': 'a realizar', realizado: 'realizado' } as const;
+---
+<div class="odonto">
+  <div class="piezas">
+    {piezas.map((p) => (
+      <div class="pieza">
+        <svg viewBox="-2 -2 64 64" role="group" aria-label={`Pieza ${p.n}`}>
+          {caras.map((c) => {
+            const estado = (p.marcas[c.id] ?? '') as keyof typeof etiqueta;
+            return (
+              <path
+                d={c.d}
+                class="cara"
+                data-estado={estado}
+                data-nombre={`Pieza ${p.n}, cara ${c.nombre}`}
+                role="button"
+                tabindex="0"
+                aria-label={`Pieza ${p.n}, cara ${c.nombre}: ${etiqueta[estado]}`}
+              />
+            );
+          })}
+        </svg>
+        <span class="n num">{p.n}</span>
+      </div>
+    ))}
+  </div>
+  <p class="ley">
+    <span><i class="a"></i>A realizar</span>
+    <span><i class="r"></i>Realizado</span>
+    <span class="toca">Tocá una cara para marcarla</span>
+  </p>
+</div>
+
+<script>
+  const orden = ['', 'a-realizar', 'realizado'];
+  const texto: Record<string, string> = { '': 'sin marcar', 'a-realizar': 'a realizar', realizado: 'realizado' };
+  document.querySelectorAll<SVGPathElement>('.odonto .cara').forEach((cara) => {
+    const avanzar = () => {
+      const actual = cara.dataset.estado ?? '';
+      const sig = orden[(orden.indexOf(actual) + 1) % orden.length];
+      cara.dataset.estado = sig;
+      cara.setAttribute('aria-label', `${cara.dataset.nombre}: ${texto[sig]}`);
+    };
+    cara.addEventListener('click', avanzar);
+    cara.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        avanzar();
+      }
+    });
+  });
+</script>
+
+<style>
+  .piezas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 76px));
+    gap: 14px;
+  }
+  .pieza svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .cara {
+    fill: var(--bone);
+    stroke: var(--graphite);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.15s;
+  }
+  .cara:hover {
+    fill: rgba(46, 142, 168, 0.18);
+  }
+  .cara[data-estado='a-realizar'] {
+    fill: var(--spark);
+  }
+  .cara[data-estado='realizado'] {
+    fill: var(--danger);
+  }
+  .cara:focus-visible {
+    outline: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .n {
+    display: block;
+    margin-top: 6px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .ley {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ley i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .ley .a {
+    background: var(--spark);
+  }
+  .ley .r {
+    background: var(--danger);
+  }
+  .toca {
+    display: none;
+  }
+  :global(.js) .toca {
+    display: inline;
+  }
+</style>

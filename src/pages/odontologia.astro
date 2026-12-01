@@ -1,0 +1,130 @@
+---
+// Odontología (fase 4 del plan en docs/plan-sitio-nuevo.md). Pantallas reales
+// de Odonto Demo (scripts/capturas.mjs); la cabecera conserva el odontograma
+// que se marca al tocarlo.
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Funcion from '../components/Funcion.astro';
+import Odontograma from '../components/Odontograma.astro';
+import Captura from '../components/Captura.astro';
+import Cierre from '../components/Cierre.astro';
+
+const tambien = [
+  'Aranceles por obra social: importás la planilla y, al cargar la prestación, Praxia propone cuánto paga la obra social según el plan.',
+  'Cobros en pesos y en dólares, separados en la caja y en las liquidaciones.',
+  'Ficha de ATM y seguimiento de ortodoncia, dentro de la misma historia clínica.',
+  'Fotos y radiografías en la ficha, con carga de varias a la vez y versiones.',
+  'Consentimientos que el paciente firma a distancia, con el logo de tu clínica.',
+  'Dictado del odontograma y del periodontograma con PraxIA.',
+];
+---
+<Sitio
+  title="Software para consultorios odontológicos — Praxia"
+  description="Odontograma con dentición mixta, periodontograma, presupuesto por pieza y en cuotas, laboratorio y aranceles por obra social, sobre la agenda, la historia clínica y la caja de Praxia."
+>
+  <Cabecera
+    titulo="El consultorio odontológico, <em>de la pieza a la caja</em>."
+    bajada="Odontograma, periodontograma, presupuesto por pieza y laboratorio, sobre la misma agenda, historia clínica y caja que usa toda la clínica."
+  >
+    <div class="piece" slot="pieza"><Odontograma /></div>
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="odo-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="odo-titulo">Lo que el sillón necesita, sin otra planilla al lado.</h2>
+      </div>
+      <ol class="funciones">
+        <Funcion titulo="Odontograma por pieza y por cara, también en dentición mixta" id="odontograma">
+          <p>
+            Rojo lo realizado y azul lo que hay que hacer, con herramientas para marcar varias piezas seguidas. Cada
+            cambio guarda una versión, así se ve cómo estaba la boca en cada consulta.
+          </p>
+          <p>
+            Para chicos, la ficha mixta muestra permanentes y de leche. Cuando erupciona una permanente, Praxia
+            sugiere marcar ausente la de leche que reemplaza.
+          </p>
+          <Captura
+            slot="pieza"
+            id="odontograma"
+            recorte={0.95}
+            alt="Odontograma en Praxia: versión actual editable, dentición permanente, mixta o temporaria, herramientas de caras y piezas, y la ficha dental con piezas marcadas en rojo y azul."
+          />
+        </Funcion>
+
+        <Funcion titulo="Periodontograma con controles comparados" id="periodontograma">
+          <p>
+            Profundidad de sondaje, nivel de inserción, sangrado y movilidad por sitio, cargados con el teclado o
+            dictados. Cada control se compara con el anterior: qué bolsas se redujeron y cuánto.
+          </p>
+          <p>El informe sale en PDF para el paciente.</p>
+          <Captura
+            slot="pieza"
+            id="periodontograma"
+            recorte={1.1}
+            alt="Periodontograma en Praxia: resumen del control, comparación con el control anterior con las bolsas que se redujeron, y la grilla del maxilar superior."
+          />
+        </Funcion>
+
+        <Funcion titulo="Presupuesto por pieza, por fases y en cuotas" id="presupuesto">
+          <p>
+            Cada prestación con su pieza y lo urgente en la primera fase. El paciente lo firma y, si lo financia,
+            Praxia lleva la cuenta de cada cuota: cuál pagó, cuál vence y cuál falta.
+          </p>
+          <Captura
+            slot="pieza"
+            id="cuotas"
+            recorte={0.55}
+            alt="Cuotas en la caja de Praxia: cada cuota de un presupuesto financiado con su monto, vencimiento, estado y el botón Cobrar."
+          />
+        </Funcion>
+
+        <Funcion titulo="Laboratorio: que la corona llegue antes que el paciente" id="laboratorio">
+          <p>
+            Cada trabajo con su laboratorio, fecha de envío y de vuelta, turno de colocación y costo. Si el paciente
+            tiene turno y el trabajo todavía no volvió, la agenda y el Inicio avisan antes.
+          </p>
+          <p>Lo que se le paga al laboratorio sale de la caja como gasto, y al paciente le avisás por WhatsApp cuando llega.</p>
+          <Captura
+            slot="pieza"
+            id="laboratorio"
+            recorte={0.42}
+            alt="Laboratorio en Praxia: trabajos pendientes, para revisar y entregados, con paciente, trabajo, laboratorio, fechas, turno, estado y costo pagado."
+          />
+        </Funcion>
+      </ol>
+
+      <div class="tambien">
+        <h2>Y además</h2>
+        <ul>
+          {tambien.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="Mostranos tu consultorio."
+    bajada="En la demo cargamos un odontograma, un presupuesto y un trabajo de laboratorio con tus prestaciones. Después, 15 días gratis con tus pacientes ya migrados."
+  />
+</Sitio>
+
+<style>
+  .tambien {
+    margin-top: clamp(64px, 9vw, 112px);
+    max-width: 760px;
+  }
+  .tambien h2 {
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+  .tambien ul {
+    margin-top: 18px;
+  }
+  .tambien li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tambien li:first-child {
+    border-top: 1px solid var(--rule);
+  }
+</style>

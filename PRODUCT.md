@@ -43,7 +43,7 @@ Odontología: odontograma (dentición mixta), periodontograma, ATM, ortodoncia, 
 Kinesiología: tratamientos FKT con sesiones numeradas, evolución por sesión, cupo por horario.
 Módulos opcionales: Stock, Entrenamiento (rutinas + portal del alumno).
 
-Precios: Esencial USD 29, Profesional USD 59, Integral USD 129 por mes; anual con 2 meses sin cargo; precio fundador hasta nov-2027; prueba de 15 días sin tarjeta. Se cobra en pesos al oficial del BNA.
+Precios: Esencial USD 29, Profesional USD 59, Integral USD 129 por mes; anual con 2 meses sin cargo; las clínicas que ya pagaban conservan su precio hasta nov-2027 (bonificación "precio fundador", no es oferta pública); prueba de 15 días sin tarjeta. Se cobra en pesos al oficial del BNA.
 
 Todo lo que el sitio afirme tiene que existir en la app. Ante la duda, se pregunta.
 
