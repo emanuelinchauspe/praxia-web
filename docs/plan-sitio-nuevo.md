@@ -22,7 +22,7 @@ Los anclas viejas (`/#precios`, `/#seguridad`, `/#praxia`) redirigen a las pági
 
 ## Inicio, sección por sección
 
-1. **Promesa.** Titular sobre el resultado para el dueño (turnos, cobros y liquidaciones en orden), sin nombrar especialidades, CTA "Pedí una demo" y "Probalo 15 días". A la derecha, la agenda de la clínica recreada en HTML con varios profesionales y la sala de espera moviéndose.
+1. **Promesa.** Titular sobre el resultado para el dueño (turnos, cobros y liquidaciones en orden), sin nombrar especialidades. CTA principal "Pedí una demo" (formulario de `demo.html`) con la línea "Después, 15 días gratis sin tarjeta. Migramos tus pacientes."; secundario "Mirá cómo funciona" (baja a "Un día en la clínica" o abre el video de 30 s). "Probalo 15 días" vuelve como botón propio solo cuando exista el alta automática: hoy la prueba arranca después de la demo, al crear la clínica. A la derecha, la agenda de la clínica recreada en HTML con varios profesionales y la sala de espera moviéndose.
 2. **Lo que hoy se pierde.** Tres situaciones del dueño con su costo concreto (el turno que no vino, la liquidación a mano, la ficha que no aparece), cada una con su respuesta en Praxia al lado. Sin íconos ni tarjetas.
 3. **Un día en la clínica.** Recorrido en 5 momentos (recepción → recordatorio → consulta → cobro → fin de mes), cada uno con su pieza de UI recreada. En el celular, en vertical; en la computadora, con desplazamiento.
 4. **Tu especialidad.** El núcleo sirve a cualquier especialidad; odontología y kinesiología aparecen como los módulos más completos (odontograma, sesiones FKT), junto a otras especialidades que ya trabajan con el núcleo. Link a Especialidades.
@@ -31,6 +31,17 @@ Los anclas viejas (`/#precios`, `/#seguridad`, `/#praxia`) redirigen a las pági
 7. **Precio en una línea.** "Pagás por quien atiende, la recepción va sin cargo. Desde USD 29." Link a Precios.
 8. **Confianza.** Seguridad y PraxIA en un bloque corto, link a la página.
 9. **Cierre.** CTA de demo.
+
+## Funciones: qué va dónde
+
+Decidido el 01/12/2026. Regla: arriba, el dolor diario del dueño de cualquier especialidad; abajo, lo que le importa a quien ya está decidiendo.
+
+1. **Hero.** Solo cuatro: agenda de varios profesionales, WhatsApp que confirma solo, cobros y caja, liquidación de fin de mes ya hecha. Debajo del CTA, las razones para cambiarse: migración, 15 días gratis, recepción sin cargo.
+2. **Un día en la clínica.** Una función por momento: turno (agenda, sala de espera) → recordatorio automático por WhatsApp → consulta (historia clínica, evoluciones, dictado con PraxIA) → presupuesto por fases con firma → cobro (caja, obra social, cuotas) → fin de mes (liquidación por profesional).
+3. **Especialidades.** Odontología: odontograma con dentición mixta, periodontograma, presupuesto por pieza, laboratorio. Kinesiología: tratamientos FKT (sesiones numeradas, cambio de días, ausentes, cierre), área física, Entrenamiento. En el Inicio, una pieza de cada una como gancho.
+4. **Precios, Seguridad o detalle.** Permisos por rol, auditoría, 2FA, aislamiento, backups, analítica, Stock, pesos y dólares, cuotas, feriados, ausencias de profesionales, reprogramación masiva, identidad de la clínica, soporte con tickets.
+
+PraxIA no va en el hero: ahí lo hace ver como un SaaS más "con IA"; en el momento de la consulta se ve el tiempo que ahorra.
 
 ## Piezas de UI recreada (componentes Astro)
 
@@ -47,7 +58,7 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Fases (un PR cada una)
 
 0. **Producto y plan.** `PRODUCT.md` y este documento. Hecho.
-1. **Dirección visual.** Dos tiradas descartadas. Punto de partida: la agenda de turnos en papel (columnas por profesional, lo escrito a mano pasando a Praxia), todavía sin convencer del todo; explorar variantes antes de fijarla en `DESIGN.md`. Bocetos en `.impeccable/mocks/decision/model-pick.html`.
+1. **Dirección visual.** Dos tiradas descartadas. Punto de partida: la agenda de turnos en papel (columnas por profesional, lo escrito a mano pasando a Praxia), todavía sin convencer del todo; explorar variantes antes de fijarla en `DESIGN.md`. Bocetos en `.impeccable/mocks/decision/model-pick.html`; versión con la paleta de Praxia (tinta, hueso, celeste, verde, ladrillo; Outfit + Kalam para lo escrito a mano) en `agenda-praxia.html`, aprobada como rumbo el 01/12.
 2. **Base en Astro.** Migrar las páginas actuales 1:1, deploy subiendo `dist/`, `lead.php` en `public/`, CI de chequeo adaptado. Riesgo: el FTP borra lo que había subido y ya no está; revisar qué archivos del servidor no están en git (video de 30 s, `praxia-lead-config.php`) antes del primer deploy.
 3. **Inicio nuevo** con las piezas de UI.
 4. **Odontología y Kinesiología.**
