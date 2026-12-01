@@ -1,750 +1,371 @@
-<!doctype html>
-<html lang="es-AR">
-<head>
-  <!-- Mejora progresiva: el contenido ".reveal" es visible por defecto (ver
-       style.css). Solo si este script corre agregamos la clase "js", que
-       recién ahí habilita la animación de aparición vía IntersectionObserver
-       (main.js). Así, sin JS (o si tarda/falla) el sitio se ve completo
-       igual — nunca depende de JS para mostrar contenido, solo para animarlo. -->
-  <script is:inline>
-    document.documentElement.classList.add('js');
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Praxia — Gestión para consultorios de odontología y kinesiología</title>
-  <meta
-    name="description"
-    content="Praxia es el sistema de gestión para consultorios en Argentina: un núcleo común de agenda, historia clínica, presupuestos y caja, y un módulo propio para cada especialidad, odontología y kinesiología."
-  />
-  <meta name="theme-color" content="#1b2a3a" />
+---
+// Inicio nuevo (fase 3 del plan en docs/plan-sitio-nuevo.md).
+import Sitio from '../layouts/Sitio.astro';
+import Portada from '../components/Portada.astro';
+import UnDia from '../components/UnDia.astro';
+import Odontograma from '../components/Odontograma.astro';
+import SerieFkt from '../components/SerieFkt.astro';
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Praxia — Un núcleo común, un módulo por especialidad" />
-  <meta
-    property="og:description"
-    content="Agenda, historia clínica, presupuestos y caja en un núcleo común, más el módulo de tu especialidad: odontograma para odontología, sesiones de FKT para kinesiología."
-  />
-  <meta property="og:image" content="assets/img/praxia-icon.svg" />
-  <meta name="twitter:card" content="summary" />
+const perdidas = [
+  {
+    titulo: 'El turno que no vino',
+    mano: 'Ibarra 9:30?? no vino. llamar',
+    costo: 'Una hora del profesional sin cobrar, y un horario que se podría haber dado a otro.',
+    praxia:
+      'El recordatorio sale solo por WhatsApp el día anterior. El paciente confirma o cancela con un botón, y si cancela el horario queda libre.',
+    estado: 'Ibarra, J. · Confirmado por WhatsApp',
+  },
+  {
+    titulo: 'La liquidación a mano',
+    mano: 'Peralta: 23 ses + 4 OSDE… ¿y las de Ana?',
+    costo: 'Una tarde de fin de mes con la planilla, y la charla incómoda cuando no cierra.',
+    praxia:
+      'Cada cobro queda a nombre de quien atendió, aunque al paciente lo atiendan dos. A fin de mes cada liquidación está hecha, con el detalle por paciente.',
+    estado: 'Lic. Peralta · Liquidación de diciembre lista',
+  },
+  {
+    titulo: 'La ficha que no aparece',
+    mano: 'carpeta Molina → ¿la tiene Correa?',
+    costo: 'El paciente espera mientras se busca, o se lo atiende sin ver lo que se hizo antes.',
+    praxia:
+      'Evoluciones, estudios, fotos y consentimientos firmados quedan en la ficha, en la computadora o en el celular, para quien tiene permiso de verla.',
+    estado: 'Molina, V. · 14 evoluciones · 6 adjuntos',
+  },
+];
 
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261201b" />
-  <script is:inline src="assets/js/pixel.js?v=20261026b"></script>
-  <script is:inline src="assets/js/origen.js?v=20261026b"></script>
-</head>
-<body>
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header" id="site-header">
-    <div class="container">
-      <a href="#top" class="brand">
-        <img src="assets/img/praxia-icon.svg" alt="" width="30" height="30" />
-        Praxia
-      </a>
+const cambio = [
+  {
+    titulo: 'Migramos tus pacientes',
+    texto: 'Desde Excel, KinesioPlus o Google Calendar: pacientes, turnos y saldos. Lo hacemos nosotros.',
+  },
+  {
+    titulo: 'Puesta en marcha por videollamada',
+    texto: 'Configuramos con vos profesionales, horarios, prestaciones y obras sociales.',
+  },
+  {
+    titulo: '15 días gratis, sin tarjeta',
+    texto: 'Arrancan después de la demo, con tu clínica armada y tus datos cargados.',
+  },
+  {
+    titulo: 'Sin permanencia',
+    texto: 'Te das de baja cuando quieras.',
+  },
+];
+---
+<Sitio
+  title="Praxia — Gestión de clínicas y consultorios: turnos, caja y liquidaciones"
+  description="Praxia es el sistema de gestión para clínicas y consultorios de salud en Argentina: agenda por profesional, recordatorios por WhatsApp, historia clínica, caja y liquidación de cada profesional a fin de mes."
+>
+  <Portada />
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-        </svg>
-      </button>
-
-      <nav class="main-nav" id="main-nav">
-        <div class="nav-links">
-          <a href="#producto">Producto</a>
-          <a href="#funcionalidades">Funcionalidades</a>
-          <a href="#especialidades">Especialidades</a>
-          <a href="#praxia">PraxIA</a>
-          <a href="#precios">Precios</a>
-          <a href="#seguridad">Seguridad</a>
-          <a href="#contacto">Contacto</a>
-        </div>
-        <a class="btn btn-primary" href="demo.html">Pedí una demo</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- ==================== HERO ==================== -->
-    <section class="hero" id="producto">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Todo tu consultorio,<br />en un solo lugar.</h1>
-          <p class="lede">
-            Agenda, historia clínica, presupuestos y caja en un núcleo común, más el módulo de tu
-            especialidad: odontograma para odontología, sesiones de FKT para kinesiología. Con el logo
-            y los colores de tu clínica.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="demo.html">
-              Pedí una demo
-            </a>
-            <button type="button" class="btn btn-secondary btn-lg btn-play" id="video-open" aria-haspopup="dialog">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-              Ver Praxia en 30 segundos
-            </button>
-          </div>
-        </div>
-        <div class="hero-reel">
-          <video
-            class="hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            width="1200"
-            height="900"
-            poster="assets/video/hero-poster.jpg"
-            aria-label="Fichas de la app de Praxia que se apilan: agenda, recordatorios por WhatsApp, historia clínica, odontograma y sesiones de kinesiología."
-          >
-            <source src="assets/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
-            <source src="assets/video/hero.mp4" type="video/mp4" />
-          </video>
-          <button type="button" class="hero-pause" id="hero-pause" aria-label="Pausar animación">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-          </button>
-        </div>
+  <section class="sec perdidas" aria-labelledby="perdidas-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="perdidas-titulo">Lo que hoy se pierde entre el papel, el WhatsApp y el Excel.</h2>
       </div>
-    </section>
-
-    <!-- ==================== DOLOR / GANCHO ==================== -->
-    <section>
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>¿Turnos por WhatsApp, fichas en papel y la caja en un cuaderno?</h2>
+      <div class="sheet tabla-perdidas">
+        <div class="cols-tit" aria-hidden="true">
+          <span>HOY</span>
+          <span>CON PRAXIA</span>
         </div>
+        {perdidas.map((p, i) => (
+          <div class="perdida" data-stagger>
+            <div class="hoy">
+              <h3>{p.titulo}</h3>
+              <p class="hand mano">{p.mano}</p>
+              <p class="costo">{p.costo}</p>
+            </div>
+            <div class="con">
+              <p>{p.praxia}</p>
+              <span class="typed ok appear" style={`--d:${i}`}>{p.estado}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <div class="pain-list reveal reveal-stagger">
-          <div class="pain-item" style="--i:0">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M3 9h18" stroke-linecap="round"/><path d="M8 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div>
-              <h3>Turnos que se pisan</h3>
-              <p>Sin una agenda única por profesional, dos pacientes quedan citados a la misma hora y los huecos libres nunca se ofrecen a nadie.</p>
-            </div>
-          </div>
-          <div class="pain-item" style="--i:1">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5a1 1 0 011-1h10l5 5v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M14 4v5h5" /></svg>
-            <div>
-              <h3>Fichas que se pierden</h3>
-              <p>Carpetas de papel, fotos en el celular del profesional y consentimientos firmados que nadie encuentra cuando hacen falta.</p>
-            </div>
-          </div>
-          <div class="pain-item" style="--i:2">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2" stroke-linecap="round"/></svg>
-            <div>
-              <h3>Ausencias que nadie avisa</h3>
-              <p>Un turno olvidado es un hueco que ese día ya no se recupera. Sin recordatorio, el ausentismo se paga solo.</p>
-            </div>
-          </div>
-          <div class="pain-item" style="--i:3">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/><circle cx="19" cy="18" r="2.4"/></svg>
-            <div>
-              <h3>La caja, a mano</h3>
-              <p>A fin de mes nadie sabe con certeza cuánto cobró cada profesional ni cuánto quedó pendiente de cada paciente.</p>
-            </div>
-          </div>
-        </div>
+  <UnDia />
 
-        <p class="pain-resolve reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Praxia resuelve lo que comparte todo consultorio y suma lo propio de tu especialidad.
+  <section class="sec especialidad" id="especialidades" aria-labelledby="esp-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="esp-titulo">Sirve a tu especialidad, sea cual sea.</h2>
+        <p class="lede">
+          Agenda, historia clínica, presupuestos, caja y liquidaciones son iguales para cualquier consultorio.
+          Donde la especialidad pide más, hay un módulo propio. Los más completos hoy son odontología y
+          kinesiología.
         </p>
       </div>
-    </section>
-
-    <!-- ==================== FUNCIONALIDADES ==================== -->
-    <section id="funcionalidades" style="background:var(--color-white)">
-      <div class="container">
-        <div class="section-head center reveal">
-          <h2>El núcleo: lo que necesita todo consultorio.</h2>
-          <p class="lede">Agenda, recordatorios, historia clínica, presupuestos, caja y analítica funcionan igual en cualquier especialidad. Lo que carga recepción lo ve el profesional, y lo que cobra el profesional aparece en la caja.</p>
+      <div class="modulos">
+        <div class="modulo">
+          <h3>Odontología</h3>
+          <p>Odontograma con dentición mixta, periodontograma, presupuesto por pieza y laboratorio.</p>
+          <div class="piece"><Odontograma /></div>
         </div>
-
-        <div class="feature-rows">
-          <!-- Agenda -->
-          <div class="feature-row reveal">
-            <div class="feature-copy">
-              <h3>Un turno nuevo, en dos clics.</h3>
-              <p>Agenda semanal por profesional, con el color de cada uno a la vista y sala de espera en vivo para que recepción sepa quién llegó y quién sigue.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Turnos por profesional, sin pisarse, aunque compartan consultorio</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Turnos fijos: el mismo día y horario cada semana, cada 2 o cada 4</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Turnos grupales con cupo por horario</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Sala de espera en tiempo real</li>
-              </ul>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · AGENDA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/agenda.png" aria-label="Ver pantalla completa: Vista de la agenda semanal de Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/agenda.png" alt="Vista de la agenda semanal de Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="17" rx="1.5"/><path d="M3 9h18M8 3v3M16 3v3"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Recordatorios -->
-          <div class="feature-row reverse reveal">
-            <div class="feature-copy">
-              <h3>Menos ausencias, con un clic.</h3>
-              <p>Recordatorio de turno por WhatsApp sin salir de la agenda: el mensaje ya viene armado con el día, la hora y el profesional. Si el paciente no confirma a tiempo, el turno se libera para otro.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Un clic, sin copiar y pegar</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Turnos sin confirmar: avisás que se liberan y ofrecés reprogramar</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Queda registrado quién lo mandó y cuándo</li>
-              </ul>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · RECORDATORIOS</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/recordatorios.png" aria-label="Ver pantalla completa: Recordatorio de turno por WhatsApp en Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/recordatorios.png" alt="Recordatorio de turno por WhatsApp en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.55L4 20l1.05-4.42A8.5 8.5 0 1121 11.5z"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Historia clínica -->
-          <div class="feature-row reveal">
-            <div class="feature-copy">
-              <h3>La ficha completa del paciente, siempre a mano.</h3>
-              <p>Evoluciones, fotos, adjuntos y consentimientos en una sola ficha, con saldo, próximo turno y profesional a cargo arriba de todo.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Evoluciones que no se editan después de guardadas</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Control después del alta: te avisa cuándo citar al paciente a los 3 o 6 meses</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Consentimientos firmados en pantalla o a distancia por enlace</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Odontograma o sesiones de FKT, según tu especialidad</li>
-              </ul>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · H. CLÍNICA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/ficha-odontograma.png" aria-label="Ver pantalla completa: Ficha de paciente con odontograma en Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/historia-clinica.png" alt="Ficha de paciente con odontograma en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5a1 1 0 011-1h10l5 5v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M14 4v5h5"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Presupuestos y caja -->
-          <div class="feature-row reverse reveal">
-            <div class="feature-copy">
-              <h3>Del presupuesto al cobro, sin planillas paralelas.</h3>
-              <p>Presupuesto para el paciente, prestaciones cargadas por el profesional y caja de la clínica con la liquidación de cada uno, todo del mismo lado.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Presupuestos en PDF, listos para enviar</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Cobros por obra social o particular</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Pacientes compartidos: cada pago va a la prestación de quien la hizo</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Liquidación automática por profesional</li>
-              </ul>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · CAJA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/caja.png" aria-label="Ver pantalla completa: Caja de la clínica en Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/caja.png" alt="Caja de la clínica en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="6" width="19" height="13" rx="1.5"/><circle cx="12" cy="12.5" r="3"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Analítica -->
-          <div class="feature-row reveal">
-            <div class="feature-copy">
-              <h3>El pulso del consultorio, de un vistazo.</h3>
-              <p>Turnos atendidos, ausentismo y facturación por profesional o por período, para decidir con números y no a ojo.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Métricas por profesional y por período</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Tendencia de ausentismo</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Exportable para la contadora</li>
-              </ul>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · ANALÍTICA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/analitica.png" aria-label="Ver pantalla completa: Panel de analítica de Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/analitica.png" alt="Panel de analítica de Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mobile -->
-          <div class="feature-row reverse reveal">
-            <div class="feature-copy">
-              <h3>La misma app, sin instalar nada.</h3>
-              <p>Desde el celular del profesional o de recepción: agenda del día, ficha del paciente y sala de espera, con el mismo diseño que en la computadora.</p>
-              <ul class="feature-list">
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Funciona en el navegador, sin instalar nada</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Con su ícono en la pantalla de inicio del celular</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Pensada para usarse de pie, entre paciente y paciente</li>
-              </ul>
-            </div>
-            <div class="ficha ficha-phone">
-              <span class="ficha-tag">CELULAR</span>
-              <div class="ficha-shape">
-                <div class="shot-wrap">
-                  <img class="shot" src="assets/img/screenshots/mobile-ficha.png" alt="Ficha de paciente de Praxia en el celular" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="2" width="14" height="20" rx="2"/></svg></div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="modulo">
+          <h3>Kinesiología</h3>
+          <p>
+            Tratamientos con sesiones numeradas. Si el paciente falta, la sesión se reprograma y la serie se
+            renumera sola.
+          </p>
+          <div class="piece"><SerieFkt /></div>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== MARCA DE LA CLÍNICA ==================== -->
-    <section id="tu-marca" class="brand-band">
-      <div class="container brand-grid">
-        <div class="brand-copy reveal">
-          <h2>Con la marca de tu clínica, no la nuestra.</h2>
-          <p class="lede">Cargás tu logo y elegís un color: la app, los presupuestos en PDF, los consentimientos para firmar y el portal de tus pacientes salen con tu identidad. Praxia queda al pie, como el programa que es.</p>
-          <div class="swatches" role="radiogroup" aria-label="Probá un color de clínica">
-            <button type="button" class="swatch" role="radio" aria-checked="true" style="--sw:#1b2a3a" data-color="#1b2a3a" aria-label="Tinta"></button>
-            <button type="button" class="swatch" role="radio" aria-checked="false" style="--sw:#2e7d6b" data-color="#2e7d6b" aria-label="Verde"></button>
-            <button type="button" class="swatch" role="radio" aria-checked="false" style="--sw:#7a3e6a" data-color="#7a3e6a" aria-label="Ciruela"></button>
-            <button type="button" class="swatch" role="radio" aria-checked="false" style="--sw:#a8452b" data-color="#a8452b" aria-label="Ladrillo"></button>
-            <span class="swatch-hint">Probá un color</span>
-          </div>
-        </div>
-        <div class="ficha brand-doc reveal" id="brand-doc" style="--clinic:#1b2a3a">
-          <span class="ficha-tag">PRESUPUESTO · PDF</span>
-          <div class="ficha-shape">
-            <div class="doc">
-              <div class="doc-head">
-                <span class="doc-logo" aria-hidden="true">CS</span>
-                <div>
-                  <p class="doc-clinic">Consultorio Sur</p>
-                  <p class="doc-meta">Odontología integral · Mar del Plata</p>
-                </div>
-              </div>
-              <p class="doc-title">Presupuesto para Lucía Gómez</p>
-              <table class="doc-table">
-                <thead><tr><th scope="col">Prestación</th><th scope="col">Pieza</th><th scope="col">Importe</th></tr></thead>
-                <tbody>
-                  <tr><td>Consulta y diagnóstico</td><td>—</td><td>$ 25.000</td></tr>
-                  <tr><td>Obturación compuesta</td><td>16</td><td>$ 68.000</td></tr>
-                  <tr><td>Tratamiento de conducto</td><td>36</td><td>$ 210.000</td></tr>
-                </tbody>
-                <tfoot><tr><th scope="row" colspan="2">Total</th><td>$ 303.000</td></tr></tfoot>
-              </table>
-              <p class="doc-foot">Hecho con Praxia</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ESPECIALIDADES ==================== -->
-    <section id="especialidades">
-      <div class="container">
-        <div class="section-head center reveal">
-          <h2>Un núcleo común.<br />Un módulo por especialidad.</h2>
-          <p class="lede">Cada consultorio trabaja sobre la misma base y activa el módulo de su especialidad. Ve solo las herramientas que usa, ni una pantalla de más.</p>
-        </div>
-
-        <div class="specialty-grid reveal reveal-stagger">
-          <div class="specialty-card" style="--i:0">
-            <div class="ficha">
-              <span class="ficha-tag">MÓDULO · ODONTOLOGÍA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/ficha-odontograma.png" aria-label="Ver pantalla completa: Odontograma de un paciente en Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/odontograma.png" alt="Odontograma de un paciente en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5a1 1 0 011-1h10l5 5v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-            <div class="body">
-              <h3>Odontograma, ATM y ortodoncia</h3>
-              <p>Odontograma por pieza y cara, ficha de ATM y seguimiento de ortodoncia, dentro de la misma historia clínica del núcleo.</p>
-              <div class="chip-row">
-                <span class="chip">Odontograma</span>
-                <span class="chip">ATM</span>
-                <span class="chip">Ortodoncia</span>
-                <span class="chip">Presupuesto por pieza</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="specialty-card" style="--i:1">
-            <div class="ficha">
-              <span class="ficha-tag">MÓDULO · KINESIOLOGÍA</span>
-              <div class="ficha-shape">
-                <button type="button" class="shot-wrap shot-zoom" data-full="assets/img/screenshots/ficha-fkt.png" aria-label="Ver pantalla completa: Módulo de kinesiología (FKT) en Praxia">
-                  <img class="shot" src="assets/img/screenshots/recortes/fkt.png" alt="Módulo de kinesiología (FKT) en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
-                  <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver completa</span>
-                </button>
-              </div>
-            </div>
-            <div class="body">
-              <h3>Sesiones de FKT y evolución por sesión</h3>
-              <p>Plan de sesiones con diagnóstico y objetivo, evolución en cada una y ausencias a la vista para reprogramar sin perder la serie. Filtrá la cartera por diagnóstico y atendé a varios pacientes en el mismo horario.</p>
-              <div class="chip-row">
-                <span class="chip">Sesiones de FKT</span>
-                <span class="chip">Evolución por sesión</span>
-                <span class="chip">Pacientes por diagnóstico</span>
-                <span class="chip">Turnos grupales</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="addons reveal">
-          <div class="addons-head">
-            <h3>Módulos opcionales</h3>
-            <p>Se activan cuando los necesitás y se suman a la mensualidad. Funcionan con cualquier especialidad.</p>
-          </div>
-          <div class="addon-grid">
-            <article class="addon">
-              <h4>Stock</h4>
-              <p>Insumos con stock mínimo, compras y consumo automático por prestación. Cada insumo puede ser de la clínica o de un profesional, con su propio saldo.</p>
-              <div class="chip-row">
-                <span class="chip">Aviso de stock bajo</span>
-                <span class="chip">Descuento por prestación</span>
-                <span class="chip">Stock por profesional</span>
-              </div>
-            </article>
-            <article class="addon">
-              <h4>Entrenamiento</h4>
-              <p>Rutinas por día armadas desde plantillas, registro de series con reps y kilos, y la evolución de cada ejercicio en un gráfico. El paciente ve su rutina desde el celular, con el logo de tu clínica.</p>
-              <div class="chip-row">
-                <span class="chip">Plantillas de rutina</span>
-                <span class="chip">Registro de cargas</span>
-                <span class="chip">Portal del paciente</span>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <p class="specialty-note reveal">¿Tu especialidad todavía no tiene módulo? Praxia funciona igual con el núcleo común: agenda, historia clínica, presupuestos y caja. En psicología, por ejemplo, los turnos fijos resuelven la agenda de cada semana.</p>
-      </div>
-    </section>
-
-    <!-- ==================== PRAXIA (IA) ==================== -->
-    <section id="praxia" class="ai-band">
-      <div class="container">
-        <div class="ai-head reveal">
-          <h2>PraxIA, tu asistente<br />en el consultorio.</h2>
-          <p class="lede">Escribís o dictás como te sale entre paciente y paciente. PraxIA lo ordena, te resume la ficha antes del turno y le explica el presupuesto al paciente. Propone; vos revisás y guardás.</p>
-        </div>
-
-        <div class="ai-grid">
-          <div class="ai-demo reveal" id="ai-demo">
-            <div class="ai-card">
-            <div class="ai-tabs" role="tablist" aria-label="Qué hace PraxIA">
-              <button type="button" class="ai-tab" role="tab" id="ai-tab-evolucion" aria-controls="ai-panel-evolucion" aria-selected="true">Evolución</button>
-              <button type="button" class="ai-tab" role="tab" id="ai-tab-turno" aria-controls="ai-panel-turno" aria-selected="false" tabindex="-1">Pre-consulta</button>
-              <button type="button" class="ai-tab" role="tab" id="ai-tab-presupuesto" aria-controls="ai-panel-presupuesto" aria-selected="false" tabindex="-1">Presupuesto</button>
-            </div>
-
-            <div class="ai-sheet">
-              <!-- 1. Notas sueltas → evolución redactada, con una duda marcada -->
-              <div class="ai-panel" role="tabpanel" id="ai-panel-evolucion" aria-labelledby="ai-tab-evolucion">
-                <p class="ai-label">Lo que escribió la odontóloga · Gómez, Lucía · 24/11</p>
-                <p class="ai-input">36 cond 2da ses. anest artic 4% 1 tubo. instrum + irrig hipoclorito, medicac hidróxido ca. tranqui, refiere menos dolor q la vez pasada. prox: obturación conductos y ver 19</p>
-                <button type="button" class="btn btn-primary ai-run" data-busy="Ordenando…">✦ Ordenar con PraxIA</button>
-                <div class="ai-output" aria-live="polite">
-                  <p class="ai-label">Borrador de PraxIA · revisalo antes de guardar</p>
-                  <p class="ai-text">Se realizó la segunda sesión del tratamiento de conducto en 36, con anestesia de articaína al 4 % (1 tubo). Instrumentación e irrigación con hipoclorito de sodio; medicación intraconducto con hidróxido de calcio. Refiere menos dolor que en la sesión anterior. Próximo paso: obturación de conductos y <mark class="ai-doubt">control de 19</mark>.</p>
-                  <p class="ai-flag">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>
-                    <span><strong>Revisá “19”:</strong> no es una pieza en notación FDI. PraxIA no lo corrige por su cuenta.</span>
-                  </p>
-                </div>
-              </div>
-
-              <!-- 2. Turno de hoy → nota para leer antes de atender -->
-              <div class="ai-panel" role="tabpanel" id="ai-panel-turno" aria-labelledby="ai-tab-turno">
-                <p class="ai-label">Turnos de hoy</p>
-                <div class="ai-appt">
-                  <span class="ai-appt-time">09:30</span>
-                  <span class="ai-appt-who"><strong>Gómez, Lucía</strong> Conducto 36 · 3.ª sesión</span>
-                  <span class="ai-appt-status">Confirmado</span>
-                </div>
-                <button type="button" class="btn btn-primary ai-run" data-busy="Preparando…">✦ Preparar con PraxIA</button>
-                <div class="ai-output" aria-live="polite">
-                  <p class="ai-label">Nota pre-consulta</p>
-                  <ul class="ai-note">
-                    <li>Conducto 36, 3.ª sesión: hoy toca la obturación.</li>
-                    <li><strong>Alergia a la penicilina.</strong> Sin medicación registrada.</li>
-                    <li>Última vez (24/11): instrumentación y medicación con hidróxido de calcio; refirió menos dolor.</li>
-                    <li>Pendiente del presupuesto: obturación compuesta en 16.</li>
-                    <li>Saldo: $ 210.000.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- 3. Presupuesto → mensaje en palabras simples para el paciente -->
-              <div class="ai-panel" role="tabpanel" id="ai-panel-presupuesto" aria-labelledby="ai-tab-presupuesto">
-                <p class="ai-label">Presupuesto para Lucía Gómez</p>
-                <table class="doc-table ai-budget">
-                  <tbody>
-                    <tr><td>Consulta y diagnóstico</td><td>—</td><td>$ 25.000</td></tr>
-                    <tr><td>Obturación compuesta</td><td>16</td><td>$ 68.000</td></tr>
-                    <tr><td>Tratamiento de conducto</td><td>36</td><td>$ 210.000</td></tr>
-                  </tbody>
-                </table>
-                <button type="button" class="btn btn-primary ai-run" data-busy="Redactando…">✦ Explicar con PraxIA</button>
-                <div class="ai-output" aria-live="polite">
-                  <p class="ai-label">Mensaje para Lucía · lo revisás y lo mandás por WhatsApp</p>
-                  <p class="ai-text ai-message">Hola Lucía, te cuento en palabras simples lo que vamos a hacer. Primero, una consulta para revisar todo ($ 25.000). Después arreglamos la muela 16 con una obturación del color del diente ($ 68.000). En la 36 hacemos un tratamiento de conducto, que limpia el interior del diente para conservarlo y que deje de doler ($ 210.000). En total son $ 303.000. Cualquier duda, escribinos.</p>
-                </div>
-              </div>
-            </div>
-            </div>
-            <p class="ai-sample">Ejemplo con datos inventados. En la app, cada uso consume 1 crédito.</p>
-          </div>
-
-          <div class="ai-side reveal">
-            <ul class="ai-uses">
-              <li>Dictado de evoluciones</li>
-              <li>Dictado de odontograma y periodontograma</li>
-              <li>Resumen del paciente</li>
-              <li>Nota pre-consulta</li>
-              <li>Presupuestos e indicaciones explicados al paciente</li>
-            </ul>
-
-            <div class="ai-rules">
-              <div class="ai-rule">
-                <h3>La IA propone, vos decidís.</h3>
-                <p>Nada entra a la historia clínica sin que el profesional lo revise y lo guarde. Lo que sale de un borrador queda marcado “Hecho con PraxIA”.</p>
-              </div>
-              <div class="ai-rule">
-                <h3>Cada uno ve lo suyo.</h3>
-                <p>PraxIA usa solo lo que esa persona ya puede ver en la ficha, según sus permisos.</p>
-              </div>
-              <div class="ai-rule">
-                <h3>Lo justo, y sin guardar.</h3>
-                <p>Para cada uso se envían a Anthropic, fuera de Argentina, el nombre de pila, la edad y los datos clínicos necesarios; el audio del dictado lo pasa a texto ElevenLabs. Nunca DNI, teléfono, email ni número de afiliado. Praxia no guarda el audio ni los textos, y Anthropic no los usa para entrenar modelos.</p>
-              </div>
-              <div class="ai-rule">
-                <h3>La activa la clínica.</h3>
-                <p>Se prende desde Configuración, aceptando estas condiciones, y se apaga cuando quieras.</p>
-              </div>
-            </div>
-
-            <p class="ai-credits">Incluida en todos los planes: <strong>100, 300 o 600 usos por mes</strong>. <a href="#precios">Ver precios</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PRECIOS ==================== -->
-    <section id="precios">
-      <div class="container">
-        <div class="section-head center reveal">
-          <h2>Pagás por quien atiende.<br />La recepción va sin cargo.</h2>
-          <p class="lede">Los tres planes traen el núcleo completo, el módulo de tu especialidad y usuarios de recepción incluidos. El precio depende solo de cuántos profesionales atienden.</p>
-          <p class="pricing-trial">Probalo 15 días gratis, sin tarjeta: nosotros armamos tu clínica y cargamos tus pacientes.</p>
-        </div>
-
-        <div class="pricing reveal">
-          <article class="plan">
-            <h3>Esencial</h3>
-            <p class="plan-for">1 profesional, que puede ser el mismo admin, y 1 usuario de recepción</p>
-            <p class="plan-price"><span class="plan-currency">USD</span> 29 <span class="plan-per">/ mes</span></p>
-            <p class="plan-annual">o USD 290 al año, con <strong>2 meses sin cargo</strong></p>
-            <p class="plan-note">¿Atienden 2 o 3? Sumás USD 10 por profesional.</p>
-            <ul class="feature-list plan-services">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Migración de pacientes desde Excel o KinesioPlus</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Puesta en marcha por videollamada</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Soporte por email</li>
-            </ul>
-            <a class="btn btn-secondary" href="demo.html?plan=esencial">Elegir Esencial</a>
-          </article>
-
-          <article class="plan plan-featured">
-            <span class="ficha-tag">MEJOR VALOR POR PROFESIONAL</span>
-            <h3>Profesional</h3>
-            <p class="plan-for">Hasta 4 profesionales y 2 usuarios de recepción</p>
-            <p class="plan-price"><span class="plan-currency">USD</span> 59 <span class="plan-per">/ mes</span></p>
-            <p class="plan-annual">o USD 590 al año, con <strong>2 meses sin cargo</strong></p>
-            <p class="plan-note">¿Son de 5 a 10? Sumás USD 10 por cada uno.</p>
-            <ul class="feature-list plan-services">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Todo lo del plan Esencial</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Migración de prestaciones</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Capacitación para recepción</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Soporte por WhatsApp en horario hábil</li>
-            </ul>
-            <a class="btn btn-primary" href="demo.html?plan=profesional">Elegir Profesional</a>
-          </article>
-
-          <article class="plan">
-            <h3>Integral</h3>
-            <p class="plan-for">Hasta 15 profesionales y recepción ilimitada</p>
-            <p class="plan-price"><span class="plan-currency">USD</span> 129 <span class="plan-per">/ mes</span></p>
-            <p class="plan-annual">o USD 1.290 al año, con <strong>2 meses sin cargo</strong></p>
-            <p class="plan-note">¿Son más de 15? Sumás USD 5 por cada uno.</p>
-            <ul class="feature-list plan-services">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Todo lo del plan Profesional</li>
-            </ul>
-            <a class="btn btn-secondary" href="demo.html?plan=integral">Elegir Integral</a>
-          </article>
-        </div>
-
-        <div class="plan-includes reveal">
-          <h3>Todos los planes incluyen</h3>
-          <ul class="feature-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Núcleo completo: agenda, historia clínica, presupuestos, caja y analítica</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> El módulo de tu especialidad</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Logo y colores de tu clínica en la app, los PDF y la firma de consentimientos</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Admin sin cargo si no atiende, y recepción incluida en cada plan</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Recordatorios automáticos por WhatsApp desde tu propio número: el paciente confirma con un botón y el turno queda confirmado solo. Meta le cobra cada mensaje a la clínica (unos USD 0,03); el recordatorio manual, con el mensaje ya armado, no tiene costo</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <a href="#praxia">PraxIA</a>, el asistente de IA: dictado, evoluciones ordenadas, resumen y nota pre-consulta. 100, 300 o 600 usos por mes según el plan</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Backup diario cifrado</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Acceso desde la computadora y el celular</li>
-          </ul>
-        </div>
-
-        <p class="addons-price reveal">Los módulos opcionales, Stock y Entrenamiento, se suman a cualquier plan. Te pasamos el precio con la demo.</p>
-
-        <div class="referral reveal">
-          <h3>Recomendá Praxia y ganan los dos.</h3>
-          <p>Compartí tu código. Cuando la clínica que invitaste pague su primer mes, a vos te bonificamos un mes y a ella también. Hasta 12 meses bonificados por año.</p>
-        </div>
-
-        <p class="pricing-fine">Sin permanencia: te das de baja cuando quieras. Precios en dólares; se abonan en pesos al tipo de cambio oficial del Banco Nación del día de facturación, por transferencia o Mercado Pago.</p>
-      </div>
-    </section>
-
-    <!-- ==================== SEGURIDAD ==================== -->
-    <section id="seguridad">
-      <div class="container">
-        <div class="security-wrap">
-          <div class="section-head reveal">
-            <h2>Cada clínica, completamente aislada.</h2>
-            <p class="lede">Varias clínicas comparten un mismo sistema, pero ninguna ve un dato de la otra. Aislamiento real, no por configuración: por diseño.</p>
-          </div>
-
-          <div class="security-list reveal reveal-stagger">
-            <div class="security-item" style="--i:0">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-              <div>
-                <h3>Aislamiento por clínica</h3>
-                <p>Cada consulta a la base filtra por clínica: ninguna puede leer ni escribir datos de otra, ni por error.</p>
-              </div>
-            </div>
-            <div class="security-item" style="--i:1">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
-              <div>
-                <h3>Doble factor de autenticación</h3>
-                <p>Login con contraseña propia y verificación adicional, para que una contraseña filtrada no alcance.</p>
-              </div>
-            </div>
-            <div class="security-item" style="--i:2">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V5l-8-3-8 3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <div>
-                <h3>Backup diario cifrado</h3>
-                <p>Copia de la base y de los archivos (radiografías, fotos, adjuntos) todos los días, cifrada y fuera del proveedor principal.</p>
-              </div>
-            </div>
-            <div class="security-item" style="--i:3">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19V5a1 1 0 011-1h10l5 5v10a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 13h6M9 16h4"/></svg>
-              <div>
-                <h3>Historia clínica auditable</h3>
-                <p>Las evoluciones y los cambios importantes no se editan en silencio: queda registro de quién hizo qué y cuándo.</p>
-              </div>
-            </div>
-            <div class="security-item" style="--i:4">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2" stroke-linecap="round"/></svg>
-              <div>
-                <h3>Sesión que se cierra sola</h3>
-                <p>Después de 8 horas sin uso, la sesión se cierra. La computadora compartida de recepción no queda abierta para cualquiera.</p>
-              </div>
-            </div>
-            <div class="security-item" style="--i:5">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M16 11l2 2 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <div>
-                <h3>Cada uno ve lo suyo</h3>
-                <p>Recepción maneja turnos y cobros sin entrar a la historia clínica. Cada turno, prestación y pago queda a nombre de quien atiende.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CTA FINAL ==================== -->
-    <section id="contacto">
-      <div class="container">
-        <div class="cta-final reveal">
-          <h2>Probalo en tu consultorio.</h2>
-          <p class="lede">Contanos tu especialidad y cómo trabajás hoy. Te mostramos Praxia con el módulo que te corresponde, sin compromiso.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="demo.html">Pedí una demo</a>
-            <a class="btn btn-secondary btn-lg" href="https://app.praxiagestion.com.ar" target="_blank" rel="noreferrer">Ver Praxia en vivo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <a href="#top" class="footer-brand">
-        <img src="assets/img/praxia-icon.svg" alt="" width="22" height="22" />
-        Praxia
-      </a>
-      <nav class="footer-links">
-        <a href="#funcionalidades">Funcionalidades</a>
-        <a href="#especialidades">Especialidades</a>
-        <a href="#praxia">PraxIA</a>
-        <a href="#precios">Precios</a>
-        <a href="#seguridad">Seguridad</a>
-        <a href="privacidad.html">Privacidad</a>
-        <a href="terminos.html">Condiciones</a>
-        <a href="mailto:soporte@praxiagestion.com.ar">soporte@praxiagestion.com.ar</a>
-      </nav>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/praxiagestion/" target="_blank" rel="noreferrer" aria-label="Praxia en Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61595106873965" target="_blank" rel="noreferrer" aria-label="Praxia en Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>
-        </a>
-      </div>
-      <span class="footer-meta">© <span id="year"></span> Praxia</span>
-      <p class="footer-legal">Praxia es un servicio de Inchauspe Emanuel Eduardo · CUIT 20-41313403-0</p>
+      <p class="otra">
+        ¿Tu especialidad es otra? El núcleo ya cubre turnos, fichas, cobros y liquidaciones.
+        <a href="demo.html">Contanos cómo trabajás en la demo</a>.
+      </p>
     </div>
-  </footer>
+  </section>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Pantalla completa">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
-    </button>
-    <img class="lightbox-img" id="lightbox-img" alt="" />
-  </dialog>
+  <section class="sec cambio" aria-labelledby="cambio-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cambio-titulo">Cambiarse no te cuesta una semana.</h2>
+      </div>
+      <ul class="pasos">
+        {cambio.map((c) => (
+          <li>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-  <dialog class="lightbox video-box" id="video-box" aria-label="Praxia en 30 segundos">
-    <button type="button" class="lightbox-close" id="video-close" aria-label="Cerrar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
-    </button>
-    <video class="video-full" id="video-full" controls playsinline preload="none" width="1280" height="720" poster="assets/video/praxia-30s-poster.jpg">
-      <source src="assets/video/praxia-30s-vertical.mp4" type="video/mp4" media="(max-width: 760px)" />
-      <source src="assets/video/praxia-30s.mp4" type="video/mp4" />
-    </video>
-  </dialog>
+  <section class="sec precio-confianza" aria-label="Precio y seguridad">
+    <div class="wrap dos">
+      <div id="precios">
+        <h2>Pagás por quien atiende. La recepción va sin cargo.</h2>
+        <p class="planes num">
+          <span><strong>Esencial</strong> USD 29</span>
+          <span><strong>Profesional</strong> USD 59</span>
+          <span><strong>Integral</strong> USD 129</span>
+        </p>
+        <p class="letra">
+          Por mes, según cuántos profesionales atienden. Anual con 2 meses sin cargo. Se paga en pesos al
+          oficial del Banco Nación. Todos los planes traen el módulo de tu especialidad y PraxIA.
+        </p>
+      </div>
+      <div id="seguridad">
+        <h2>Cada clínica, aislada de las demás.</h2>
+        <ul class="seg">
+          <li>Ninguna clínica puede ver un dato de otra, ni por error.</li>
+          <li>Doble factor al iniciar sesión y backup diario cifrado.</li>
+          <li>Recepción maneja turnos y cobros sin entrar a la historia clínica.</li>
+          <li>Los cambios en la historia clínica quedan registrados: quién, qué y cuándo.</li>
+          <li>PraxIA propone y el profesional revisa: nada entra a la ficha sin que lo guarde.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <script is:inline src="assets/js/main.js?v=20261201a"></script>
-</body>
-</html>
+  <section class="cierre" id="contacto" aria-labelledby="cierre-titulo">
+    <div class="wrap">
+      <h2 id="cierre-titulo">Mostranos cómo trabajás hoy.</h2>
+      <p class="lede">
+        En la demo vemos tu agenda, tus prestaciones y cómo liquidás. Después, 15 días gratis con tus pacientes
+        ya migrados.
+      </p>
+      <div class="ctas">
+        <a class="btn btn-bone" href="demo.html">Pedí una demo</a>
+        <button type="button" class="btn btn-line-bone" data-video>Verlo en 30 segundos</button>
+      </div>
+    </div>
+  </section>
+</Sitio>
+
+<script is:inline>
+  // Anclas del sitio anterior que ya no existen en el Inicio.
+  (function () {
+    var viejas = { '#funcionalidades': '#como-funciona', '#tu-marca': '#como-funciona' };
+    var nueva = viejas[location.hash];
+    if (nueva) location.replace(nueva);
+  })();
+</script>
+
+<style>
+  .perdidas {
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .tabla-perdidas {
+    padding: 0 clamp(20px, 3.6vw, 48px) 12px;
+    border: 1px solid var(--rule);
+    box-shadow: 0 30px 60px -40px rgba(18, 30, 41, 0.45);
+  }
+  .cols-tit,
+  .perdida {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .cols-tit {
+    height: var(--row);
+    align-items: end;
+    padding-bottom: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .perdida {
+    padding: var(--row) 0;
+  }
+  .perdida + .perdida {
+    border-top: 1px solid var(--graphite);
+  }
+  .perdida h3 {
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .mano {
+    margin-top: 8px;
+    font-size: 19px;
+    line-height: var(--row);
+  }
+  .costo {
+    margin-top: 4px;
+    color: var(--muted);
+  }
+  .con p {
+    max-width: 48ch;
+  }
+  .con .typed {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  @media (max-width: 760px) {
+    .cols-tit {
+      display: none;
+    }
+    .perdida {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .con {
+      padding-left: 14px;
+      border-left: 3px solid var(--spark);
+    }
+  }
+
+  .modulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .modulo h3 {
+    font-weight: 700;
+    font-size: 24px;
+  }
+  .modulo > p {
+    margin: 8px 0 18px;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+  .otra {
+    margin-top: clamp(36px, 5vw, 56px);
+    font-size: 19px;
+  }
+  @media (max-width: 860px) {
+    .modulos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cambio {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .pasos li {
+    padding-top: 16px;
+    border-top: 3px solid var(--success);
+  }
+  .pasos h3 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .pasos p {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .pasos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .pasos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .dos h2 {
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  .planes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 24px;
+    font-size: 22px;
+  }
+  .planes strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .letra {
+    margin-top: 20px;
+    color: var(--muted);
+    max-width: 50ch;
+  }
+  .seg {
+    margin-top: 20px;
+  }
+  .seg li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .seg li:first-child {
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 860px) {
+    .dos {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cierre {
+    background: var(--ink);
+    color: var(--bone);
+    padding: clamp(72px, 10vw, 128px) 0;
+  }
+  .cierre .lede {
+    color: var(--on-ink);
+  }
+  .cierre .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+</style>

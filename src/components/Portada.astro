@@ -1,0 +1,269 @@
+---
+// Portada: la agenda abierta. A la izquierda la promesa; a la derecha el día
+// de la clínica, con lo escrito a mano (el problema) y lo tipeado (Praxia).
+type Celda =
+  | null
+  | { mano: string; tachado?: boolean }
+  | { turno: string; ok?: boolean };
+
+const profesionales = ['DRA. ALONSO', 'LIC. PERALTA', 'DR. CORREA'];
+const filas: [string, Celda, Celda, Celda][] = [
+  ['09:00', { mano: 'Gomez L.', tachado: true }, { turno: 'Ruiz, Tomás · FKT 4/10', ok: true }, null],
+  ['09:30', { turno: 'Gómez, Lucía · Conducto 36' }, { turno: 'Sosa, Ana · FKT 7/10', ok: true }, { mano: 'Ibarra?? llamar' }],
+  ['10:00', null, { turno: 'Grupo 10 h · 3 de 4' }, { turno: 'Benítez, R. · Control', ok: true }],
+  ['10:30', { turno: 'Molina, V. · Obturación 16', ok: true }, { turno: 'Grupo 10 h · 3 de 4' }, null],
+  ['11:00', { mano: 'Fernandez B', tachado: true }, null, { turno: 'Cabrera, S. · Consulta' }],
+  ['11:30', null, { turno: 'Díaz, M. · FKT 2/10', ok: true }, null],
+  ['12:00', { turno: 'Paz, J. · Consulta' }, null, null],
+];
+let d = 0;
+const conDemora = filas.map(([hora, ...celdas]) => [
+  hora,
+  ...celdas.map((c) => (c && 'turno' in c ? { ...c, d: d++ } : c)),
+]) as [string, ...(Celda & { d?: number })[]][];
+---
+<section class="portada" id="producto" aria-labelledby="titulo">
+  <div class="libro">
+    <div class="hoja hoja-promesa">
+      <p class="fecha">MIÉRCOLES 9 · DICIEMBRE</p>
+      <h1 id="titulo">La agenda de tu clínica, <em>sin tachones</em>.</h1>
+      <p class="bajada">
+        Turnos por profesional, recordatorios por WhatsApp, historia clínica y caja. Y a fin de mes, la
+        liquidación de cada uno ya hecha.
+      </p>
+      <div class="ctas">
+        <a class="btn btn-ink" href="demo.html">Pedí una demo</a>
+        <a class="btn btn-line" href="#como-funciona">Mirá cómo funciona</a>
+      </div>
+      <p class="despues">Después, 15 días gratis sin tarjeta. Migramos tus pacientes.</p>
+      <p class="desde">Desde USD 29 por mes · pagás por quien atiende, la recepción va sin cargo</p>
+    </div>
+
+    <figure class="hoja hoja-agenda" data-stagger>
+      <figcaption class="sr">
+        Agenda de ejemplo de una clínica con tres profesionales. Los turnos escritos a mano y tachados
+        pasan a Praxia, donde quedan dados o confirmados por WhatsApp.
+      </figcaption>
+      <div class="grilla" aria-hidden="true">
+        <span class="h"></span>
+        {profesionales.map((p) => <span class="h">{p}</span>)}
+        {conDemora.map(([hora, ...celdas]) => (
+          <>
+            <span class="t num">{hora}</span>
+            {celdas.map((c) => (
+              <span class="c">
+                {c && 'mano' in c && <span class:list={['hand', 'mano', { struck: c.tachado }]}>{c.mano}</span>}
+                {c && 'turno' in c && (
+                  <span class:list={['typed', 'appear', { ok: c.ok }]} style={`--d:${c.d}`}>{c.turno}</span>
+                )}
+              </span>
+            ))}
+          </>
+        ))}
+      </div>
+      <div class="sala" aria-hidden="true">
+        <span class="sala-tit">Sala de espera</span>
+        <span class="typed ok appear" style="--d:10">Sosa, Ana · llegó 9:24</span>
+        <span class="typed appear" style="--d:11">Gómez, Lucía · llegó 9:27</span>
+      </div>
+      <p class="leyenda" aria-hidden="true">
+        <span><i style="background:var(--spark)"></i>Turno dado</span>
+        <span><i style="background:var(--success)"></i>Confirmado por WhatsApp</span>
+      </p>
+      <p class="nota hand" aria-hidden="true">lo escrito a mano pasa a Praxia: confirmado, cobrado y liquidado</p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .portada {
+    background: var(--ink);
+    padding: 4px var(--gutter) clamp(28px, 5vw, 64px);
+  }
+  .libro {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: calc(1320px - 2 * var(--gutter));
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 3px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+  /* Pliegue central */
+  .libro::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 26px;
+    margin-left: -13px;
+    background: linear-gradient(90deg, transparent, rgba(27, 42, 58, 0.12), transparent);
+    pointer-events: none;
+  }
+  .hoja {
+    position: relative;
+    min-width: 0;
+    /* 38 px arriba: las filas de la agenda caen sobre los renglones */
+    padding: var(--row) clamp(24px, 3.6vw, 52px) 40px;
+    background: repeating-linear-gradient(var(--paper) 0 37px, var(--rule) 37px 38px);
+  }
+  .fecha {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: var(--danger);
+  }
+  h1 {
+    margin-top: 22px;
+    font-weight: 700;
+    font-size: clamp(40px, 4.6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(transparent 64%, rgba(46, 142, 168, 0.35) 64% 92%, transparent 92%);
+  }
+  .bajada {
+    margin-top: 22px;
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 44ch;
+    color: var(--muted);
+  }
+  .ctas {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .despues {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .desde {
+    margin-top: 44px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: 52px repeat(3, minmax(0, 1fr));
+    font-size: 13px;
+  }
+  .h {
+    height: var(--row);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 6px 6px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .t {
+    height: var(--row);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 7px;
+    color: var(--graphite);
+  }
+  .c {
+    height: var(--row);
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+    padding: 0 4px 4px;
+  }
+  .c .typed {
+    width: 100%;
+  }
+  .mano {
+    font-size: 19px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .sala {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 8px;
+    margin-top: var(--row);
+    height: var(--row);
+    padding-bottom: 4px;
+    font-size: 13px;
+  }
+  .sala-tit {
+    padding-bottom: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .leyenda {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .leyenda i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .nota {
+    margin: 22px 0 0 auto;
+    max-width: 250px;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--danger);
+    transform: rotate(-2deg);
+  }
+
+  @media (max-width: 900px) {
+    .libro {
+      grid-template-columns: 1fr;
+    }
+    .libro::after {
+      display: none;
+    }
+    .hoja-agenda {
+      padding-top: 8px;
+    }
+    .grilla {
+      grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+    }
+    .mano {
+      font-size: 16px;
+    }
+    .nota {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 480px) {
+    .ctas .btn {
+      flex: 1 1 100%;
+    }
+    .sala {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      height: auto;
+    }
+    .sala-tit {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+    }
+  }
+</style>

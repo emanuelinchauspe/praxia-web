@@ -1,0 +1,255 @@
+/* Sitio nuevo de Praxia. Dirección visual en DESIGN.md: la agenda de turnos en
+   papel que pasa a Praxia. Solo los colores de la paleta de abajo. */
+:root {
+  --ink: #1b2a3a;
+  --ink-deep: #121e29;
+  --paper: #f6f5f1;
+  --bone: #fafaf9;
+  --rule: #dfe3e6;
+  --muted: #55636c;
+  --graphite: #6e7c85;
+  --spark: #2e8ea8;
+  --spark-text: #1f6f86;
+  --success: #2e9b7a;
+  --danger: #c05a3e;
+
+  --on-ink: rgba(250, 250, 249, 0.8);
+  --row: 38px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  font-family: Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bone);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: var(--spark-text);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--spark);
+  outline-offset: 3px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 14px;
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 2px;
+}
+.skip:focus {
+  top: 12px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.hand {
+  font-family: Kalam, 'Comic Sans MS', cursive;
+  font-weight: 400;
+  color: var(--graphite);
+}
+.struck {
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+  text-decoration-thickness: 2px;
+}
+
+/* Titulares y texto de sección */
+.sec {
+  padding: clamp(72px, 10vw, 128px) 0;
+}
+.sec-head {
+  max-width: 760px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+h2 {
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lede {
+  margin-top: 18px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+/* Botones: principal en tinta, secundario con borde */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  font: 600 16px/1 Outfit, system-ui, sans-serif;
+  border-radius: 2px;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn-ink {
+  background: var(--ink);
+  color: var(--bone);
+}
+.btn-ink:hover {
+  background: var(--ink-deep);
+}
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-line:hover {
+  background: rgba(27, 42, 58, 0.06);
+}
+.btn-bone {
+  background: var(--bone);
+  color: var(--ink);
+}
+.btn-bone:hover {
+  background: var(--paper);
+}
+.btn-line-bone {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--bone);
+}
+.btn-line-bone:hover {
+  background: rgba(250, 250, 249, 0.08);
+}
+
+/* Turno tipeado en Praxia: fondo del estado al 12–13 % y borde de 3 px */
+.typed {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 5px 8px;
+  border-left: 3px solid var(--spark);
+  border-radius: 2px;
+  background: rgba(46, 142, 168, 0.12);
+  font-weight: 500;
+  color: var(--ink);
+}
+.typed.ok {
+  border-left-color: var(--success);
+  background: rgba(46, 155, 122, 0.13);
+}
+.typed.bad {
+  border-left-color: var(--danger);
+  background: rgba(192, 90, 62, 0.12);
+}
+
+/* Hoja rayada: un renglón cada 38 px */
+.sheet {
+  background: repeating-linear-gradient(var(--paper) 0 37px, var(--rule) 37px 38px);
+  border-radius: 3px;
+}
+/* Pieza de UI de Praxia sobre el papel */
+.piece {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 20px;
+  font-size: 15px;
+  box-shadow: 0 18px 40px -30px rgba(18, 30, 41, 0.5);
+}
+.piece-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+}
+.piece-title span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Aparición escalonada de lo tipeado. Sin JS (o con movimiento reducido) todo
+   se ve desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-stagger] .appear {
+    opacity: 0;
+  }
+  .js [data-stagger].in .appear {
+    animation: aparecer 0.5s var(--ease) both;
+    animation-delay: calc(var(--d, 0) * 120ms + 150ms);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
