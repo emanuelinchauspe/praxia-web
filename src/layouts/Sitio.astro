@@ -7,16 +7,19 @@ import '../styles/sitio.css';
 interface Props {
   title: string;
   description: string;
+  /** El Inicio enlaza sus secciones sin recargar la página. */
+  inicio?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, inicio = false } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site).href;
+const ogImage = new URL('assets/img/og.png', Astro.site).href;
 
-// Fases 4 y 5: estos destinos pasan a especialidades.html, precios.html y
-// seguridad.html cuando existan esas páginas.
+const enInicio = (ancla: string) => (inicio ? ancla : `index.html${ancla}`);
 const nav = [
-  { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '#especialidades', label: 'Especialidades' },
-  { href: '#precios', label: 'Precios' },
-  { href: '#seguridad', label: 'Seguridad' },
+  { href: enInicio('#como-funciona'), label: 'Cómo funciona' },
+  { href: 'especialidades.html', label: 'Especialidades' },
+  { href: 'precios.html', label: 'Precios' },
+  { href: 'seguridad.html', label: 'Seguridad e IA' },
 ];
 ---
 <!doctype html>
@@ -31,8 +34,12 @@ const nav = [
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="assets/img/praxia-icon.svg" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={url} />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,6 +63,14 @@ const nav = [
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}
       </nav>
       <a class="btn btn-bone top-cta" href="demo.html">Pedí una demo</a>
+      <details class="menu">
+        <summary aria-label="Menú">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+        </summary>
+        <nav aria-label="Menú">
+          {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -98,12 +113,14 @@ const nav = [
   </dialog>
 
   <script>
-    // Video de 30 s: cualquier botón con data-video lo abre.
+    // Video de 30 s: los links con data-video lo abren en el diálogo; sin JS
+    // (o sin <dialog>) el link abre el MP4.
     const dialog = document.getElementById('video') as HTMLDialogElement | null;
     const player = document.getElementById('video-player') as HTMLVideoElement | null;
     if (dialog && player && typeof dialog.showModal === 'function') {
       document.querySelectorAll<HTMLElement>('[data-video]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
           dialog.showModal();
           player.play().catch(() => {});
         });
@@ -113,11 +130,6 @@ const nav = [
         if (e.target === dialog) dialog.close();
       });
       dialog.addEventListener('close', () => player.pause());
-    } else {
-      // Sin <dialog>: el botón lleva al archivo.
-      document.querySelectorAll<HTMLElement>('[data-video]').forEach((btn) => {
-        btn.addEventListener('click', () => (window.location.href = 'assets/video/praxia-30s.mp4'));
-      });
     }
 
     // Lo tipeado aparece escalonado cuando la pieza entra en pantalla.
@@ -138,6 +150,11 @@ const nav = [
     } else {
       groups.forEach((g) => g.classList.add('in'));
     }
+
+    // El menú del celular se cierra al elegir una sección del Inicio.
+    document.querySelectorAll<HTMLDetailsElement>('.menu').forEach((m) => {
+      m.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => m.removeAttribute('open')));
+    });
 
     const anio = document.getElementById('anio');
     if (anio) anio.textContent = String(new Date().getFullYear());
@@ -168,7 +185,7 @@ const nav = [
     color: var(--bone);
     text-decoration: none;
   }
-  .top nav {
+  .top-in > nav {
     display: flex;
     gap: 28px;
     margin-left: auto;
@@ -189,12 +206,51 @@ const nav = [
     padding: 0 18px;
     font-size: 15px;
   }
+  .menu {
+    display: none;
+    position: relative;
+  }
+  .menu summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    color: var(--bone);
+    cursor: pointer;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu nav {
+    position: absolute;
+    right: 0;
+    top: 52px;
+    z-index: 5;
+    display: grid;
+    min-width: 220px;
+    margin: 0;
+    padding: 8px 0;
+    background: var(--ink-deep);
+    border-radius: 3px;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+  .menu nav a {
+    padding: 12px 18px;
+    font-size: 16px;
+  }
   @media (max-width: 860px) {
-    .top nav {
+    .top-in {
+      gap: 12px;
+    }
+    .top-in > nav {
       display: none;
     }
     .top-cta {
       margin-left: auto;
+    }
+    .menu {
+      display: block;
     }
   }
 

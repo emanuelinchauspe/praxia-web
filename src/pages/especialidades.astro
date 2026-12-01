@@ -1,0 +1,198 @@
+---
+// Especialidades (fase 4 del plan en docs/plan-sitio-nuevo.md): el núcleo
+// sirve a todas; odontología y kinesiología como ejemplos, nunca como límite.
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Cierre from '../components/Cierre.astro';
+
+const nucleo = [
+  { t: 'Agenda por profesional', d: 'Con cupo por horario, turnos fijos, sala de espera, feriados y ausencias de profesionales.' },
+  { t: 'WhatsApp', d: 'Recordatorios que el paciente confirma con un botón, desde el número de la clínica.' },
+  { t: 'Historia clínica', d: 'Evoluciones con versiones, fotos y estudios, y consentimientos firmados a distancia.' },
+  { t: 'Presupuestos', d: 'Por fases, con firma del paciente y financiación en cuotas.' },
+  { t: 'Caja', d: 'Cobros en pesos y en dólares, parte de la obra social y aranceles por plan.' },
+  { t: 'Liquidaciones', d: 'Cada profesional cobra lo suyo, con el detalle por paciente, aunque compartan pacientes.' },
+  { t: 'Analítica', d: 'Turnos, ausencias, ingresos y prestaciones por profesional y por mes.' },
+  { t: 'Permisos por rol', d: 'Recepción, profesionales y dueño ven y hacen solo lo que les corresponde.' },
+  { t: 'PraxIA', d: 'Dictado, evoluciones ordenadas y nota antes de la consulta. Propone; el profesional revisa.' },
+];
+
+const modulos = [
+  {
+    nombre: 'Odontología',
+    href: 'odontologia.html',
+    items: ['Odontograma con dentición mixta', 'Periodontograma', 'Presupuesto por pieza', 'Laboratorio', 'ATM y ortodoncia'],
+  },
+  {
+    nombre: 'Kinesiología',
+    href: 'kinesiologia.html',
+    items: ['Tratamientos con sesiones numeradas', 'Cupo por horario y turnos grupales', 'Ausentes y feriados en lote', 'Migración desde KinesioPlus'],
+  },
+];
+
+const opcionales = [
+  {
+    nombre: 'Stock',
+    texto:
+      'Insumos con stock mínimo, compras y consumo automático por prestación. Cada insumo puede ser de la clínica o de un profesional.',
+  },
+  {
+    nombre: 'Entrenamiento',
+    texto:
+      'Rutinas desde plantillas, registro de series con repeticiones y kilos, y la rutina en el celular del alumno, con el logo de tu clínica.',
+  },
+];
+---
+<Sitio
+  title="Especialidades — Praxia, gestión para clínicas de cualquier especialidad"
+  description="Agenda, historia clínica, presupuestos, caja y liquidaciones para cualquier consultorio de salud, con módulos propios para odontología y kinesiología."
+>
+  <Cabecera
+    titulo="Un núcleo para toda la clínica. <em>Un módulo por especialidad</em>."
+    bajada="Agenda, historia clínica, presupuestos, caja y liquidaciones sirven a cualquier consultorio de salud. Donde la especialidad pide más, Praxia suma un módulo propio."
+  >
+    <div class="piece" slot="pieza" data-stagger>
+      <p class="piece-title">Clínica del Parque <span>Módulos</span></p>
+      <span class="typed ok appear" style="--d:0">Núcleo · Agenda, fichas, caja y liquidaciones</span>
+      <span class="typed appear" style="--d:1">Módulo de la especialidad · Odontología</span>
+      <span class="typed appear" style="--d:2">Opcional · Stock</span>
+    </div>
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="nucleo-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="nucleo-titulo">Lo que trae el núcleo, para cualquier especialidad.</h2>
+      </div>
+      <dl class="nucleo">
+        {nucleo.map((n) => (
+          <div>
+            <dt>{n.t}</dt>
+            <dd>{n.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec modulos-sec" aria-labelledby="mod-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="mod-titulo">Los módulos más completos hoy.</h2>
+        <p class="lede">Cada clínica trabaja con el módulo de su especialidad y ve solo las herramientas que usa.</p>
+      </div>
+      <div class="modulos">
+        {modulos.map((m) => (
+          <div class="modulo">
+            <h3>{m.nombre}</h3>
+            <ul>{m.items.map((i) => <li>{i}</li>)}</ul>
+            <a class="mas" href={m.href}>Todo lo de {m.nombre.toLowerCase()}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="opc-titulo">
+    <div class="wrap dos">
+      <div>
+        <h2 id="opc-titulo">Módulos opcionales</h2>
+        <p class="lede">Se suman a cualquier plan y a cualquier especialidad cuando los necesitás.</p>
+        <dl class="opcionales">
+          {opcionales.map((o) => (
+            <div>
+              <dt>{o.nombre}</dt>
+              <dd>{o.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="otra">
+        <h2>¿Tu especialidad no está?</h2>
+        <p class="lede">
+          Psicología, nutrición, fonoaudiología, traumatología: el núcleo ya cubre turnos, fichas, cobros y
+          liquidaciones. Contanos qué le falta a tu consultorio y lo vemos en la demo.
+        </p>
+        <a class="btn btn-ink" href="demo.html">Pedí una demo</a>
+      </div>
+    </div>
+  </section>
+
+  <Cierre />
+</Sitio>
+
+<style>
+  .nucleo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 48px);
+  }
+  .nucleo div,
+  .opcionales div {
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 700;
+    font-size: 19px;
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .modulos-sec {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .modulos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .modulo h3 {
+    font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
+  .modulo ul {
+    margin-top: 14px;
+  }
+  .modulo li {
+    padding: 8px 0 8px 12px;
+    border-left: 3px solid var(--spark);
+    background: rgba(46, 142, 168, 0.08);
+    margin-bottom: 6px;
+    border-radius: 2px;
+  }
+  .mas {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 600;
+  }
+  .dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .dos h2 {
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  .opcionales {
+    margin-top: 24px;
+  }
+  .otra .btn {
+    margin-top: 24px;
+  }
+  @media (max-width: 960px) {
+    .nucleo {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .nucleo,
+    .modulos,
+    .dos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+// Kinesiología (fase 4 del plan en docs/plan-sitio-nuevo.md). Pantallas
+// reales de Kine Demo (scripts/capturas.mjs).
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Funcion from '../components/Funcion.astro';
+import Captura from '../components/Captura.astro';
+import Cierre from '../components/Cierre.astro';
+
+const tambien = [
+  {
+    t: 'Cupo por horario y turnos grupales',
+    d: 'Cada profesional atiende a varios pacientes en el mismo horario, hasta el cupo que definas. La agenda muestra cuánto se ocupó cada horario y no deja pasarse, aunque se mezclen turnos de media hora y de una hora.',
+  },
+  {
+    t: 'Ausentes y cambios de días',
+    d: 'Si el paciente falta, la sesión se reprograma al final o en otra fecha, y la serie se renumera. Para cambiar los días o el horario de lo que queda, la vista previa marca los choques antes de confirmar.',
+  },
+  {
+    t: 'Feriados resueltos en lote',
+    d: 'Cargás los feriados de la clínica, o los nacionales que propone Praxia, y los tratamientos los saltean. Si un feriado ya tenía sesiones, las pasás al final de cada serie de una vez, con la opción de deshacer.',
+  },
+  {
+    t: 'Venís de KinesioPlus',
+    d: 'Migramos tus pacientes, los tratamientos con sus sesiones y los turnos. El primer día abrís Praxia y la agenda ya está.',
+  },
+];
+---
+<Sitio
+  title="Sistema para kinesiología y fisioterapia — Praxia"
+  description="Tratamientos FKT con sesiones numeradas, cupo por horario y turnos grupales, ausentes y feriados resueltos, migración desde KinesioPlus y módulo de Entrenamiento, sobre la agenda y la caja de Praxia."
+>
+  <Cabecera
+    titulo="Las sesiones de cada tratamiento, <em>contadas solas</em>."
+    bajada="Tratamientos con sesiones numeradas, cupo por horario, ausentes y feriados resueltos, sobre la misma agenda, historia clínica y caja de toda la clínica."
+  >
+    <Captura
+      slot="pieza"
+      id="kine-agenda"
+      eager
+      alt="Agenda semanal de un centro de kinesiología en Praxia: cada horario muestra cuántos pacientes tiene sobre el cupo, por profesional."
+    />
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="kine-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="kine-titulo">Pensado para un consultorio con muchos pacientes por hora.</h2>
+      </div>
+      <ol class="funciones">
+        <Funcion titulo="Tratamientos con sesiones numeradas" id="tratamientos">
+          <p>
+            Cargás diagnóstico, objetivo, cantidad de sesiones, días y horario, distinto según el día si hace falta,
+            y la serie queda agendada. Cada sesión lleva su evolución y su valor según la cobertura.
+          </p>
+          <p>
+            El tratamiento se completa solo al atender la última sesión. Si el paciente deja de venir, se interrumpe
+            y queda lo hecho.
+          </p>
+          <Captura
+            slot="pieza"
+            id="kine-fkt"
+            recorte={1}
+            alt="Tratamiento de FKT en la ficha: 6 de 20 sesiones atendidas, días y horario, valor por sesión, diagnóstico, objetivo y las próximas sesiones con Reprogramar."
+          />
+        </Funcion>
+
+        <Funcion titulo="Cobros por sesión y cuotas del gimnasio" id="cobros">
+          <p>
+            Cada sesión se cobra a nombre del kinesiólogo que la atendió, y las cuotas del gimnasio conviven en la
+            misma caja. A fin de mes, cada uno liquida lo suyo.
+          </p>
+          <Captura
+            slot="pieza"
+            id="kine-caja"
+            recorte={0.7}
+            alt="Caja de un centro de kinesiología en Praxia: ingresos, gastos y neto del mes, con cobros de sesiones FKT y cuotas del gimnasio por profesional."
+          />
+        </Funcion>
+
+        <Funcion titulo="Entrenamiento, para el gimnasio de la clínica" id="entrenamiento">
+          <p>
+            Módulo opcional. Rutinas por día armadas desde plantillas, registro de series con repeticiones y kilos, y
+            la evolución de cada ejercicio en un gráfico.
+          </p>
+          <p>
+            El alumno ve su rutina en el celular con un link personal, sin crear cuenta. Los alumnos del gimnasio van
+            separados de los pacientes de kinesiología.
+          </p>
+          <Captura
+            slot="pieza"
+            id="kine-rutina"
+            recorte={0.75}
+            alt="Rutina de entrenamiento en Praxia: días A, B y C con sus ejercicios, series, repeticiones y descanso, y el link al portal del alumno."
+          />
+        </Funcion>
+      </ol>
+
+      <dl class="tambien">
+        {tambien.map((x) => (
+          <div>
+            <dt>{x.t}</dt>
+            <dd>{x.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="Mostranos tu agenda."
+    bajada="En la demo cargamos un tratamiento con tus días y tu cupo, y vemos cómo quedan tus pacientes migrados. Después, 15 días gratis."
+  />
+</Sitio>
+
+<style>
+  .tambien {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 56px);
+    margin-top: clamp(64px, 9vw, 112px);
+  }
+  .tambien div {
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 700;
+    font-size: 19px;
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .tambien {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

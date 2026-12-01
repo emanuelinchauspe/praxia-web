@@ -1,0 +1,81 @@
+---
+// Cabecera de las páginas internas: una hoja de la agenda sobre la tinta, con
+// el título a la izquierda y una pieza de Praxia (slot "pieza") a la derecha.
+interface Props {
+  titulo: string;
+  bajada: string;
+}
+const { titulo, bajada } = Astro.props;
+---
+<section class="cab" aria-labelledby="cab-titulo">
+  <div class="hoja">
+    <div class="texto">
+      <h1 id="cab-titulo" set:html={titulo} />
+      <p class="bajada">{bajada}</p>
+      <div class="ctas">
+        <a class="btn btn-ink" href="demo.html">Pedí una demo</a>
+        <a class="btn btn-line" href="index.html#como-funciona">Mirá cómo funciona</a>
+      </div>
+      <p class="despues">Después, 15 días gratis sin tarjeta. Migramos tus pacientes.</p>
+    </div>
+    <div class="lado"><slot name="pieza" /></div>
+  </div>
+</section>
+
+<style>
+  .cab {
+    background: var(--ink);
+    padding: 4px var(--gutter) clamp(28px, 5vw, 64px);
+  }
+  .hoja {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    max-width: calc(1320px - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: var(--row) clamp(24px, 3.6vw, 52px) 40px;
+    background: repeating-linear-gradient(var(--paper) 0 37px, var(--rule) 37px 38px);
+    border-radius: 3px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+  }
+  h1 {
+    font-weight: 700;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  h1 :global(em) {
+    font-style: normal;
+    background: linear-gradient(transparent 64%, rgba(46, 142, 168, 0.35) 64% 92%, transparent 92%);
+  }
+  .bajada {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 48ch;
+    color: var(--muted);
+  }
+  .ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .despues {
+    margin-top: 14px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .hoja {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .ctas .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>
