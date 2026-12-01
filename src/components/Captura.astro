@@ -1,7 +1,7 @@
 ---
 // Captura real de Praxia (scripts/capturas.mjs), pegada sobre el papel.
 // `recorte` limita el alto mostrado (proporción alto/ancho) y deja ver la
-// parte de arriba; el link abre la captura entera.
+// parte de arriba; el link abre la captura entera en el visor del layout.
 import medidas from '../data/capturas.json';
 
 interface Props {
@@ -16,7 +16,7 @@ const src = `assets/img/pantallas/${id}.jpg`;
 const proporcion = recorte && h / w > recorte ? recorte : null;
 ---
 <figure class="captura">
-  <a href={src} target="_blank" rel="noopener" title="Ver la pantalla entera">
+  <a href={src} data-visor title="Ver la pantalla entera">
     <img
       src={src}
       alt={alt}
