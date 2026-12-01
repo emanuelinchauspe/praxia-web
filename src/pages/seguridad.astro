@@ -3,6 +3,7 @@
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import PraxiaDemo from '../components/PraxiaDemo.astro';
+import Captura from '../components/Captura.astro';
 import Cierre from '../components/Cierre.astro';
 
 const seguridad = [
@@ -14,14 +15,6 @@ const seguridad = [
   { t: 'Anular en vez de borrar', d: 'Los adjuntos y los trabajos de laboratorio se anulan en vez de borrarse, y lo anulado queda a la vista.' },
 ];
 
-const permisos: [string, string, string, string][] = [
-  ['Dar turnos', 'A todos', 'Los suyos', 'A todos'],
-  ['Registrar cobros', 'Sí', 'Sí', 'Sí'],
-  ['Ver la historia clínica', 'No', 'Sí', 'Sí'],
-  ['Cargar prestaciones', 'No', 'Sí', 'Sí'],
-  ['Liquidar honorarios', 'No', 'No', 'Sí'],
-  ['Cambiar la configuración', 'No', 'No', 'Sí'],
-];
 
 const usos = [
   'Dictado de evoluciones, del odontograma y del periodontograma',
@@ -51,13 +44,13 @@ const reglas = [
     titulo="Los datos de tus pacientes, <em>a la vista y cuidados</em>."
     bajada="Cada clínica aislada de las demás, cada persona con sus permisos y cada cambio registrado. Y con PraxIA, qué datos salen, a quién y qué no se guarda."
   >
-    <div class="piece" slot="pieza" data-stagger>
-      <p class="piece-title">Registro de cambios <span>Miércoles 9</span></p>
-      <span class="typed appear" style="--d:0">9:41 · Dra. Alonso corrigió una evolución de Gómez, Lucía · versión 2</span>
-      <span class="typed appear" style="--d:1">10:02 · Recepción registró un cobro de $ 180.000</span>
-      <span class="typed bad appear" style="--d:2">10:15 · Recepción anuló un adjunto · “Foto repetida”</span>
-      <span class="typed ok appear" style="--d:3">10:20 · Dr. Correa cargó una prestación · Control</span>
-    </div>
+    <Captura
+      slot="pieza"
+      id="auditoria"
+      eager
+      recorte={0.7}
+      alt="Auditoría en Praxia: quién creó, editó o borró cada dato clínico y cuándo, con la fecha y hora, la persona, qué cambió y el paciente."
+    />
   </Cabecera>
 
   <section class="sec" aria-labelledby="seg-titulo">
@@ -83,25 +76,15 @@ const reglas = [
         <h2 id="perm-titulo">Cada uno ve lo suyo.</h2>
         <p class="lede">
           Recepción maneja turnos y cobros sin entrar a la historia clínica. Cada turno, prestación y pago queda a
-          nombre de quien atiende. Los permisos vienen armados por rol y se ajustan persona por persona.
+          nombre de quien atiende. Los permisos vienen armados por rol y se ajustan persona por persona: el
+          profesional ve sus pacientes y su liquidación, y el dueño, todo.
         </p>
       </div>
-      <div class="piece">
-        <p class="piece-title">Permisos <span>Por defecto</span></p>
-        <table class="tabla rayada">
-          <thead>
-            <tr><th scope="col"><span class="sr">Acción</span></th><th scope="col">Recepción</th><th scope="col">Profesional</th><th scope="col">Admin</th></tr>
-          </thead>
-          <tbody>
-            {permisos.map(([a, ...v]) => (
-              <tr>
-                <th scope="row">{a}</th>
-                {v.map((x) => <td class:list={{ no: x === 'No' }}>{x}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <Captura
+        id="permisos"
+        recorte={0.75}
+        alt="Matriz de permisos en Praxia: cada persona del equipo en una columna y cada permiso en una fila, con casillas para ajustarlo."
+      />
     </div>
   </section>
 
@@ -167,21 +150,11 @@ const reglas = [
     gap: clamp(28px, 5vw, 72px);
     align-items: start;
   }
-  .tabla th[scope='row'] {
-    font-weight: 500;
-  }
-  .tabla td {
-    text-align: center;
-  }
-  .tabla td:last-child {
-    text-align: center;
-  }
-  .tabla thead th:not(:first-child) {
-    text-align: center;
-  }
-  .tabla td.no {
-    color: var(--muted);
-  }
+
+
+
+
+
   .ia {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
@@ -219,10 +192,6 @@ const reglas = [
   @media (max-width: 560px) {
     .grilla {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .tabla th,
-    .tabla td {
-      font-size: 14px;
     }
   }
 </style>

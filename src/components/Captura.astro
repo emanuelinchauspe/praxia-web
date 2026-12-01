@@ -1,0 +1,58 @@
+---
+// Captura real de Praxia (scripts/capturas.mjs), pegada sobre el papel.
+// `recorte` limita el alto mostrado (proporción alto/ancho) y deja ver la
+// parte de arriba; el link abre la captura entera.
+import medidas from '../data/capturas.json';
+
+interface Props {
+  id: keyof typeof medidas;
+  alt: string;
+  recorte?: number;
+  eager?: boolean;
+}
+const { id, alt, recorte, eager = false } = Astro.props;
+const { w, h } = medidas[id];
+const src = `assets/img/pantallas/${id}.jpg`;
+const proporcion = recorte && h / w > recorte ? recorte : null;
+---
+<figure class="captura">
+  <a href={src} target="_blank" rel="noopener" title="Ver la pantalla entera">
+    <img
+      src={src}
+      alt={alt}
+      width={w}
+      height={h}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      style={proporcion ? `aspect-ratio: ${w} / ${Math.round(w * proporcion)}` : undefined}
+      class:list={{ recortada: proporcion }}
+    />
+  </a>
+</figure>
+
+<style>
+  .captura {
+    margin: 0;
+  }
+  a {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bone);
+    box-shadow: 0 18px 40px -26px rgba(18, 30, 41, 0.55);
+    transition: box-shadow 0.15s;
+  }
+  a:hover {
+    box-shadow: 0 22px 46px -24px rgba(18, 30, 41, 0.65);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  img.recortada {
+    object-fit: cover;
+    object-position: top;
+  }
+</style>

@@ -26,9 +26,10 @@ La de Praxia: el logo y la app usan la misma tinta y el mismo celeste.
 | `--spark` | `#2e8ea8` | Turno dado (borde) y resaltado del titular al 35 % |
 | `--spark-text` | `#1f6f86` | Links y texto celeste sobre papel |
 | `--success` | `#2e9b7a` | Confirmado por WhatsApp, cobrado |
-| `--danger` | `#c05a3e` | Fecha de la hoja, tachones, notas al margen |
+| `--danger` | `#c05a3e` | Tachones, bordes y fondos de estados de error |
+| `--danger-text` | `#9c4730` | Texto en ladrillo (fecha de la hoja, notas al margen): `--danger` no llega a 4,5:1 sobre el papel |
 
-Los estados van con fondo del color al 12–13 % y un borde izquierdo de 3 px del color pleno. No se suman colores fuera de esta tabla.
+Los estados van con fondo del color al 12–13 % y un borde izquierdo de 3 px del color pleno. No se suman colores fuera de esta tabla. Para texto chico se usan `--muted`, `--spark-text` y `--danger-text`; `--graphite` y `--danger` quedan para bordes, fondos e íconos (01/12, auditoría de contraste).
 
 ## Tipografía
 
@@ -44,6 +45,7 @@ Los estados van con fondo del color al 12–13 % y un borde izquierdo de 3 px de
 - **Turno cargado:** una línea, con elipsis si no entra, y el formato "Apellido, Nombre · Prestación".
 - **Botones:** principal en tinta y secundario con borde de 1.5 px, ambos con radio de 2 px. El hero lleva "Pedí una demo" y "Mirá cómo funciona", con la línea de los 15 días debajo.
 - **Nota al margen:** Kalam en ladrillo, rotada −2°, una por pantalla como máximo.
+- **Captura real:** desde el 01/12 el producto se muestra con pantallas reales de la app, no recreadas: las piezas recreadas lo hacían ver más básico de lo que es. Salen de Odonto Demo y Kine Demo en staging con `npm run capturas` (`scripts/capturas.mjs`: reloj fijo en un día con datos, nombres de staging cambiados por los de ejemplo, teléfonos y documentos enmascarados) y se pegan sobre el papel con `Captura.astro`: borde de 1 px, radio de 3 px, sombra baja y link a la pantalla entera. El contenido se saca a 900 px de ancho para que se lea achicado; tablas anchas, a 1280. Se recrean en HTML solo la calculadora de precios, el WhatsApp del paciente, el odontograma que se toca y los ejemplos de PraxIA.
 
 ## Movimiento
 
