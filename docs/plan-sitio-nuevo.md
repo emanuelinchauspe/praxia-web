@@ -1,6 +1,6 @@
 # Sitio nuevo de Praxia: plan
 
-Decidido el 01/12/2026: le habla primero al dueño de clínica; multipágina en Astro (estático, FTP a Ferozo); el producto se muestra con UI recreada en HTML, no con capturas; el manual de marca es obligatorio solo en logo y nombre; arranque con maqueta visual del Inicio antes de codificar. Producto: ver `PRODUCT.md`.
+Decidido el 01/12/2026: le habla primero al dueño de clínica; multipágina en Astro (estático, FTP a Ferozo); el producto se muestra con UI recreada en HTML, no con capturas; el manual de marca es obligatorio solo en logo y nombre; código directo, sin maqueta de imagen: la dirección visual se escribe en `DESIGN.md` y se revisa sobre lo construido. Producto: ver `PRODUCT.md`.
 
 ## La idea que ordena todo
 
@@ -46,7 +46,7 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Fases (un PR cada una)
 
 0. **Producto y plan.** `PRODUCT.md` y este documento. Hecho.
-1. **Maqueta del Inicio.** Dirección visual nueva + imagen de la primera pantalla y del recorrido; se aprueba antes de codificar. Queda en `DESIGN.md`.
+1. **Dirección visual.** Paleta, tipografía, composición y movimiento nuevos, escritos en `DESIGN.md`; se aprueban antes de construir.
 2. **Base en Astro.** Migrar las páginas actuales 1:1, deploy subiendo `dist/`, `lead.php` en `public/`, CI de chequeo adaptado. Riesgo: el FTP borra lo que había subido y ya no está; revisar qué archivos del servidor no están en git (video de 30 s, `praxia-lead-config.php`) antes del primer deploy.
 3. **Inicio nuevo** con las piezas de UI.
 4. **Odontología y Kinesiología.**
@@ -56,4 +56,4 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Pendiente de vos
 
 - Pedir testimonios (frase, foto, permiso para nombre y clínica) a LAM, A-Mar Salud, MVP y Urrutipi.
-- Aprobar la maqueta de la fase 1 (usa la clave de OpenAI; tiene costo).
+- Aprobar la dirección visual de la fase 1.
