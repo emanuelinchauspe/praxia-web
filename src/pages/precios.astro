@@ -41,7 +41,7 @@ const todos = [
   'Logo y colores de tu clínica en la app, los PDF y los consentimientos.',
   'Admin sin cargo si no atiende.',
   'Recordatorios por WhatsApp, automáticos o con el mensaje armado.',
-  'Backup diario cifrado y acceso desde la computadora y el celular.',
+  'Backup cifrado y acceso desde la computadora y el celular.',
 ];
 
 const preguntas = [
@@ -63,7 +63,7 @@ const preguntas = [
   },
   {
     p: '¿Cuánto cuesta WhatsApp?',
-    r: 'Praxia no cobra los recordatorios. Los automáticos salen desde el número de la clínica y Meta le cobra cada mensaje a la clínica, unos USD 0,03. El recordatorio manual, con el mensaje ya armado, no tiene costo.',
+    r: 'Praxia no cobra los recordatorios. Los automáticos salen desde el número de la clínica y Meta le cobra cada mensaje a la clínica, según su tarifa vigente (hoy, unos USD 0,03). El recordatorio manual, con el mensaje ya armado, no tiene costo.',
   },
 ];
 ---
@@ -83,6 +83,15 @@ const preguntas = [
         <span class="typed ok num" id="calc-plan">Esencial · USD 49 por mes</span>
         <span class="calc-anual num" id="calc-anual">o USD 490 al año</span>
       </output>
+      <table class="tabla rayada rangos num">
+        <caption class="sr">Precio por mes según cuántos profesionales atienden</caption>
+        <tbody>
+          <tr><th scope="row">1 a 3</th><td>Esencial</td><td>USD 29 a 49</td></tr>
+          <tr><th scope="row">4 a 10</th><td>Profesional</td><td>USD 59 a 119</td></tr>
+          <tr><th scope="row">11 a 15</th><td>Integral</td><td>USD 129</td></tr>
+          <tr><th scope="row">16 o más</th><td>Integral</td><td>USD 129 + 5 c/u</td></tr>
+        </tbody>
+      </table>
     </div>
   </Cabecera>
 
@@ -114,7 +123,7 @@ const preguntas = [
           <h2>Aparte, y a la vista</h2>
           <ul class="lista">
             <li>Módulos opcionales, Stock y Entrenamiento: se suman a cualquier plan. Te pasamos el precio en la demo.</li>
-            <li>WhatsApp automático: Meta le cobra a la clínica unos USD 0,03 por mensaje.</li>
+            <li>WhatsApp automático: Meta le cobra a la clínica cada mensaje, según su tarifa vigente (hoy, unos USD 0,03).</li>
           </ul>
           <h3 class="ref">Recomendá Praxia y ganan los dos</h3>
           <p class="ref-txt">
@@ -173,10 +182,28 @@ const preguntas = [
 </script>
 
 <style>
-  .calc-lbl {
+  .calc-lbl,
+  .calc input,
+  .calc-out {
+    display: none;
+  }
+  :global(.js) .calc-lbl,
+  :global(.js) .calc-out {
     display: block;
   }
-  .calc input {
+  :global(.js) .calc input {
+    display: block;
+  }
+  .rangos {
+    font-size: 14px;
+  }
+  :global(.js) .rangos {
+    margin-top: 18px;
+  }
+  .rangos th {
+    font-weight: 500;
+  }
+  .calc input[type='range'] {
     width: 100%;
     margin: 14px 0 6px;
     accent-color: var(--spark);

@@ -8,7 +8,7 @@ import Cierre from '../components/Cierre.astro';
 const seguridad = [
   { t: 'Aislamiento por clínica', d: 'Cada consulta a la base filtra por clínica: ninguna puede leer ni escribir datos de otra, ni por error.' },
   { t: 'Doble factor', d: 'Contraseña propia y una verificación adicional, para que una contraseña filtrada no alcance.' },
-  { t: 'Backup diario cifrado', d: 'Copia de la base y de los archivos (radiografías, fotos, adjuntos) todos los días, cifrada y fuera del proveedor principal.' },
+  { t: 'Backup cifrado', d: 'La base se copia todos los días y los archivos (radiografías, fotos, adjuntos) cada semana, cifrados y fuera del proveedor principal.' },
   { t: 'Historia clínica auditable', d: 'Las evoluciones no se editan en silencio: cada corrección guarda la versión anterior y queda registro de quién hizo qué y cuándo.' },
   { t: 'Sesión que se cierra sola', d: 'Después de 8 horas sin uso. La computadora compartida de recepción no queda abierta para cualquiera.' },
   { t: 'Anular en vez de borrar', d: 'Los adjuntos y los trabajos de laboratorio se anulan en vez de borrarse, y lo anulado queda a la vista.' },
@@ -180,7 +180,7 @@ const reglas = [
     text-align: center;
   }
   .tabla td.no {
-    color: var(--graphite);
+    color: var(--muted);
   }
   .ia {
     display: grid;

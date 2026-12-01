@@ -24,6 +24,7 @@ const pestanas = [
   </div>
 
   <div role="tabpanel" id="panel-evolucion" aria-labelledby="tab-evolucion">
+    <p class="sin-js">Evolución</p>
     <p class="rot">Lo que escribió la odontóloga · Gómez, Lucía</p>
     <p class="entrada">36 cond 2da ses. anest artic 4% 1 tubo. instrum + irrig hipoclorito, medicac hidróxido ca. refiere menos dolor q la vez pasada. prox: obturación conductos y ver 19</p>
     <p class="rot ia">✦ Borrador de PraxIA · revisalo antes de guardar</p>
@@ -35,7 +36,8 @@ const pestanas = [
     <span class="typed bad">Revisá “19”: no es una pieza en notación FDI. PraxIA no lo corrige sola.</span>
   </div>
 
-  <div role="tabpanel" id="panel-preconsulta" aria-labelledby="tab-preconsulta" hidden>
+  <div role="tabpanel" id="panel-preconsulta" aria-labelledby="tab-preconsulta" class="oculto-inicial">
+    <p class="sin-js">Pre-consulta</p>
     <p class="rot">Turno de hoy · 9:30 · Gómez, Lucía · Conducto 36, 3.ª sesión</p>
     <p class="rot ia">✦ Nota pre-consulta</p>
     <ul class="salida nota">
@@ -46,7 +48,8 @@ const pestanas = [
     </ul>
   </div>
 
-  <div role="tabpanel" id="panel-presupuesto" aria-labelledby="tab-presupuesto" hidden>
+  <div role="tabpanel" id="panel-presupuesto" aria-labelledby="tab-presupuesto" class="oculto-inicial">
+    <p class="sin-js">Presupuesto</p>
     <table class="tabla num">
       <tbody>
         <tr><td>Consulta y diagnóstico</td><td>$ 25.000</td></tr>
@@ -68,6 +71,10 @@ const pestanas = [
 <script>
   document.querySelectorAll<HTMLElement>('.praxia [role="tablist"]').forEach((lista) => {
     const tabs = [...lista.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    lista.closest('.praxia')?.querySelectorAll<HTMLElement>('.oculto-inicial').forEach((p) => {
+      p.hidden = true;
+      p.classList.remove('oculto-inicial');
+    });
     const elegir = (tab: HTMLButtonElement) => {
       tabs.forEach((t) => {
         const activa = t === tab;
@@ -91,8 +98,25 @@ const pestanas = [
 </script>
 
 <style>
+  /* Sin JS no hay pestañas: se leen los tres paneles seguidos. */
   .tabs {
+    display: none;
+  }
+  :global(.js) .tabs {
     display: flex;
+  }
+  :global(.js) .oculto-inicial,
+  :global(.js) .sin-js {
+    display: none;
+  }
+  .sin-js {
+    margin: 20px 0 6px;
+    font-weight: 700;
+  }
+  [role='tabpanel']:first-of-type .sin-js {
+    margin-top: 0;
+  }
+  .tabs {
     gap: 4px;
     margin-bottom: 16px;
     border-bottom: 1px solid var(--rule);
@@ -121,7 +145,7 @@ const pestanas = [
   }
   .entrada {
     margin-top: 6px;
-    color: var(--graphite);
+    color: var(--muted);
     font-style: italic;
   }
   .salida {
