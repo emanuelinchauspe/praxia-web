@@ -1,4 +1,5 @@
-# Publica el sitio en Ferozo (public_html) por FTP en cada push a main.
+# Compila con Astro y publica dist/ en Ferozo (public_html) por FTP en cada
+# push a main. Solo sube dist/: docs, PRODUCT.md, DESIGN.md y src/ no salen.
 #
 # Secrets del repo: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
 # Variables opcionales del repo:
@@ -26,6 +27,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Compilar (Astro → dist/)
+        run: npm ci && npm run build
+
       - name: Subir por FTP
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -33,14 +43,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
           exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            .gstack/**
-            .claude/**
             app/**
-            README.md
             praxia-lead-config.php
-            praxia-lead-config.example.php

@@ -1,0 +1,14 @@
+{
+  "name": "praxia-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "python3 .github/scripts/check-site.py dist"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}

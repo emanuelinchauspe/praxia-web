@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es-AR">
   <head>
-    <script>
+    <script is:inline>
       document.documentElement.classList.add('js');
     </script>
     <meta charset="UTF-8" />
@@ -17,8 +17,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css?v=20261201b" />
-    <script src="assets/js/pixel.js?v=20261026b"></script>
-    <script src="assets/js/origen.js?v=20261026b"></script>
+    <script is:inline src="assets/js/pixel.js?v=20261026b"></script>
+    <script is:inline src="assets/js/origen.js?v=20261026b"></script>
     <link rel="stylesheet" href="assets/css/demo.css?v=20261201b" />
   </head>
   <body>
@@ -195,7 +195,7 @@
       </div>
     </footer>
 
-    <script>
+    <script is:inline>
       (function () {
         var params = new URLSearchParams(window.location.search);
         var ruta = params.get('ruta') === 'prueba' ? 'prueba' : 'demo';
@@ -226,6 +226,6 @@
         }
       })();
     </script>
-    <script src="assets/js/main.js?v=20261026b" defer></script>
+    <script is:inline src="assets/js/main.js?v=20261026b" defer></script>
   </body>
 </html>
