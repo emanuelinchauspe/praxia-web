@@ -4,7 +4,7 @@ import Sitio from '../layouts/Sitio.astro';
 import Portada from '../components/Portada.astro';
 import UnDia from '../components/UnDia.astro';
 import Odontograma from '../components/Odontograma.astro';
-import SerieFkt from '../components/SerieFkt.astro';
+import Captura from '../components/Captura.astro';
 import Cierre from '../components/Cierre.astro';
 
 const perdidas = [
@@ -109,10 +109,14 @@ const cambio = [
         <div class="modulo">
           <h3>Kinesiología</h3>
           <p>
-            Tratamientos con sesiones numeradas. Si el paciente falta, la sesión se reprograma y la serie se
-            renumera sola.
+            Tratamientos con sesiones numeradas, diagnóstico y objetivo. Si el paciente falta, la sesión se
+            reprograma y la serie se renumera sola.
           </p>
-          <div class="piece"><SerieFkt /></div>
+          <Captura
+            id="kine-fkt"
+            recorte={0.85}
+            alt="Tratamiento de FKT en la ficha de un paciente: 6 de 20 sesiones atendidas, diagnóstico, objetivo y las próximas sesiones con el botón Reprogramar."
+          />
           <a class="mas" href="kinesiologia.html">Todo lo de kinesiología</a>
         </div>
       </div>
