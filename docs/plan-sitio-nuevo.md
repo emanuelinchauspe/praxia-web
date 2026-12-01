@@ -1,6 +1,6 @@
 # Sitio nuevo de Praxia: plan
 
-Decidido el 01/12/2026: le habla primero al dueño de clínica; multipágina en Astro (estático, FTP a Ferozo); el producto se muestra con UI recreada en HTML, no con capturas; el manual de marca es obligatorio solo en logo y nombre; código directo, sin maqueta de imagen: la dirección visual se escribe en `DESIGN.md` y se revisa sobre lo construido. Producto: ver `PRODUCT.md`.
+Decidido el 01/12/2026: le habla primero al dueño de clínica, de cualquier especialidad (odontología y kinesiología son ejemplos, no el límite); multipágina en Astro (estático, FTP a Ferozo); el producto se muestra con UI recreada en HTML, no con capturas; el manual de marca es obligatorio solo en logo y nombre; código directo, sin maqueta de imagen: la dirección visual se escribe en `DESIGN.md` y se revisa sobre lo construido. Producto: ver `PRODUCT.md`.
 
 ## La idea que ordena todo
 
@@ -11,6 +11,7 @@ El sitio actual lista funciones. El nuevo cuenta **un día en la clínica**: rec
 | Página | Para qué | Contenido |
 |---|---|---|
 | Inicio `/` | Entender en 10 s y pedir demo | Promesa + CTA · lo que hoy se pierde · un día en la clínica · especialidad · cambiarse es fácil · prueba · precios en una línea · confianza · CTA |
+| Especialidades `/especialidades` | Que cualquier especialidad se vea incluida | El núcleo sirve a todas; módulos propios de odontología y kinesiología como ejemplos; "¿tu especialidad no está?" con contacto |
 | Odontología `/odontologia` | SEO y detalle de especialidad | Odontograma (dentición mixta), periodontograma, presupuesto por pieza y por fases, cuotas, laboratorio, ATM y ortodoncia, aranceles por obra social, pesos y dólares |
 | Kinesiología `/kinesiologia` | SEO y detalle de especialidad | Tratamientos FKT con sesiones numeradas, cupo por horario y turnos grupales, reprogramación por feriados, ausentes, migración desde KinesioPlus, módulo Entrenamiento |
 | Precios `/precios` | Decidir plan y sacarse dudas | 3 planes, anual, precio fundador, qué incluye, costo de WhatsApp, créditos de IA, preguntas frecuentes (tipo de cambio, baja, migración, prueba) |
@@ -21,10 +22,10 @@ Los anclas viejas (`/#precios`, `/#seguridad`, `/#praxia`) redirigen a las pági
 
 ## Inicio, sección por sección
 
-1. **Promesa.** Titular sobre el resultado para el dueño (turnos, cobros y liquidaciones en orden), una línea de cómo (núcleo + módulo de tu especialidad), CTA "Pedí una demo" y "Probalo 15 días". A la derecha, la agenda de la clínica recreada en HTML con varios profesionales y la sala de espera moviéndose.
+1. **Promesa.** Titular sobre el resultado para el dueño (turnos, cobros y liquidaciones en orden), sin nombrar especialidades, CTA "Pedí una demo" y "Probalo 15 días". A la derecha, la agenda de la clínica recreada en HTML con varios profesionales y la sala de espera moviéndose.
 2. **Lo que hoy se pierde.** Tres situaciones del dueño con su costo concreto (el turno que no vino, la liquidación a mano, la ficha que no aparece), cada una con su respuesta en Praxia al lado. Sin íconos ni tarjetas.
 3. **Un día en la clínica.** Recorrido en 5 momentos (recepción → recordatorio → consulta → cobro → fin de mes), cada uno con su pieza de UI recreada. En el celular, en vertical; en la computadora, con desplazamiento.
-4. **Tu especialidad.** Dos entradas fuertes, Odontología y Kinesiología, con su pieza característica (odontograma que se marca, serie de sesiones FKT) y link a su página.
+4. **Tu especialidad.** El núcleo sirve a cualquier especialidad; odontología y kinesiología aparecen como los módulos más completos (odontograma, sesiones FKT), junto a otras especialidades que ya trabajan con el núcleo. Link a Especialidades.
 5. **Cambiarse es fácil.** Migramos tus pacientes (Excel, KinesioPlus, Google Calendar), puesta en marcha por videollamada, 15 días gratis sin tarjeta, sin permanencia.
 6. **Clínicas que ya lo usan.** Testimonios con nombre, foto y clínica cuando lleguen. Hasta entonces la sección no se publica: nada de citas inventadas.
 7. **Precio en una línea.** "Pagás por quien atiende, la recepción va sin cargo. Desde USD 29." Link a Precios.
@@ -46,7 +47,7 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Fases (un PR cada una)
 
 0. **Producto y plan.** `PRODUCT.md` y este documento. Hecho.
-1. **Dirección visual.** Paleta, tipografía, composición y movimiento nuevos, escritos en `DESIGN.md`; se aprueban antes de construir.
+1. **Dirección visual.** Dos tiradas descartadas. Punto de partida: la agenda de turnos en papel (columnas por profesional, lo escrito a mano pasando a Praxia), todavía sin convencer del todo; explorar variantes antes de fijarla en `DESIGN.md`. Bocetos en `.impeccable/mocks/decision/model-pick.html`.
 2. **Base en Astro.** Migrar las páginas actuales 1:1, deploy subiendo `dist/`, `lead.php` en `public/`, CI de chequeo adaptado. Riesgo: el FTP borra lo que había subido y ya no está; revisar qué archivos del servidor no están en git (video de 30 s, `praxia-lead-config.php`) antes del primer deploy.
 3. **Inicio nuevo** con las piezas de UI.
 4. **Odontología y Kinesiología.**

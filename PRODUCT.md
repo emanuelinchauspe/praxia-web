@@ -12,9 +12,9 @@ Astro con salida estática (decidido 01/12/2026). Se sigue publicando por FTP en
 
 ## Users
 
-Primario: el dueño o la dueña de una clínica de odontología o kinesiología en Argentina, con 2 a 15 profesionales y recepción. Decide y paga. Hoy reparte el trabajo entre WhatsApp, papel, Excel o un sistema viejo (KinesioPlus), y a fin de mes no sabe con certeza cuánto cobró cada profesional ni cuánto se perdió en ausencias.
+Primario: el dueño o la dueña de una clínica o consultorio de salud en Argentina, de cualquier especialidad, con 2 a 15 profesionales y recepción. Decide y paga. Hoy reparte el trabajo entre WhatsApp, papel, Excel o un sistema viejo (KinesioPlus), y a fin de mes no sabe con certeza cuánto cobró cada profesional ni cuánto se perdió en ausencias.
 
-Secundario: el profesional que atiende solo o con una recepcionista (plan Esencial).
+Secundario: el profesional que atiende solo o con una recepcionista (plan Esencial). Hoy los clientes son sobre todo de odontología y kinesiología, pero el sitio no tiene que alejar a otras especialidades (psicología, nutrición, fonoaudiología, etc.).
 
 Quien llega al sitio viene de Instagram, Facebook, una recomendación o una demo, casi siempre desde el celular.
 
@@ -24,7 +24,7 @@ Praxia es el sistema de gestión de la clínica: turnos, historia clínica, pres
 
 ## Positioning
 
-- Un núcleo común (agenda, historia clínica, presupuestos, caja, analítica) más un módulo por especialidad; una especialidad por clínica.
+- Multiespecialidad: un núcleo común (agenda, historia clínica, presupuestos, caja, analítica) que sirve a cualquier especialidad, más módulos propios donde los hay. Odontología y kinesiología son los módulos más desarrollados hoy; se muestran como ejemplos, nunca como límite (decidido 01/12/2026).
 - Se paga por profesional que atiende; la recepción va sin cargo.
 - La migración la hace Praxia (Excel, KinesioPlus, Google Calendar) y la puesta en marcha es por videollamada.
 - Cada pago queda a nombre de quien hizo la prestación: liquidación por profesional sin planillas paralelas, incluso con pacientes compartidos.
@@ -63,7 +63,7 @@ Todo lo que el sitio afirme tiene que existir en la app. Ante la duda, se pregun
 
 ## Product Principles
 
-1. Claridad antes que impresión: el dueño de clínica entiende qué gana en la primera pantalla.
+1. Claridad antes que impresión: el dueño de clínica entiende qué gana en la primera pantalla, sea cual sea su especialidad.
 2. Mostrar la clínica funcionando (turnos, cobros, liquidaciones) en vez de listar funciones.
 3. Bajar el miedo al cambio: migración hecha por nosotros, prueba gratis, sin permanencia.
 4. Transparencia como prueba: precios, costos de WhatsApp, datos que salen con la IA y seguridad, a la vista.
