@@ -1,4 +1,5 @@
-# Chequeo del sitio en cada PR y en cada push a main: HTML bien cerrado, ids
+# Chequeo del sitio en cada PR y en cada push a main: compila con Astro y
+# revisa dist/: HTML bien cerrado, ids
 # únicos, imágenes con alt y links/recursos locales y anclas que existan.
 # También es el check que exige el guard de merge de praxia-app
 # (scripts/claude/guardMerge.mjs) para que Claude pueda mergear la web.
@@ -19,5 +20,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Compilar (Astro → dist/)
+        run: npm ci && npm run build
+
       - name: HTML, links y anclas
-        run: python3 .github/scripts/check-site.py
+        run: python3 .github/scripts/check-site.py dist

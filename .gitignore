@@ -4,3 +4,8 @@ praxia-lead-config.php
 app/
 .impeccable/*
 !.impeccable/config.json
+
+# Astro
+node_modules/
+dist/
+.astro/

@@ -9,7 +9,7 @@ ni pipeline con la app.
 
 Colores, tipografías (Outfit + IBM Plex Mono) e isotipo son los mismos que usa la
 app real, copiados 1:1 de `src/index.css` y `public/brand/` del repo `praxia-app`
-— ver el bloque de tokens al principio de `assets/css/style.css`. Si el manual de
+— ver el bloque de tokens al principio de `public/assets/css/style.css`. Si el manual de
 marca cambia, actualizar acá y, por separado, en `praxia-app` (son dos repos sin
 build compartido).
 
@@ -19,26 +19,29 @@ puntual, para detalles (subrayados, eyebrows, un gradiente muy sutil).
 
 ## Ver el sitio en local
 
-No requiere `npm install` ni build — es HTML servido tal cual:
+Astro, salida 100 % estática:
 
 ```bash
-python3 -m http.server 8080
-# o: npx serve .
+npm install
+npm run dev        # http://localhost:4321, recarga al guardar
+npm run build      # arma dist/
+npm run check      # chequea dist/ (HTML, alt, links y anclas)
 ```
-
-Y abrir `http://localhost:8080`.
 
 ## Estructura
 
 ```
-index.html
-assets/
-  css/style.css
-  js/main.js          # reveal on scroll, menú mobile, header al hacer scroll
-  img/
-    praxia-icon.svg, praxia-icon-blanco.svg, favicon.svg
-    screenshots/       # capturas reales de la app (ver abajo)
+src/pages/*.astro     # una página por archivo; sale como index.html, demo.html…
+public/               # se copia tal cual a dist/
+  .htaccess, lead.php
+  assets/css, js, img, video
+DESIGN.md             # dirección visual del sitio nuevo
+docs/                 # plan del sitio nuevo
 ```
+
+Las páginas son el HTML de antes con `is:inline` en `<script>` y `<style>`, para
+que Astro no los procese. `compressHTML` está apagado y `build.format` es
+`file`, así las URLs no cambian.
 
 Si falta una captura (o el archivo todavía no existe), `main.js` la reemplaza por
 un placeholder con ícono en vez de mostrar el ícono de imagen rota del navegador
@@ -53,10 +56,8 @@ ver el README de esa carpeta ahí.
 
 ## Deploy
 
-Todavía no está conectado a ningún hosting. Al ser 100% estático, sirve cualquier
-opción simple: cPanel (subdominio o `/`), Netlify, Vercel o GitHub Pages apuntando
-a la raíz de este repo. Se dejó así a propósito para no decidir dominio/subdominio
-final de antemano.
+Cada push a `main` compila y sube `dist/` a Ferozo (`public_html`) por FTP
+(`.github/workflows/deploy.yml`). Nunca toca `app/` ni `praxia-lead-config.php`.
 
 ## Píxel de Meta y API de conversiones
 

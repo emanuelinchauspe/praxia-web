@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Chequeo del sitio antes de publicar (lo corre .github/workflows/check.yml).
 
-Sin dependencias: solo la biblioteca estándar. Revisa cada .html de la raíz:
+Sin dependencias: solo la biblioteca estándar. Revisa cada .html de la carpeta
+que se le pase (por defecto dist/, lo que arma `npm run build`):
 - que las etiquetas abran y cierren bien (sin cierres sueltos ni de más);
 - que los id no se repitan;
 - que cada <img> tenga alt;
@@ -17,7 +18,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[2]
+ROOT = (REPO / (sys.argv[1] if len(sys.argv) > 1 else "dist")).resolve()
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 # Etiquetas que HTML permite dejar sin cerrar: no se exige su cierre.
 OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "thead", "tbody", "tfoot", "option", "optgroup"}
