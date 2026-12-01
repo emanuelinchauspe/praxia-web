@@ -40,6 +40,11 @@
      puntual —un subrayado, un punto— para no gastar el acento en decoración. */
   --color-spark: #2e8ea8;
   --color-spark-rgb: 46, 142, 168;
+  /* El celeste de chispa da 3,8:1 sobre blanco: sirve para detalles, no
+     para texto chico. Para texto (o texto bone encima) va esta variante
+     más oscura del mismo tono, que pasa AA (5,7:1 y 5,5:1). */
+  --color-spark-text: #1f6f86;
+  --color-success-strong: #217a5f;
 
   --radius-sm: 2px;
   --notch: 16px;
@@ -777,7 +782,7 @@ section[id] {
 }
 
 .specialty-card:hover .ficha-tag {
-  background: var(--color-spark);
+  background: var(--color-spark-text);
 }
 
 .chip-row {

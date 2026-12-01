@@ -1,0 +1,23 @@
+# Chequeo del sitio en cada PR y en cada push a main: HTML bien cerrado, ids
+# únicos, imágenes con alt y links/recursos locales y anclas que existan.
+# También es el check que exige el guard de merge de praxia-app
+# (scripts/claude/guardMerge.mjs) para que Claude pueda mergear la web.
+name: Chequeo del sitio
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: HTML, links y anclas
+        run: python3 .github/scripts/check-site.py
