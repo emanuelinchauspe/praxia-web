@@ -112,7 +112,31 @@ const nav = [
     </video>
   </dialog>
 
+  <dialog class="visor" id="visor" aria-label="Pantalla de Praxia">
+    <button type="button" class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+    </button>
+    <img id="visor-img" alt="" />
+  </dialog>
+
   <script>
+    // Capturas: los links con data-visor abren la imagen entera en el visor
+    // (Escape o cualquier clic lo cierran); sin JS el link abre la imagen.
+    const visor = document.getElementById('visor') as HTMLDialogElement | null;
+    const visorImg = document.getElementById('visor-img') as HTMLImageElement | null;
+    if (visor && visorImg && typeof visor.showModal === 'function') {
+      document.querySelectorAll<HTMLAnchorElement>('a[data-visor]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          visorImg.src = a.href;
+          visorImg.alt = a.querySelector('img')?.alt ?? '';
+          visor.showModal();
+          visor.scrollTop = 0;
+        });
+      });
+      visor.addEventListener('click', () => visor.close());
+    }
+
     // Video de 30 s: los links con data-video lo abren en el diálogo; sin JS
     // (o sin <dialog>) el link abre el MP4.
     const dialog = document.getElementById('video') as HTMLDialogElement | null;
@@ -328,5 +352,39 @@ const nav = [
     .video {
       width: min(420px, 92vw);
     }
+  }
+
+  .visor {
+    width: min(1280px, 94vw);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: var(--bone);
+    border-radius: 3px;
+    overflow: auto;
+    cursor: zoom-out;
+  }
+  .visor::backdrop {
+    background: rgba(18, 30, 41, 0.85);
+  }
+  .visor img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .visor-cerrar {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--ink-deep);
+    border: 0;
+    border-radius: 50%;
+    color: var(--bone);
+    cursor: pointer;
+    z-index: 1;
   }
 </style>
