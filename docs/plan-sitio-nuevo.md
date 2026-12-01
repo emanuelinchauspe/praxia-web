@@ -58,7 +58,7 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Fases (un PR cada una)
 
 0. **Producto y plan.** `PRODUCT.md` y este documento. Hecho.
-1. **Dirección visual.** Dos tiradas descartadas. Punto de partida: la agenda de turnos en papel (columnas por profesional, lo escrito a mano pasando a Praxia), todavía sin convencer del todo; explorar variantes antes de fijarla en `DESIGN.md`. Bocetos en `.impeccable/mocks/decision/model-pick.html`; versión con la paleta de Praxia (tinta, hueso, celeste, verde, ladrillo; Outfit + Kalam para lo escrito a mano) en `agenda-praxia.html`, aprobada como rumbo el 01/12.
+1. **Dirección visual.** Hecho: la agenda de turnos en papel que pasa a Praxia, con la paleta de Praxia, fijada en `DESIGN.md` el 01/12. Referencia construida en `.impeccable/mocks/decision/agenda-praxia.html`.
 2. **Base en Astro.** Migrar las páginas actuales 1:1, deploy subiendo `dist/`, `lead.php` en `public/`, CI de chequeo adaptado. Riesgo: el FTP borra lo que había subido y ya no está; revisar qué archivos del servidor no están en git (video de 30 s, `praxia-lead-config.php`) antes del primer deploy.
 3. **Inicio nuevo** con las piezas de UI.
 4. **Odontología y Kinesiología.**
@@ -68,4 +68,3 @@ Con datos de ejemplo, livianas, accesibles, que respetan `prefers-reduced-motion
 ## Pendiente de vos
 
 - Pedir testimonios (frase, foto, permiso para nombre y clínica) a LAM, A-Mar Salud, MVP y Urrutipi.
-- Aprobar la dirección visual de la fase 1.
