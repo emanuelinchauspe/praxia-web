@@ -34,7 +34,7 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261026c" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201a" />
   <script src="assets/js/pixel.js?v=20261026b"></script>
   <script src="assets/js/origen.js?v=20261026b"></script>
 </head>
@@ -58,6 +58,7 @@
           <a href="#producto">Producto</a>
           <a href="#funcionalidades">Funcionalidades</a>
           <a href="#especialidades">Especialidades</a>
+          <a href="#praxia">PraxIA</a>
           <a href="#precios">Precios</a>
           <a href="#seguridad">Seguridad</a>
           <a href="#contacto">Contacto</a>
@@ -438,6 +439,115 @@
       </div>
     </section>
 
+    <!-- ==================== PRAXIA (IA) ==================== -->
+    <section id="praxia" class="ai-band">
+      <div class="container">
+        <div class="ai-head reveal">
+          <h2>PraxIA, tu asistente<br />en el consultorio.</h2>
+          <p class="lede">Escribís o dictás como te sale entre paciente y paciente. PraxIA lo ordena, te resume la ficha antes del turno y le explica el presupuesto al paciente. Propone; vos revisás y guardás.</p>
+        </div>
+
+        <div class="ai-grid">
+          <div class="ai-demo reveal" id="ai-demo">
+            <div class="ai-card">
+            <div class="ai-tabs" role="tablist" aria-label="Qué hace PraxIA">
+              <button type="button" class="ai-tab" role="tab" id="ai-tab-evolucion" aria-controls="ai-panel-evolucion" aria-selected="true">Evolución</button>
+              <button type="button" class="ai-tab" role="tab" id="ai-tab-turno" aria-controls="ai-panel-turno" aria-selected="false" tabindex="-1">Pre-consulta</button>
+              <button type="button" class="ai-tab" role="tab" id="ai-tab-presupuesto" aria-controls="ai-panel-presupuesto" aria-selected="false" tabindex="-1">Presupuesto</button>
+            </div>
+
+            <div class="ai-sheet">
+              <!-- 1. Notas sueltas → evolución redactada, con una duda marcada -->
+              <div class="ai-panel" role="tabpanel" id="ai-panel-evolucion" aria-labelledby="ai-tab-evolucion">
+                <p class="ai-label">Lo que escribió la odontóloga · Gómez, Lucía · 24/11</p>
+                <p class="ai-input">36 cond 2da ses. anest artic 4% 1 tubo. instrum + irrig hipoclorito, medicac hidróxido ca. tranqui, refiere menos dolor q la vez pasada. prox: obturación conductos y ver 19</p>
+                <button type="button" class="btn btn-primary ai-run" data-busy="Ordenando…">✦ Ordenar con PraxIA</button>
+                <div class="ai-output" aria-live="polite">
+                  <p class="ai-label">Borrador de PraxIA · revisalo antes de guardar</p>
+                  <p class="ai-text">Se realizó la segunda sesión del tratamiento de conducto en 36, con anestesia de articaína al 4 % (1 tubo). Instrumentación e irrigación con hipoclorito de sodio; medicación intraconducto con hidróxido de calcio. Refiere menos dolor que en la sesión anterior. Próximo paso: obturación de conductos y <mark class="ai-doubt">control de 19</mark>.</p>
+                  <p class="ai-flag">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9.5 17h-19z" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke-linecap="round"/></svg>
+                    <span><strong>Revisá “19”:</strong> no es una pieza en notación FDI. PraxIA no lo corrige por su cuenta.</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- 2. Turno de hoy → nota para leer antes de atender -->
+              <div class="ai-panel" role="tabpanel" id="ai-panel-turno" aria-labelledby="ai-tab-turno">
+                <p class="ai-label">Turnos de hoy</p>
+                <div class="ai-appt">
+                  <span class="ai-appt-time">09:30</span>
+                  <span class="ai-appt-who"><strong>Gómez, Lucía</strong> Conducto 36 · 3.ª sesión</span>
+                  <span class="ai-appt-status">Confirmado</span>
+                </div>
+                <button type="button" class="btn btn-primary ai-run" data-busy="Preparando…">✦ Preparar con PraxIA</button>
+                <div class="ai-output" aria-live="polite">
+                  <p class="ai-label">Nota pre-consulta</p>
+                  <ul class="ai-note">
+                    <li>Conducto 36, 3.ª sesión: hoy toca la obturación.</li>
+                    <li><strong>Alergia a la penicilina.</strong> Sin medicación registrada.</li>
+                    <li>Última vez (24/11): instrumentación y medicación con hidróxido de calcio; refirió menos dolor.</li>
+                    <li>Pendiente del presupuesto: obturación compuesta en 16.</li>
+                    <li>Saldo: $ 210.000.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 3. Presupuesto → mensaje en palabras simples para el paciente -->
+              <div class="ai-panel" role="tabpanel" id="ai-panel-presupuesto" aria-labelledby="ai-tab-presupuesto">
+                <p class="ai-label">Presupuesto para Lucía Gómez</p>
+                <table class="doc-table ai-budget">
+                  <tbody>
+                    <tr><td>Consulta y diagnóstico</td><td>—</td><td>$ 25.000</td></tr>
+                    <tr><td>Obturación compuesta</td><td>16</td><td>$ 68.000</td></tr>
+                    <tr><td>Tratamiento de conducto</td><td>36</td><td>$ 210.000</td></tr>
+                  </tbody>
+                </table>
+                <button type="button" class="btn btn-primary ai-run" data-busy="Redactando…">✦ Explicar con PraxIA</button>
+                <div class="ai-output" aria-live="polite">
+                  <p class="ai-label">Mensaje para Lucía · lo revisás y lo mandás por WhatsApp</p>
+                  <p class="ai-text ai-message">Hola Lucía, te cuento en palabras simples lo que vamos a hacer. Primero, una consulta para revisar todo ($ 25.000). Después arreglamos la muela 16 con una obturación del color del diente ($ 68.000). En la 36 hacemos un tratamiento de conducto, que limpia el interior del diente para conservarlo y que deje de doler ($ 210.000). En total son $ 303.000. Cualquier duda, escribinos.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+            <p class="ai-sample">Ejemplo con datos inventados. En la app, cada uso consume 1 crédito.</p>
+          </div>
+
+          <div class="ai-side reveal">
+            <ul class="ai-uses">
+              <li>Dictado de evoluciones</li>
+              <li>Dictado de odontograma y periodontograma</li>
+              <li>Resumen del paciente</li>
+              <li>Nota pre-consulta</li>
+              <li>Presupuestos e indicaciones explicados al paciente</li>
+            </ul>
+
+            <div class="ai-rules">
+              <div class="ai-rule">
+                <h3>La IA propone, vos decidís.</h3>
+                <p>Nada entra a la historia clínica sin que el profesional lo revise y lo guarde. Lo que sale de un borrador queda marcado “Hecho con PraxIA”.</p>
+              </div>
+              <div class="ai-rule">
+                <h3>Cada uno ve lo suyo.</h3>
+                <p>PraxIA usa solo lo que esa persona ya puede ver en la ficha, según sus permisos.</p>
+              </div>
+              <div class="ai-rule">
+                <h3>Lo justo, y sin guardar.</h3>
+                <p>Para cada uso se envían a Anthropic, fuera de Argentina, el nombre de pila, la edad y los datos clínicos necesarios; el audio del dictado lo pasa a texto ElevenLabs. Nunca DNI, teléfono, email ni número de afiliado. Praxia no guarda el audio ni los textos, y Anthropic no los usa para entrenar modelos.</p>
+              </div>
+              <div class="ai-rule">
+                <h3>La activa la clínica.</h3>
+                <p>Se prende desde Configuración, aceptando estas condiciones, y se apaga cuando quieras.</p>
+              </div>
+            </div>
+
+            <p class="ai-credits">Incluida en todos los planes: <strong>100, 300 o 600 usos por mes</strong>. <a href="#precios">Ver precios</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== PRECIOS ==================== -->
     <section id="precios">
       <div class="container">
@@ -499,7 +609,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Logo y colores de tu clínica en la app, los PDF y la firma de consentimientos</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Admin sin cargo si no atiende, y recepción incluida en cada plan</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Recordatorios automáticos por WhatsApp desde tu propio número: el paciente confirma con un botón y el turno queda confirmado solo. Meta le cobra cada mensaje a la clínica (unos USD 0,03); el recordatorio manual, con el mensaje ya armado, no tiene costo</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Asistente de IA para dictar y ordenar la historia clínica: 100, 300 o 600 acciones por mes según el plan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <a href="#praxia">PraxIA</a>, el asistente de IA: dictado, evoluciones ordenadas, resumen y nota pre-consulta. 100, 300 o 600 usos por mes según el plan</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Backup diario cifrado</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Acceso desde la computadora y el celular</li>
           </ul>
@@ -598,6 +708,7 @@
       <nav class="footer-links">
         <a href="#funcionalidades">Funcionalidades</a>
         <a href="#especialidades">Especialidades</a>
+        <a href="#praxia">PraxIA</a>
         <a href="#precios">Precios</a>
         <a href="#seguridad">Seguridad</a>
         <a href="privacidad.html">Privacidad</a>
@@ -634,6 +745,6 @@
     </video>
   </dialog>
 
-  <script src="assets/js/main.js?v=20261026b"></script>
+  <script src="assets/js/main.js?v=20261201a"></script>
 </body>
 </html>

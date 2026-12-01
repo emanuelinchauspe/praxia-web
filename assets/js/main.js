@@ -163,6 +163,56 @@
     });
   });
 
+  // PraxIA: solapas de la demo (flechas para moverse, como un tablist) y el
+  // botón de cada una, que muestra el borrador después de un instante. No
+  // llama a ninguna IA: el texto ya está en el HTML.
+  var aiTabs = Array.prototype.slice.call(document.querySelectorAll('.ai-tab'));
+  function selectAiTab(tab, focus) {
+    aiTabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  if (aiTabs.length) {
+    selectAiTab(aiTabs[0], false);
+    aiTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        selectAiTab(tab, false);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = aiTabs[(i + 1) % aiTabs.length];
+        if (e.key === 'ArrowLeft') next = aiTabs[(i - 1 + aiTabs.length) % aiTabs.length];
+        if (e.key === 'Home') next = aiTabs[0];
+        if (e.key === 'End') next = aiTabs[aiTabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          selectAiTab(next, true);
+        }
+      });
+    });
+  }
+  document.querySelectorAll('.ai-run').forEach(function (btn) {
+    var output = btn.parentNode.querySelector('.ai-output');
+    btn.addEventListener('click', function () {
+      // "Ver de nuevo": vuelve a armar el borrador desde cero.
+      output.classList.remove('is-shown');
+      btn.classList.remove('is-done');
+      btn.disabled = true;
+      btn.textContent = btn.getAttribute('data-busy');
+      window.setTimeout(function () {
+        output.classList.add('is-shown');
+        btn.disabled = false;
+        btn.classList.add('is-done');
+        btn.textContent = 'Ver de nuevo';
+      }, 900);
+    });
+  });
+
   // Capturas todavía no generadas (o que fallen al cargar): mostramos el
   // placeholder con ícono en vez de un ícono de imagen rota del navegador.
   document.querySelectorAll('.shot').forEach(function (img) {
