@@ -1,0 +1,282 @@
+---
+// Odontología (fase 4 del plan en docs/plan-sitio-nuevo.md).
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Funcion from '../components/Funcion.astro';
+import Odontograma from '../components/Odontograma.astro';
+import Cierre from '../components/Cierre.astro';
+
+// Dentición mixta: permanentes afuera, de leche al medio.
+const permanentes = [
+  { n: 16, e: '' }, { n: 15, e: 'sin' }, { n: 14, e: 'sin' }, { n: 13, e: 'sin' },
+  { n: 12, e: '' }, { n: 11, e: 'nueva' },
+];
+const temporarias = [
+  { n: 55, e: '' }, { n: 54, e: 'a' }, { n: 53, e: '' }, { n: 52, e: 'aus' }, { n: 51, e: 'sug' },
+];
+
+const perio = [
+  { n: 17, ps: [3, 2, 3], sangra: false },
+  { n: 16, ps: [5, 4, 6], sangra: true },
+  { n: 15, ps: [3, 3, 2], sangra: false },
+  { n: 14, ps: [2, 4, 3], sangra: true },
+];
+
+const tambien = [
+  'Ficha de ATM y seguimiento de ortodoncia, dentro de la misma historia clínica.',
+  'Fotos y radiografías en la ficha, con carga de varias a la vez y versiones.',
+  'Consentimientos que el paciente firma a distancia, con el logo de tu clínica.',
+  'Dictado del odontograma y del periodontograma con PraxIA.',
+];
+---
+<Sitio
+  title="Software para consultorios odontológicos — Praxia"
+  description="Odontograma con dentición mixta, periodontograma, presupuesto por pieza y en cuotas, laboratorio y aranceles por obra social, sobre la agenda, la historia clínica y la caja de Praxia."
+>
+  <Cabecera
+    titulo="El consultorio odontológico, <em>de la pieza a la caja</em>."
+    bajada="Odontograma, periodontograma, presupuesto por pieza y laboratorio, sobre la misma agenda, historia clínica y caja que usa toda la clínica."
+  >
+    <div class="piece" slot="pieza"><Odontograma /></div>
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="odo-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="odo-titulo">Lo que el sillón necesita, sin otra planilla al lado.</h2>
+      </div>
+      <ol class="funciones">
+        <Funcion titulo="Odontograma por pieza y por cara, también en dentición mixta" id="odontograma">
+          <p>
+            Marcás en celeste lo que hay que hacer y en rojo lo realizado. Para chicos, la ficha mixta muestra
+            permanentes y de leche en cuatro filas, con las piezas que todavía no erupcionaron.
+          </p>
+          <p>
+            Cuando erupciona una permanente, Praxia sugiere marcar ausente la de leche que reemplaza.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Odontograma <span>Dentición mixta</span></p>
+            <div class="mixta num" aria-hidden="true">
+              <div class="fila">
+                {permanentes.map((p) => <span class:list={['pz', p.e]}>{p.n}</span>)}
+              </div>
+              <div class="fila temporal">
+                {temporarias.map((p) => <span class:list={['pz', p.e]}>{p.n}</span>)}
+              </div>
+            </div>
+            <p class="sr">
+              Ficha mixta de ejemplo: la 11 acaba de erupcionar y Praxia sugiere marcar ausente la 51.
+            </p>
+            <span class="typed appear" style="--d:0">Erupcionó la 11 · ¿Marcar ausente la 51?</span>
+            <p class="ley">
+              <span><i class="sin"></i>Sin erupcionar</span>
+              <span><i class="a"></i>A realizar</span>
+              <span><i class="aus"></i>Ausente</span>
+            </p>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Periodontograma con controles comparados" id="periodontograma">
+          <p>
+            Profundidad de sondaje y nivel de inserción por sitio, cargados con el teclado o dictados. Gráfico
+            por pieza, comparación entre un control y el anterior, e informe en PDF.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Periodontograma <span>Control del 9/12</span></p>
+            <table class="tabla rayada num">
+              <thead>
+                <tr><th scope="col">Pieza</th><th scope="col">Sondaje vestibular (mm)</th><th scope="col">Sangrado</th></tr>
+              </thead>
+              <tbody>
+                {perio.map((p) => (
+                  <tr>
+                    <td>{p.n}</td>
+                    <td class="ps">
+                      {p.ps.map((v) => <span class:list={{ alerta: v >= 4 }}>{v}</span>)}
+                    </td>
+                    <td>{p.sangra ? 'Sí' : 'No'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <span class="typed ok appear" style="--d:0">Pieza 16 · de 7 a 6 mm desde el control del 3/9</span>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Presupuesto por pieza, por fases y en cuotas" id="presupuesto">
+          <p>
+            Cada prestación con su pieza y lo urgente en la primera fase. El paciente lo firma y, si lo
+            financia, Praxia lleva la cuenta de cada cuota: cuál pagó y cuál falta.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Presupuesto <span>Paz, Julián</span></p>
+            <table class="tabla num">
+              <thead>
+                <tr><th scope="col">Prestación</th><th scope="col">Pieza</th><th scope="col">Importe</th></tr>
+              </thead>
+              <tbody>
+                <tr class="fase"><th colspan="3" scope="colgroup">Fase 1 · Urgencia</th></tr>
+                <tr><td>Extracción</td><td>48</td><td>$ 95.000</td></tr>
+                <tr><td>Obturación</td><td>46</td><td>$ 70.000</td></tr>
+                <tr class="fase"><th colspan="3" scope="colgroup">Fase 2 · Rehabilitación</th></tr>
+                <tr><td>Incrustación</td><td>46</td><td>$ 260.000</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="2">Total</th><td>$ 425.000</td></tr>
+                <tr class="suave"><td colspan="2">Anticipo y 5 cuotas</td><td>$ 70.834</td></tr>
+              </tfoot>
+            </table>
+            <span class="typed ok appear" style="--d:0">Cuota 2 de 5 · Pagada el 4/12</span>
+            <span class="typed appear" style="--d:1">Cuota 3 de 5 · Vence el 4/1</span>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Laboratorio: que la corona llegue antes que el paciente" id="laboratorio">
+          <p>
+            Cada trabajo con su laboratorio, fechas y costo. Si el paciente tiene turno para colocarlo y el
+            trabajo todavía no volvió, la agenda y el Inicio avisan antes.
+          </p>
+          <p>Lo que se le paga al laboratorio sale de la caja como gasto, y al paciente le avisás por WhatsApp cuando llega.</p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Laboratorio <span>Trabajos</span></p>
+            <table class="tabla rayada num">
+              <tbody>
+                <tr><td>Corona 36<small>Gómez, Lucía · Lab. Sur</small></td><td>Enviado 2/12<small>Vuelve 9/12</small></td></tr>
+                <tr><td>Incrustación 46<small>Paz, Julián · Lab. Sur</small></td><td>Recibido 4/12<small>$ 85.000 pagado</small></td></tr>
+                <tr><td>Placa de relajación<small>Cabrera, Sofía · Dental Norte</small></td><td>Entregado 1/12</td></tr>
+              </tbody>
+            </table>
+            <span class="typed bad appear" style="--d:0">Gómez, Lucía · Turno jue 10/12 · La corona no volvió</span>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Aranceles por obra social, en pesos y en dólares" id="obras-sociales">
+          <p>
+            Importás la planilla de aranceles de cada obra social y, al cargar la prestación, Praxia propone
+            cuánto paga la obra social según el plan del paciente.
+          </p>
+          <p>Lo particular se cobra en pesos o en dólares, y la caja y las liquidaciones los llevan por separado.</p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Nueva prestación <span>Benítez, Rodrigo · OSDE 310</span></p>
+            <dl class="campos">
+              <dt>Prestación</dt><dd>Obturación compuesta · 26</dd>
+              <dt>Valor</dt><dd class="num">$ 92.000</dd>
+            </dl>
+            <span class="typed appear" style="--d:0">A cargo de OSDE 310 · $ 54.300</span>
+            <span class="typed ok appear" style="--d:1">A cargo del paciente · $ 37.700</span>
+          </div>
+        </Funcion>
+      </ol>
+
+      <div class="tambien">
+        <h2>Y además</h2>
+        <ul>
+          {tambien.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="Mostranos tu consultorio."
+    bajada="En la demo cargamos un odontograma, un presupuesto y un trabajo de laboratorio con tus prestaciones. Después, 15 días gratis con tus pacientes ya migrados."
+  />
+</Sitio>
+
+<style>
+  .mixta {
+    display: grid;
+    gap: 6px;
+  }
+  .fila {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .fila.temporal {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 calc((100% - 5 * 6px) / 12);
+  }
+  .pz {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border: 1.5px solid var(--graphite);
+    border-radius: 2px;
+    background: var(--bone);
+    font-weight: 600;
+  }
+  .pz.sin {
+    border-style: dashed;
+    color: var(--graphite);
+    background: transparent;
+  }
+  .pz.a {
+    background: rgba(46, 142, 168, 0.18);
+    border-color: var(--spark);
+  }
+  .pz.aus {
+    color: var(--graphite);
+    text-decoration: line-through;
+    text-decoration-color: var(--danger);
+    text-decoration-thickness: 2px;
+  }
+  .pz.nueva {
+    border-color: var(--success);
+    background: rgba(46, 155, 122, 0.13);
+  }
+  .pz.sug {
+    border-color: var(--danger);
+  }
+  .ley {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ley i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .ley .sin {
+    border: 1.5px dashed var(--graphite);
+  }
+  .ley .a {
+    background: var(--spark);
+  }
+  .ley .aus {
+    background: var(--danger);
+  }
+  .ps {
+    display: flex;
+    gap: 14px;
+    justify-content: flex-start;
+  }
+  .tabla td.ps {
+    text-align: left;
+  }
+
+  .tambien {
+    margin-top: clamp(64px, 9vw, 112px);
+    max-width: 760px;
+  }
+  .tambien h2 {
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+  .tambien ul {
+    margin-top: 18px;
+  }
+  .tambien li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tambien li:first-child {
+    border-top: 1px solid var(--rule);
+  }
+</style>

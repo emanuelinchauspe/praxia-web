@@ -5,6 +5,7 @@ import Portada from '../components/Portada.astro';
 import UnDia from '../components/UnDia.astro';
 import Odontograma from '../components/Odontograma.astro';
 import SerieFkt from '../components/SerieFkt.astro';
+import Cierre from '../components/Cierre.astro';
 
 const perdidas = [
   {
@@ -53,6 +54,7 @@ const cambio = [
 ];
 ---
 <Sitio
+  inicio
   title="Praxia — Gestión de clínicas y consultorios: turnos, caja y liquidaciones"
   description="Praxia es el sistema de gestión para clínicas y consultorios de salud en Argentina: agenda por profesional, recordatorios por WhatsApp, historia clínica, caja y liquidación de cada profesional a fin de mes."
 >
@@ -102,6 +104,7 @@ const cambio = [
           <h3>Odontología</h3>
           <p>Odontograma con dentición mixta, periodontograma, presupuesto por pieza y laboratorio.</p>
           <div class="piece"><Odontograma /></div>
+          <a class="mas" href="odontologia.html">Todo lo de odontología</a>
         </div>
         <div class="modulo">
           <h3>Kinesiología</h3>
@@ -110,11 +113,12 @@ const cambio = [
             renumera sola.
           </p>
           <div class="piece"><SerieFkt /></div>
+          <a class="mas" href="kinesiologia.html">Todo lo de kinesiología</a>
         </div>
       </div>
       <p class="otra">
         ¿Tu especialidad es otra? El núcleo ya cubre turnos, fichas, cobros y liquidaciones.
-        <a href="demo.html">Contanos cómo trabajás en la demo</a>.
+        <a href="especialidades.html">Mirá qué trae el núcleo</a> o contanos cómo trabajás en la demo.
       </p>
     </div>
   </section>
@@ -162,19 +166,7 @@ const cambio = [
     </div>
   </section>
 
-  <section class="cierre" id="contacto" aria-labelledby="cierre-titulo">
-    <div class="wrap">
-      <h2 id="cierre-titulo">Mostranos cómo trabajás hoy.</h2>
-      <p class="lede">
-        En la demo vemos tu agenda, tus prestaciones y cómo liquidás. Después, 15 días gratis con tus pacientes
-        ya migrados.
-      </p>
-      <div class="ctas">
-        <a class="btn btn-bone" href="demo.html">Pedí una demo</a>
-        <button type="button" class="btn btn-line-bone" data-video>Verlo en 30 segundos</button>
-      </div>
-    </div>
-  </section>
+  <Cierre />
 </Sitio>
 
 <script is:inline>
@@ -268,13 +260,18 @@ const cambio = [
     color: var(--muted);
     max-width: 48ch;
   }
+  .mas {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 600;
+  }
   .otra {
     margin-top: clamp(36px, 5vw, 56px);
     font-size: 19px;
   }
   @media (max-width: 860px) {
     .modulos {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -352,20 +349,5 @@ const cambio = [
     .dos {
       grid-template-columns: 1fr;
     }
-  }
-
-  .cierre {
-    background: var(--ink);
-    color: var(--bone);
-    padding: clamp(72px, 10vw, 128px) 0;
-  }
-  .cierre .lede {
-    color: var(--on-ink);
-  }
-  .cierre .ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 30px;
   }
 </style>

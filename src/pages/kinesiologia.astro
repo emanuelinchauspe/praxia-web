@@ -1,0 +1,227 @@
+---
+// Kinesiología (fase 4 del plan en docs/plan-sitio-nuevo.md).
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Funcion from '../components/Funcion.astro';
+import SerieFkt from '../components/SerieFkt.astro';
+import Cierre from '../components/Cierre.astro';
+
+// Ocupación de la semana de la Lic. Peralta, cupo 4 por horario.
+const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
+const horas: [string, number[]][] = [
+  ['9:00', [4, 2, 3, 1, 4]],
+  ['10:00', [3, 4, 3, 2, 3]],
+  ['11:00', [1, 2, 0, 3, 2]],
+  ['17:00', [4, 3, 4, 4, 2]],
+];
+const cupo = 4;
+
+const cambio = [
+  { n: 5, dia: 'jue 10/12 · 18:00', ok: true },
+  { n: 6, dia: 'mar 15/12 · 18:00', ok: false },
+  { n: 7, dia: 'jue 17/12 · 18:00', ok: true },
+  { n: 8, dia: 'mar 22/12 · 18:00', ok: true },
+];
+
+const rutina = [
+  { ej: 'Sentadilla goblet', s: 3, r: 12, kg: '16' },
+  { ej: 'Remo con mancuerna', s: 3, r: 10, kg: '14' },
+  { ej: 'Puente de glúteos', s: 3, r: 15, kg: '—' },
+  { ej: 'Plancha', s: 3, r: '40 s', kg: '—' },
+];
+---
+<Sitio
+  title="Sistema para kinesiología y fisioterapia — Praxia"
+  description="Tratamientos FKT con sesiones numeradas, cupo por horario y turnos grupales, ausentes y feriados resueltos, migración desde KinesioPlus y módulo de Entrenamiento, sobre la agenda y la caja de Praxia."
+>
+  <Cabecera
+    titulo="Las sesiones de cada tratamiento, <em>contadas solas</em>."
+    bajada="Tratamientos con sesiones numeradas, cupo por horario, ausentes y feriados resueltos, sobre la misma agenda, historia clínica y caja de toda la clínica."
+  >
+    <div class="piece" slot="pieza"><SerieFkt /></div>
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="kine-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="kine-titulo">Pensado para un consultorio con muchos pacientes por hora.</h2>
+      </div>
+      <ol class="funciones">
+        <Funcion titulo="Tratamientos con sesiones numeradas" id="tratamientos">
+          <p>
+            Cargás diagnóstico, cantidad de sesiones, días y horario, distinto según el día si hace falta, y la
+            serie queda agendada. Cada sesión lleva su evolución.
+          </p>
+          <p>
+            El tratamiento se completa solo al atender la última sesión. Si el paciente deja de venir, se
+            interrumpe y queda lo hecho.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Tratamiento FKT <span>Ruiz, Tomás</span></p>
+            <dl class="campos">
+              <dt>Diagnóstico</dt><dd>Lumbalgia mecánica</dd>
+              <dt>Sesiones</dt><dd class="num">4 de 10</dd>
+              <dt>Días</dt><dd>Lun y mié 9:00 · vie 18:00</dd>
+              <dt>A cargo</dt><dd>Lic. Peralta</dd>
+            </dl>
+            <div class="evo appear" style="--d:0">
+              <p class="evo-tit">Sesión 3 · lun 7/12</p>
+              <p>Mejor movilidad lumbar. Dolor 4/10, antes 7/10. Se suma trabajo de core.</p>
+            </div>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Cupo por horario y turnos grupales" id="cupo">
+          <p>
+            Cada profesional atiende a varios pacientes en el mismo horario, hasta el cupo que definas. La
+            agenda muestra cuánto se ocupó cada horario y no deja pasarse, aunque se mezclen turnos de media
+            hora y de una hora.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Semana <span>Lic. Peralta · cupo {cupo}</span></p>
+            <table class="tabla ocupacion num">
+              <thead>
+                <tr><th scope="col"><span class="sr">Hora</span></th>{dias.map((d) => <th scope="col">{d}</th>)}</tr>
+              </thead>
+              <tbody>
+                {horas.map(([h, v]) => (
+                  <tr>
+                    <th scope="row">{h}</th>
+                    {v.map((n) => (
+                      <td><span class:list={['oc', { lleno: n >= cupo, medio: n > 0 && n < cupo }]}>{n}/{cupo}</span></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Ausentes y cambios de días, sin perder la serie" id="ausentes">
+          <p>
+            Si el paciente falta, la sesión se reprograma al final o en otra fecha, y la serie se renumera.
+            Para cambiar los días o el horario de lo que queda, la vista previa marca los choques antes de
+            confirmar.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Cambiar días <span>Mar y jue 18:00</span></p>
+            <ul class="cambios num">
+              {cambio.map((c, i) => (
+                <li class:list={['typed', 'appear', c.ok ? 'ok' : 'bad']} style={`--d:${i}`}>
+                  Sesión {c.n} · {c.dia}{c.ok ? '' : ' · Cupo lleno'}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Feriados resueltos en lote" id="feriados">
+          <p>
+            Cargás los feriados de la clínica, o los nacionales que propone Praxia, y los tratamientos los
+            saltean al agendar. Si un feriado ya tenía sesiones, las pasás al final de cada serie de una vez,
+            con la opción de deshacer.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Feriado <span>Martes 8 de diciembre</span></p>
+            <dl class="campos">
+              <dt>Sesiones FKT</dt><dd class="num">14</dd>
+              <dt>Otros turnos</dt><dd class="num">3, para mover uno por uno</dd>
+            </dl>
+            <span class="typed ok appear" style="--d:0">14 sesiones pasadas al final de su serie · Deshacer</span>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Venís de KinesioPlus" id="migracion">
+          <p>
+            Migramos tus pacientes, los tratamientos con sus sesiones y los turnos. El primer día abrís Praxia
+            y la agenda ya está.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Migración <span>Desde KinesioPlus</span></p>
+            <span class="typed ok appear" style="--d:0">Pacientes con sus datos</span>
+            <span class="typed ok appear" style="--d:1">Tratamientos FKT con las sesiones hechas y las que faltan</span>
+            <span class="typed ok appear" style="--d:2">Turnos de la agenda</span>
+          </div>
+        </Funcion>
+
+        <Funcion titulo="Entrenamiento, para el gimnasio de la clínica" id="entrenamiento">
+          <p>
+            Módulo opcional. Rutinas por día armadas desde plantillas, registro de series con repeticiones y
+            kilos, y la evolución de cada ejercicio en un gráfico.
+          </p>
+          <p>
+            El alumno ve su rutina en el celular con un link personal, sin crear cuenta. Los alumnos del
+            gimnasio van separados de los pacientes de kinesiología.
+          </p>
+          <div class="piece" slot="pieza" data-stagger>
+            <p class="piece-title">Rutina · Día A <span>Díaz, Martina</span></p>
+            <table class="tabla rayada num">
+              <thead>
+                <tr><th scope="col">Ejercicio</th><th scope="col">Series</th><th scope="col">Reps</th><th scope="col">Kg</th></tr>
+              </thead>
+              <tbody>
+                {rutina.map((r) => (
+                  <tr><td>{r.ej}</td><td>{r.s}</td><td>{r.r}</td><td>{r.kg}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <span class="typed ok appear" style="--d:0">Sentadilla goblet · de 12 a 16 kg en 4 semanas</span>
+          </div>
+        </Funcion>
+      </ol>
+    </div>
+  </section>
+
+  <Cierre
+    titulo="Mostranos tu agenda."
+    bajada="En la demo cargamos un tratamiento con tus días y tu cupo, y vemos cómo quedan tus pacientes migrados. Después, 15 días gratis."
+  />
+</Sitio>
+
+<style>
+  .evo {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--success);
+    background: rgba(46, 155, 122, 0.13);
+    border-radius: 2px;
+  }
+  .evo-tit {
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .ocupacion th,
+  .ocupacion td {
+    text-align: center;
+    padding: 4px 3px;
+  }
+  .ocupacion tbody th {
+    text-align: left;
+    color: var(--graphite);
+  }
+  .ocupacion td:last-child {
+    text-align: center;
+  }
+  .oc {
+    display: block;
+    padding: 6px 2px;
+    border-radius: 2px;
+    font-size: 13px;
+    color: var(--graphite);
+    background: var(--bone);
+    white-space: nowrap;
+  }
+  .oc.medio {
+    color: var(--ink);
+    background: rgba(46, 142, 168, 0.12);
+  }
+  .oc.lleno {
+    color: var(--ink);
+    font-weight: 600;
+    background: rgba(192, 90, 62, 0.12);
+  }
+  .cambios {
+    display: grid;
+    gap: 8px;
+  }
+</style>

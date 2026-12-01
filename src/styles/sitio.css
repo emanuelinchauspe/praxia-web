@@ -253,3 +253,83 @@ h2 {
     scroll-behavior: auto;
   }
 }
+
+/* Contenido de las piezas: campos, tablas y listas de estados */
+.campos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+}
+.campos dt {
+  color: var(--muted);
+}
+.piece .sub {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.piece > .typed {
+  margin-top: 8px;
+}
+.piece > :not(.typed) + .typed {
+  margin-top: 18px;
+}
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla th,
+.tabla td {
+  padding: 7px 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: top;
+}
+.tabla td:last-child,
+.tabla th:last-child {
+  text-align: right;
+}
+.tabla thead th {
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.tabla.rayada tbody td {
+  border-bottom: 1px solid var(--rule);
+}
+.tabla td + td,
+.tabla th + th {
+  padding-left: 12px;
+}
+.tabla .fase th {
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tabla tfoot th,
+.tabla tfoot td {
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+}
+.tabla tfoot .suave td {
+  border-top: 0;
+  padding-top: 0;
+  font-weight: 400;
+  color: var(--muted);
+}
+.tabla small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tabla .alerta {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Lista de funciones (Un día, especialidades) */
+.funciones {
+  display: grid;
+  gap: clamp(48px, 7vw, 88px);
+}

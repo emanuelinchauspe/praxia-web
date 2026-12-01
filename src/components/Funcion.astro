@@ -1,0 +1,62 @@
+---
+// Una fila de función: texto a la izquierda (fijo al desplazar) y la pieza de
+// Praxia a la derecha. La usan "Un día en la clínica" y las páginas de
+// especialidad. La pieza va en el slot "pieza".
+interface Props {
+  titulo: string;
+  cuando?: string;
+  id?: string;
+}
+const { titulo, cuando, id } = Astro.props;
+---
+<li class="funcion" id={id}>
+  <div class="texto">
+    {cuando && <p class="cuando num">{cuando}</p>}
+    <h3>{titulo}</h3>
+    <div class="cuerpo"><slot /></div>
+  </div>
+  <div class="lado"><slot name="pieza" /></div>
+</li>
+
+<style>
+  .funcion {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .texto {
+    position: sticky;
+    top: 24px;
+  }
+  .cuando {
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--graphite);
+  }
+  h3 {
+    font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .cuerpo {
+    margin-top: 12px;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .cuerpo :global(p + p) {
+    margin-top: 10px;
+  }
+  @media (max-width: 860px) {
+    .funcion {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .texto {
+      position: static;
+    }
+  }
+</style>

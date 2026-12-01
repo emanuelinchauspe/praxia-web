@@ -1,6 +1,7 @@
 ---
 // "Un día en la clínica": seis momentos, cada uno con su pieza de Praxia
 // recreada en HTML. Los datos siguen a la misma paciente de la portada.
+import Funcion from './Funcion.astro';
 ---
 <section class="sec dia" id="como-funciona" aria-labelledby="dia-titulo">
   <div class="wrap">
@@ -15,17 +16,13 @@
       </button>
     </div>
 
-    <ol class="momentos">
-      <li class="momento">
-        <div class="texto">
-          <p class="cuando num">Lunes 7 · 10:12</p>
-          <h3>Recepción da el turno</h3>
-          <p>
-            Ve los horarios libres de cada profesional y da el turno en dos toques. Si es un tratamiento
-            de varias sesiones, la serie queda agendada de una vez.
-          </p>
-        </div>
-        <div class="piece" data-stagger>
+    <ol class="funciones">
+      <Funcion cuando="Lunes 7 · 10:12" titulo="Recepción da el turno">
+        <p>
+          Ve los horarios libres de cada profesional y da el turno en dos toques. Si es un tratamiento de
+          varias sesiones, la serie queda agendada de una vez.
+        </p>
+        <div class="piece" slot="pieza" data-stagger>
           <p class="piece-title">Nuevo turno <span>Dra. Alonso</span></p>
           <dl class="campos">
             <dt>Paciente</dt><dd>Gómez, Lucía</dd>
@@ -40,21 +37,17 @@
             <span class="libre">11:30</span>
             <span class="libre">12:30</span>
           </div>
-          <span class="typed appear fin" style="--d:0">Gómez, Lucía · Conducto 36 · mié 9:30</span>
+          <span class="typed appear" style="--d:0">Gómez, Lucía · Conducto 36 · mié 9:30</span>
         </div>
-      </li>
+      </Funcion>
 
-      <li class="momento">
-        <div class="texto">
-          <p class="cuando num">Martes 8 · 10:00</p>
-          <h3>El recordatorio sale solo</h3>
-          <p>
-            El día anterior, Praxia le escribe al paciente por WhatsApp desde el número de la clínica.
-            Confirma con un botón y el turno cambia de estado en la agenda. Si preferís mandarlo vos, el
-            mensaje queda armado.
-          </p>
-        </div>
-        <div class="piece chat" data-stagger>
+      <Funcion cuando="Martes 8 · 10:00" titulo="El recordatorio sale solo">
+        <p>
+          El día anterior, Praxia le escribe al paciente por WhatsApp desde el número de la clínica.
+          Confirma con un botón y el turno cambia de estado en la agenda. Si preferís mandarlo vos, el
+          mensaje queda armado.
+        </p>
+        <div class="piece chat" slot="pieza" data-stagger>
           <p class="piece-title">WhatsApp <span>Clínica del Parque</span></p>
           <div class="burbuja de-clinica">
             Hola Lucía, te recordamos tu turno con la Dra. Alonso el miércoles 9 a las 9:30 en Clínica del
@@ -62,20 +55,16 @@
             <span class="botones"><span>Confirmar</span><span>Cancelar</span></span>
           </div>
           <div class="burbuja de-paciente appear" style="--d:0">Confirmar</div>
-          <span class="typed ok appear fin" style="--d:2">Gómez, Lucía · Confirmado por WhatsApp · 10:04</span>
+          <span class="typed ok appear" style="--d:2">Gómez, Lucía · Confirmado por WhatsApp · 10:04</span>
         </div>
-      </li>
+      </Funcion>
 
-      <li class="momento" id="praxia">
-        <div class="texto">
-          <p class="cuando num">Miércoles 9 · 9:31</p>
-          <h3>La consulta</h3>
-          <p>
-            La ficha muestra lo anterior antes de que el paciente se siente. El profesional dicta o escribe
-            como le sale, PraxIA lo ordena en la evolución y él la revisa antes de guardarla.
-          </p>
-        </div>
-        <div class="piece" data-stagger>
+      <Funcion cuando="Miércoles 9 · 9:31" titulo="La consulta" id="praxia">
+        <p>
+          La ficha muestra lo anterior antes de que el paciente se siente. El profesional dicta o escribe
+          como le sale, PraxIA lo ordena en la evolución y él la revisa antes de guardarla.
+        </p>
+        <div class="piece" slot="pieza" data-stagger>
           <p class="piece-title">Gómez, Lucía <span>34 años · OSDE</span></p>
           <p class="dictado">
             “dolor en el 36 hace una semana, percusión positiva, el frío le dura, hacemos conducto”
@@ -88,20 +77,16 @@
               <dt>Plan</dt><dd>Tratamiento de conducto en 36.</dd>
             </dl>
           </div>
-          <span class="typed ok appear fin" style="--d:2">Revisada y guardada por la Dra. Alonso</span>
+          <span class="typed ok appear" style="--d:2">Revisada y guardada por la Dra. Alonso</span>
         </div>
-      </li>
+      </Funcion>
 
-      <li class="momento">
-        <div class="texto">
-          <p class="cuando num">Miércoles 9 · 9:55</p>
-          <h3>El presupuesto, por fases</h3>
-          <p>
-            Lo urgente primero y el resto después, con la opción de pagarlo en cuotas. El paciente lo firma
-            y queda en su ficha.
-          </p>
-        </div>
-        <div class="piece" data-stagger>
+      <Funcion cuando="Miércoles 9 · 9:55" titulo="El presupuesto, por fases">
+        <p>
+          Lo urgente primero y el resto después, con la opción de pagarlo en cuotas. El paciente lo firma y
+          queda en su ficha.
+        </p>
+        <div class="piece" slot="pieza" data-stagger>
           <p class="piece-title">Presupuesto <span>Gómez, Lucía</span></p>
           <table class="tabla num">
             <tbody>
@@ -112,25 +97,21 @@
             </tbody>
             <tfoot>
               <tr><th scope="row">Total</th><td>$ 500.000</td></tr>
-              <tr class="cuotas"><td>En 6 cuotas</td><td>$ 83.334</td></tr>
+              <tr class="suave"><td>En 6 cuotas</td><td>$ 83.334</td></tr>
             </tfoot>
           </table>
-          <span class="typed ok appear fin" style="--d:0">Firmado por Gómez, Lucía · 9:58</span>
+          <span class="typed ok appear" style="--d:0">Firmado por Gómez, Lucía · 9:58</span>
         </div>
-      </li>
+      </Funcion>
 
-      <li class="momento">
-        <div class="texto">
-          <p class="cuando num">Miércoles 9 · 10:02</p>
-          <h3>El cobro, a nombre de quien atendió</h3>
-          <p>
-            Recepción cobra en efectivo, transferencia o tarjeta, en pesos o en dólares, y lo que paga la
-            obra social queda aparte. Cada pago se asigna al profesional de la prestación.
-          </p>
-        </div>
-        <div class="piece" data-stagger>
+      <Funcion cuando="Miércoles 9 · 10:02" titulo="El cobro, a nombre de quien atendió">
+        <p>
+          Recepción cobra en efectivo, transferencia o tarjeta, en pesos o en dólares, y lo que paga la obra
+          social queda aparte. Cada pago se asigna al profesional de la prestación.
+        </p>
+        <div class="piece" slot="pieza" data-stagger>
           <p class="piece-title">Caja <span>Miércoles 9</span></p>
-          <table class="tabla caja num">
+          <table class="tabla rayada caja num">
             <tbody>
               <tr class="appear" style="--d:0"><td>Gómez, Lucía<small>Conducto 36 · Alonso</small></td><td>Transferencia</td><td>$ 180.000</td></tr>
               <tr class="appear" style="--d:1"><td>Sosa, Ana<small>FKT 7/10 · Peralta</small></td><td>OSDE</td><td>$ 12.500</td></tr>
@@ -142,21 +123,16 @@
             </tfoot>
           </table>
         </div>
-      </li>
+      </Funcion>
 
-      <li class="momento">
-        <div class="texto">
-          <p class="cuando num">Jueves 31 · 18:00</p>
-          <h3>Fin de mes: cada uno cobra lo suyo</h3>
-          <p>
-            La liquidación de cada profesional sale de lo que atendió y se cobró, con su porcentaje y el de
-            cada obra social, y el detalle por paciente. Se paga desde la caja o se marca como pagada por
-            fuera.
-          </p>
-        </div>
-        <div class="piece" data-stagger>
+      <Funcion cuando="Jueves 31 · 18:00" titulo="Fin de mes: cada uno cobra lo suyo">
+        <p>
+          La liquidación de cada profesional sale de lo que atendió y se cobró, con su porcentaje y el de cada
+          obra social, y el detalle por paciente. Se paga desde la caja o se marca como pagada por fuera.
+        </p>
+        <div class="piece" slot="pieza" data-stagger>
           <p class="piece-title">Liquidaciones <span>Diciembre</span></p>
-          <table class="tabla liq num">
+          <table class="tabla rayada num">
             <thead>
               <tr><th scope="col">Profesional</th><th scope="col">Prestaciones</th><th scope="col">A pagar</th></tr>
             </thead>
@@ -166,10 +142,10 @@
               <tr><td>Dr. Correa</td><td>39</td><td>$ 702.300</td></tr>
             </tbody>
           </table>
-          <span class="typed ok appear fin" style="--d:0">Lic. Peralta · Pagada desde la caja</span>
-          <span class="typed appear fin2" style="--d:1">Dra. Alonso y Dr. Correa · Listas para pagar</span>
+          <span class="typed ok appear" style="--d:0">Lic. Peralta · Pagada desde la caja</span>
+          <span class="typed appear" style="--d:1">Dra. Alonso y Dr. Correa · Listas para pagar</span>
         </div>
-      </li>
+      </Funcion>
     </ol>
   </div>
 </section>
@@ -180,53 +156,6 @@
   }
   .ver-video {
     margin-top: 26px;
-  }
-  .momentos {
-    display: grid;
-    gap: clamp(48px, 7vw, 88px);
-    counter-reset: momento;
-  }
-  .momento {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: start;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule);
-  }
-  .texto {
-    position: sticky;
-    top: 24px;
-  }
-  .cuando {
-    font-size: 15px;
-    color: var(--graphite);
-  }
-  h3 {
-    margin-top: 6px;
-    font-weight: 700;
-    font-size: clamp(24px, 2.4vw, 30px);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-  .texto p:last-child {
-    margin-top: 12px;
-    color: var(--muted);
-    max-width: 46ch;
-  }
-
-  .campos {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 6px 16px;
-  }
-  .campos dt {
-    color: var(--muted);
-  }
-  .sub {
-    margin-top: 16px;
-    font-size: 13px;
-    color: var(--muted);
   }
   .libres {
     display: flex;
@@ -250,13 +179,6 @@
     background: rgba(46, 142, 168, 0.12);
     font-weight: 600;
   }
-  .fin {
-    margin-top: 18px;
-  }
-  .fin2 {
-    margin-top: 8px;
-  }
-
   .chat .burbuja {
     max-width: 85%;
     padding: 10px 12px;
@@ -286,7 +208,6 @@
     margin: 10px 0 0 auto;
     background: rgba(46, 155, 122, 0.13);
   }
-
   .dictado {
     color: var(--muted);
     font-style: italic;
@@ -303,82 +224,7 @@
     font-weight: 600;
     color: var(--spark-text);
   }
-
-  .tabla {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .tabla th,
-  .tabla td {
-    padding: 7px 0;
-    text-align: left;
-    font-weight: 400;
-    vertical-align: top;
-  }
-  .tabla td:last-child,
-  .tabla th:last-child {
-    text-align: right;
-  }
-  .tabla .fase th {
-    padding-top: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .tabla tfoot th,
-  .tabla tfoot td {
-    border-top: 1px solid var(--rule);
-    font-weight: 600;
-  }
-  .tabla .cuotas td {
-    border-top: 0;
-    padding-top: 0;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .tabla small {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .caja tbody td {
-    border-bottom: 1px solid var(--rule);
-  }
   .caja td:nth-child(2) {
-    padding: 7px 12px;
     color: var(--muted);
-  }
-  .liq thead th {
-    font-size: 13px;
-    color: var(--muted);
-    border-bottom: 1px solid var(--rule);
-  }
-  .liq td:nth-child(2),
-  .liq th:nth-child(2) {
-    text-align: right;
-    padding-right: 16px;
-  }
-  .liq tbody td {
-    border-bottom: 1px solid var(--rule);
-  }
-  .liq + .fin {
-    margin-top: 16px;
-  }
-
-  @media (max-width: 860px) {
-    .momento {
-      grid-template-columns: 1fr;
-    }
-    .texto {
-      position: static;
-    }
-  }
-  @media (max-width: 420px) {
-    .piece {
-      padding: 16px;
-    }
-    .caja td:nth-child(2) {
-      padding: 7px 8px;
-    }
   }
 </style>
