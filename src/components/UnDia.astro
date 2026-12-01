@@ -10,10 +10,10 @@ import Funcion from './Funcion.astro';
       <p class="lede">
         Desde que recepción da el turno hasta que cada profesional cobra lo suyo. Así se ve en Praxia.
       </p>
-      <button type="button" class="btn btn-line ver-video" data-video>
+      <a class="btn btn-line ver-video" href="assets/video/praxia-30s.mp4" data-video>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
         Verlo en 30 segundos
-      </button>
+      </a>
     </div>
 
     <ol class="funciones">
@@ -170,7 +170,7 @@ import Funcion from './Funcion.astro';
     background: var(--bone);
   }
   .libre.ocupado {
-    color: var(--graphite);
+    color: var(--muted);
     text-decoration: line-through;
     background: transparent;
   }

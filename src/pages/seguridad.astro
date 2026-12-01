@@ -1,0 +1,228 @@
+---
+// Seguridad e IA (fase 5 del plan en docs/plan-sitio-nuevo.md).
+import Sitio from '../layouts/Sitio.astro';
+import Cabecera from '../components/Cabecera.astro';
+import PraxiaDemo from '../components/PraxiaDemo.astro';
+import Cierre from '../components/Cierre.astro';
+
+const seguridad = [
+  { t: 'Aislamiento por clínica', d: 'Cada consulta a la base filtra por clínica: ninguna puede leer ni escribir datos de otra, ni por error.' },
+  { t: 'Doble factor', d: 'Contraseña propia y una verificación adicional, para que una contraseña filtrada no alcance.' },
+  { t: 'Backup cifrado', d: 'La base se copia todos los días y los archivos (radiografías, fotos, adjuntos) cada semana, cifrados y fuera del proveedor principal.' },
+  { t: 'Historia clínica auditable', d: 'Las evoluciones no se editan en silencio: cada corrección guarda la versión anterior y queda registro de quién hizo qué y cuándo.' },
+  { t: 'Sesión que se cierra sola', d: 'Después de 8 horas sin uso. La computadora compartida de recepción no queda abierta para cualquiera.' },
+  { t: 'Anular en vez de borrar', d: 'Los adjuntos y los trabajos de laboratorio se anulan en vez de borrarse, y lo anulado queda a la vista.' },
+];
+
+const permisos: [string, string, string, string][] = [
+  ['Dar turnos', 'A todos', 'Los suyos', 'A todos'],
+  ['Registrar cobros', 'Sí', 'Sí', 'Sí'],
+  ['Ver la historia clínica', 'No', 'Sí', 'Sí'],
+  ['Cargar prestaciones', 'No', 'Sí', 'Sí'],
+  ['Liquidar honorarios', 'No', 'No', 'Sí'],
+  ['Cambiar la configuración', 'No', 'No', 'Sí'],
+];
+
+const usos = [
+  'Dictado de evoluciones, del odontograma y del periodontograma',
+  'Evoluciones ordenadas a partir de notas sueltas',
+  'Resumen del paciente y nota antes de la consulta',
+  'Presupuestos e indicaciones explicados al paciente',
+];
+
+const reglas = [
+  {
+    t: 'La IA propone, vos decidís.',
+    d: 'Nada entra a la historia clínica sin que el profesional lo revise y lo guarde. Lo que sale de un borrador queda marcado “Hecho con PraxIA”.',
+  },
+  { t: 'Cada uno ve lo suyo.', d: 'PraxIA usa solo lo que esa persona ya puede ver en la ficha, según sus permisos.' },
+  {
+    t: 'Lo justo, y sin guardar.',
+    d: 'Para cada uso se envían a Anthropic, fuera de Argentina, el nombre de pila, la edad y los datos clínicos necesarios; el audio del dictado lo pasa a texto ElevenLabs. Nunca DNI, teléfono, email ni número de afiliado. Praxia no guarda el audio ni los textos, y Anthropic no los usa para entrenar modelos.',
+  },
+  { t: 'La activa la clínica.', d: 'Se prende desde Configuración, aceptando estas condiciones, y se apaga cuando quieras.' },
+];
+---
+<Sitio
+  title="Seguridad e IA — Praxia"
+  description="Cómo cuida Praxia los datos de tus pacientes: aislamiento por clínica, doble factor, backup diario cifrado, historia clínica auditable y permisos por rol. Y qué datos usa PraxIA, a quién se envían y qué no se guarda."
+>
+  <Cabecera
+    titulo="Los datos de tus pacientes, <em>a la vista y cuidados</em>."
+    bajada="Cada clínica aislada de las demás, cada persona con sus permisos y cada cambio registrado. Y con PraxIA, qué datos salen, a quién y qué no se guarda."
+  >
+    <div class="piece" slot="pieza" data-stagger>
+      <p class="piece-title">Registro de cambios <span>Miércoles 9</span></p>
+      <span class="typed appear" style="--d:0">9:41 · Dra. Alonso corrigió una evolución de Gómez, Lucía · versión 2</span>
+      <span class="typed appear" style="--d:1">10:02 · Recepción registró un cobro de $ 180.000</span>
+      <span class="typed bad appear" style="--d:2">10:15 · Recepción anuló un adjunto · “Foto repetida”</span>
+      <span class="typed ok appear" style="--d:3">10:20 · Dr. Correa cargó una prestación · Control</span>
+    </div>
+  </Cabecera>
+
+  <section class="sec" aria-labelledby="seg-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="seg-titulo">Cada clínica, completamente aislada.</h2>
+        <p class="lede">Varias clínicas comparten un mismo sistema, pero ninguna ve un dato de la otra. No depende de una configuración: está en el diseño.</p>
+      </div>
+      <dl class="grilla">
+        {seguridad.map((s) => (
+          <div>
+            <dt>{s.t}</dt>
+            <dd>{s.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec permisos-sec" aria-labelledby="perm-titulo">
+    <div class="wrap dos">
+      <div>
+        <h2 id="perm-titulo">Cada uno ve lo suyo.</h2>
+        <p class="lede">
+          Recepción maneja turnos y cobros sin entrar a la historia clínica. Cada turno, prestación y pago queda a
+          nombre de quien atiende. Los permisos vienen armados por rol y se ajustan persona por persona.
+        </p>
+      </div>
+      <div class="piece">
+        <p class="piece-title">Permisos <span>Por defecto</span></p>
+        <table class="tabla rayada">
+          <thead>
+            <tr><th scope="col"><span class="sr">Acción</span></th><th scope="col">Recepción</th><th scope="col">Profesional</th><th scope="col">Admin</th></tr>
+          </thead>
+          <tbody>
+            {permisos.map(([a, ...v]) => (
+              <tr>
+                <th scope="row">{a}</th>
+                {v.map((x) => <td class:list={{ no: x === 'No' }}>{x}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="praxia" aria-labelledby="ia-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ia-titulo">PraxIA, el asistente de IA del consultorio.</h2>
+        <p class="lede">
+          Escribís o dictás como te sale entre paciente y paciente. PraxIA lo ordena, te resume la ficha antes del
+          turno y le explica el presupuesto al paciente. Propone; vos revisás y guardás.
+        </p>
+      </div>
+      <div class="ia">
+        <PraxiaDemo />
+        <div>
+          <ul class="usos">{usos.map((u) => <li>{u}</li>)}</ul>
+          <dl class="reglas">
+            {reglas.map((r) => (
+              <div>
+                <dt>{r.t}</dt>
+                <dd>{r.d}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="creditos">
+            Incluida en todos los planes: 100, 300 o 600 usos por mes. <a href="precios.html">Ver precios</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Cierre />
+</Sitio>
+
+<style>
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 48px);
+  }
+  .grilla div,
+  .reglas div {
+    padding: 16px 0 20px;
+    border-top: 1px solid var(--rule);
+  }
+  dt {
+    font-weight: 700;
+    font-size: 19px;
+  }
+  dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+  }
+  .permisos-sec {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .dos {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .tabla th[scope='row'] {
+    font-weight: 500;
+  }
+  .tabla td {
+    text-align: center;
+  }
+  .tabla td:last-child {
+    text-align: center;
+  }
+  .tabla thead th:not(:first-child) {
+    text-align: center;
+  }
+  .tabla td.no {
+    color: var(--muted);
+  }
+  .ia {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .usos li {
+    padding: 8px 0 8px 12px;
+    margin-bottom: 6px;
+    border-left: 3px solid var(--spark);
+    background: rgba(46, 142, 168, 0.08);
+    border-radius: 2px;
+  }
+  .reglas {
+    margin-top: 24px;
+  }
+  .reglas dt {
+    font-size: 17px;
+  }
+  .creditos {
+    margin-top: 16px;
+    font-weight: 600;
+  }
+  @media (max-width: 960px) {
+    .grilla {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 860px) {
+    .dos,
+    .ia {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grilla {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tabla th,
+    .tabla td {
+      font-size: 14px;
+    }
+  }
+</style>

@@ -141,7 +141,7 @@ const cambio = [
 
   <section class="sec precio-confianza" aria-label="Precio y seguridad">
     <div class="wrap dos">
-      <div id="precios">
+      <div id="precio">
         <h2>Pagás por quien atiende. La recepción va sin cargo.</h2>
         <p class="planes num">
           <span><strong>Esencial</strong> USD 29</span>
@@ -152,8 +152,9 @@ const cambio = [
           Por mes, según cuántos profesionales atienden. Anual con 2 meses sin cargo. Se paga en pesos al
           oficial del Banco Nación. Todos los planes traen el módulo de tu especialidad y PraxIA.
         </p>
+        <a class="mas" href="precios.html">Ver qué incluye cada plan</a>
       </div>
-      <div id="seguridad">
+      <div id="confianza">
         <h2>Cada clínica, aislada de las demás.</h2>
         <ul class="seg">
           <li>Ninguna clínica puede ver un dato de otra, ni por error.</li>
@@ -162,6 +163,7 @@ const cambio = [
           <li>Los cambios en la historia clínica quedan registrados: quién, qué y cuándo.</li>
           <li>PraxIA propone y el profesional revisa: nada entra a la ficha sin que lo guarde.</li>
         </ul>
+        <a class="mas" href="seguridad.html">Seguridad e IA, en detalle</a>
       </div>
     </div>
   </section>
@@ -172,7 +174,12 @@ const cambio = [
 <script is:inline>
   // Anclas del sitio anterior que ya no existen en el Inicio.
   (function () {
-    var viejas = { '#funcionalidades': '#como-funciona', '#tu-marca': '#como-funciona' };
+    var viejas = {
+      '#funcionalidades': '#como-funciona',
+      '#tu-marca': '#como-funciona',
+      '#precios': 'precios.html',
+      '#seguridad': 'seguridad.html',
+    };
     var nueva = viejas[location.hash];
     if (nueva) location.replace(nueva);
   })();
