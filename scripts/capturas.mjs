@@ -46,7 +46,6 @@ const clinicas = {
 // zona: 'ventana' = la app entera (con el menú); 'main' = el contenido;
 // 'dialog' = el modal abierto. pasos: textos a tocar en orden (~ = empieza con).
 const tomas = [
-  { id: 'agenda-semana', clinica: 'odonto', ruta: '/agenda', zona: 'ventana' },
   { id: 'agenda-dia', clinica: 'odonto', ruta: '/agenda', pasos: ['Día'], zona: 'main', ancho: 1100 },
   { id: 'historia', clinica: 'odonto', ruta: '/pacientes/2cfa9eed-fafa-4a39-b528-a03a5b01381b', pasos: ['Historia clínica'], zona: 'main', alto: 1500 },
   { id: 'presupuesto', clinica: 'odonto', ruta: '/pacientes/2cfa9eed-fafa-4a39-b528-a03a5b01381b', pasos: ['Presupuesto'], zona: 'main', alto: 1400 },
