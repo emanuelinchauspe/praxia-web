@@ -13,7 +13,10 @@
 //
 // El reloj del navegador se fija en un día con datos de las demos, y antes de
 // cada captura se reemplazan los nombres de staging por los de ejemplo del sitio.
+// Se guardan en WebP (requiere cwebp: brew install webp).
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -123,9 +126,10 @@ for (const t of aSacar) {
       if (v !== n.nodeValue) n.nodeValue = v;
     }
   }, clinicas[t.clinica].nombres);
-  const archivo = `${SALIDA}/${t.id}.jpg`;
+  const archivo = `${SALIDA}/${t.id}.webp`;
+  const png = path.join(os.tmpdir(), `praxia-${t.id}.png`);
   if (t.zona === 'main') await page.locator('main').first().evaluate((m) => m.scrollTo(0, 0));
-  const opciones = { path: archivo, type: 'jpeg', quality: 80 };
+  const opciones = { path: png, type: 'png' };
   const dpr = 1.5;
   if (t.zona === 'ventana') {
     await page.screenshot(opciones);
@@ -137,6 +141,8 @@ for (const t of aSacar) {
     const b = await loc.boundingBox();
     medidas[t.id] = { w: Math.round(b.width * dpr), h: Math.round(b.height * dpr) };
   }
+  execFileSync('cwebp', ['-quiet', '-q', '82', png, '-o', archivo]);
+  fs.unlinkSync(png);
   console.log(archivo);
   if (t.zona === 'dialog') await page.keyboard.press('Escape');
 }

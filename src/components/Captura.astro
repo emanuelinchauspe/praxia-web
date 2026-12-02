@@ -12,7 +12,7 @@ interface Props {
 }
 const { id, alt, recorte, eager = false } = Astro.props;
 const { w, h } = medidas[id];
-const src = `assets/img/pantallas/${id}.jpg`;
+const src = `assets/img/pantallas/${id}.webp`;
 const proporcion = recorte && h / w > recorte ? recorte : null;
 ---
 <figure class="captura">
