@@ -1,228 +1,166 @@
-<!doctype html>
-<html lang="es-AR">
-  <head>
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Recibimos tus datos — Praxia</title>
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#1b2a3a" />
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261202" />
-    <script is:inline src="assets/js/pixel.js?v=20261026b"></script>
-    <script is:inline src="assets/js/origen.js?v=20261026b"></script>
-    <link rel="stylesheet" href="assets/css/demo.css?v=20261202" />
-  </head>
-  <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
-    <header class="site-header" id="site-header">
-      <div class="container">
-        <a href="index.html" class="brand">
-          <img src="assets/img/praxia-icon.svg" alt="" width="30" height="30" />
-          Praxia
-        </a>
-        <a class="back-link" href="index.html">Volver al sitio</a>
+---
+import Sitio from '../layouts/Sitio.astro';
+import Captura from '../components/Captura.astro';
+import '../styles/paginas.css';
+---
+<Sitio
+  title="Recibimos tus datos — Praxia"
+  description="Recibimos tu pedido de demo de Praxia. Te escribimos por WhatsApp en horario hábil."
+  foco
+  noindex
+>
+  <div class="pagina">
+    <!-- Dos caminos según lo que contestó en el formulario (lo decide lead.php):
+         "demo" = varios profesionales → videollamada 1:1 antes de la prueba;
+         "prueba" = un profesional o todavía mirando → directo a la prueba guiada.
+         Sin JS se ve el camino "demo", que sirve para los dos. -->
+    <section class="gracias-hero">
+      <div class="wrap">
+        <h1 data-ruta="demo">Coordinemos tu demo.</h1>
+        <h1 data-ruta="prueba" hidden>Armemos tu prueba de 15 días.</h1>
+        <p class="lede" data-ruta="demo">
+          Recibimos tus datos. Te escribimos por WhatsApp en horario hábil para elegir día y hora. Son 30 minutos por
+          videollamada, con el módulo de tu especialidad y tus casos reales.
+        </p>
+        <p class="lede" data-ruta="prueba" hidden>
+          Recibimos tus datos. Te escribimos por WhatsApp en horario hábil. Nosotros armamos tu clínica y cargamos tus
+          pacientes: vos solo empezás a usarla. Gratis, sin tarjeta.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="https://wa.me/5492233126337" target="_blank" rel="noreferrer">
+            <svg class="btn-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.55L4 20l1.05-4.42A8.5 8.5 0 1121 11.5z" stroke-linejoin="round"/></svg>
+            Adelantate y escribinos
+          </a>
+          <a class="btn btn-line" href="index.html#como-funciona">Ver cómo funciona</a>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main id="contenido" class="thanks-page">
-      <!-- ==================== CONFIRMACIÓN ==================== -->
-      <!-- Dos caminos según lo que contestó en el formulario (lo decide lead.php):
-           "demo" = varios profesionales → videollamada 1:1 antes de la prueba;
-           "prueba" = un profesional o todavía mirando → directo a la prueba guiada.
-           Sin JS se ve el camino "demo", que sirve para los dos. -->
-      <section class="thanks-hero">
-        <div class="container">
-          <h1 data-ruta="demo">Coordinemos tu demo.</h1>
-          <h1 data-ruta="prueba" hidden>Armemos tu prueba de 15 días.</h1>
-          <p class="lede" data-ruta="demo">
-            Recibimos tus datos. Te escribimos por WhatsApp en horario hábil para elegir día y hora. Son 30 minutos por
-            videollamada, con el módulo de tu especialidad y tus casos reales.
-          </p>
-          <p class="lede" data-ruta="prueba" hidden>
-            Recibimos tus datos. Te escribimos por WhatsApp en horario hábil. Nosotros armamos tu clínica y cargamos tus
-            pacientes: vos solo empezás a usarla. Gratis, sin tarjeta.
-          </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="https://wa.me/5492233126337" target="_blank" rel="noreferrer">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.55L4 20l1.05-4.42A8.5 8.5 0 1121 11.5z" stroke-linejoin="round"/></svg>
-              Adelantate y escribinos
-            </a>
-            <a class="btn btn-secondary btn-lg" href="index.html#como-funciona">Ver cómo funciona</a>
-          </div>
-        </div>
-      </section>
+    <section class="gracias-sec">
+      <div class="wrap">
+        <h2>Qué sigue.</h2>
+        <ol class="pasos" data-ruta="demo">
+          <li>
+            <span class="paso-num">01</span>
+            <h3>Te escribimos</h3>
+            <p>Por WhatsApp, el mismo día o el siguiente hábil, para coordinar la videollamada.</p>
+          </li>
+          <li>
+            <span class="paso-num">02</span>
+            <h3>Demo de 30 minutos</h3>
+            <p>Agenda, historia clínica, caja y el módulo de tu especialidad, con cómo trabajan hoy.</p>
+          </li>
+          <li>
+            <span class="paso-num">03</span>
+            <h3>15 días gratis</h3>
+            <p>Si te sirve, armamos tu clínica, cargamos tus pacientes y te mostramos cómo usarla.</p>
+          </li>
+        </ol>
+        <ol class="pasos" data-ruta="prueba" hidden>
+          <li>
+            <span class="paso-num">01</span>
+            <h3>Te escribimos</h3>
+            <p>Por WhatsApp, para pedirte tu lista de pacientes si la tenés en Excel o Google Sheets.</p>
+          </li>
+          <li>
+            <span class="paso-num">02</span>
+            <h3>Armamos tu clínica</h3>
+            <p>Cargamos tus pacientes y dejamos todo listo con el módulo de tu especialidad.</p>
+          </li>
+          <li>
+            <span class="paso-num">03</span>
+            <h3>Puesta en marcha</h3>
+            <p>Una videollamada corta para mostrarte cómo usarla, y arrancan tus 15 días gratis.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <!-- ==================== QUÉ SIGUE ==================== -->
-      <section class="thanks-section">
-        <div class="container">
-          <h2>Qué sigue.</h2>
-          <ol class="next-steps" data-ruta="demo">
-            <li>
-              <span class="next-num">01</span>
-              <h3>Te escribimos</h3>
-              <p>Por WhatsApp, el mismo día o el siguiente hábil, para coordinar la videollamada.</p>
-            </li>
-            <li>
-              <span class="next-num">02</span>
-              <h3>Demo de 30 minutos</h3>
-              <p>Agenda, historia clínica, caja y el módulo de tu especialidad, con cómo trabajan hoy.</p>
-            </li>
-            <li>
-              <span class="next-num">03</span>
-              <h3>15 días gratis</h3>
-              <p>Si te sirve, armamos tu clínica, cargamos tus pacientes y te mostramos cómo usarla.</p>
-            </li>
-          </ol>
-          <ol class="next-steps" data-ruta="prueba" hidden>
-            <li>
-              <span class="next-num">01</span>
-              <h3>Te escribimos</h3>
-              <p>Por WhatsApp, para pedirte tu lista de pacientes si la tenés en Excel o Google Sheets.</p>
-            </li>
-            <li>
-              <span class="next-num">02</span>
-              <h3>Armamos tu clínica</h3>
-              <p>Cargamos tus pacientes y dejamos todo listo con el módulo de tu especialidad.</p>
-            </li>
-            <li>
-              <span class="next-num">03</span>
-              <h3>Puesta en marcha</h3>
-              <p>Una videollamada corta para mostrarte cómo usarla, y arrancan tus 15 días gratis.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ==================== MIENTRAS TANTO ==================== -->
-      <section class="thanks-section thanks-shots">
-        <div class="container">
-          <h2>Mientras tanto, así se ve.</h2>
-          <div class="shots-grid">
-            <div class="ficha">
-              <span class="ficha-tag">NÚCLEO · AGENDA</span>
-              <div class="ficha-shape">
-                <div class="shot-wrap">
-                  <img class="shot" src="assets/img/screenshots/recortes/agenda.webp" alt="Agenda semanal de Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-            <div class="ficha">
-              <span class="ficha-tag" id="module-tag">NÚCLEO · H. CLÍNICA</span>
-              <div class="ficha-shape">
-                <div class="shot-wrap">
-                  <img class="shot" id="module-shot" src="assets/img/screenshots/recortes/historia-clinica.webp" alt="Historia clínica del paciente en Praxia" loading="lazy" />
-                  <div class="shot-placeholder" aria-hidden="true"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== OBJECIONES ==================== -->
-      <section class="thanks-section">
-        <div class="container faq-wrap">
+    <section class="gracias-sec">
+      <div class="wrap">
+        <h2>Mientras tanto, así se ve.</h2>
+        <div class="capturas">
           <div>
-            <h2>Lo que suelen preguntarnos.</h2>
-            <p class="lede">Si te queda otra duda, escribinos y la vemos en la demo.</p>
+            <p class="captura-nombre">Agenda</p>
+            <Captura id="agenda-dia" alt="Agenda del día en Praxia" recorte={0.75} />
           </div>
-          <div class="faq">
-            <details>
-              <summary>¿Tengo que instalar algo?</summary>
-              <p>No. Praxia funciona en el navegador, desde la computadora y desde el celular, con el mismo diseño.</p>
-            </details>
-            <details>
-              <summary>¿Qué pasa con los pacientes que ya tengo?</summary>
-              <p>Si los tenés en Excel o Google Sheets, los cargamos nosotros antes de que empieces. En el plan Profesional también migramos las prestaciones.</p>
-            </details>
-            <details>
-              <summary>¿Mis datos y los de mis pacientes están seguros?</summary>
-              <p>Cada clínica está aislada: ninguna puede ver datos de otra. El ingreso tiene doble factor de autenticación y hay backup diario cifrado de la base y de los archivos, fuera del proveedor principal.</p>
-            </details>
-            <details>
-              <summary>¿Cuánto cuesta y cómo se paga?</summary>
-              <p>Desde USD 29 por mes según cuántos profesionales atienden; recepción va sin cargo. Se abona en pesos al tipo de cambio oficial del Banco Nación del día de facturación, por transferencia o Mercado Pago. Los primeros 30 días son gratis y sin tarjeta.</p>
-            </details>
-            <details>
-              <summary>¿Hay permanencia mínima?</summary>
-              <p>No. Te das de baja cuando quieras. Si pagás el año, llevás 2 meses sin cargo.</p>
-            </details>
-            <details>
-              <summary>¿Y si mi especialidad no tiene módulo propio?</summary>
-              <p>Praxia funciona igual con el núcleo común: agenda, historia clínica, recordatorios, presupuestos, caja y analítica.</p>
-            </details>
+          <div data-esp="general">
+            <p class="captura-nombre">Historia clínica</p>
+            <Captura id="historia" alt="Historia clínica de un paciente en Praxia" recorte={0.75} />
+          </div>
+          <div data-esp="odontologia" hidden>
+            <p class="captura-nombre">Módulo de odontología</p>
+            <Captura id="odontograma" alt="Odontograma de un paciente en Praxia" recorte={0.75} />
+          </div>
+          <div data-esp="kinesiologia" hidden>
+            <p class="captura-nombre">Módulo de kinesiología</p>
+            <Captura id="kine-fkt" alt="Sesiones de FKT de un paciente en Praxia" recorte={0.75} />
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <a href="index.html" class="footer-brand">
-          <img src="assets/img/praxia-icon.svg" alt="" width="22" height="22" />
-          Praxia
-        </a>
-        <nav class="footer-links">
-          <a href="precios.html">Precios</a>
-          <a href="seguridad.html">Seguridad</a>
-          <a href="privacidad.html">Privacidad</a>
-          <a href="terminos.html">Condiciones</a>
-          <a href="mailto:soporte@praxiagestion.com.ar">soporte@praxiagestion.com.ar</a>
-        </nav>
-        <div class="footer-social">
-          <a href="https://www.instagram.com/praxiagestion/" target="_blank" rel="noreferrer" aria-label="Praxia en Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="https://www.facebook.com/profile.php?id=61595106873965" target="_blank" rel="noreferrer" aria-label="Praxia en Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg>
-          </a>
-        </div>
-        <span class="footer-meta">© <span id="year"></span> Praxia</span>
-        <p class="footer-legal">Praxia es un servicio de Inchauspe Emanuel Eduardo · CUIT 20-41313403-0</p>
       </div>
-    </footer>
+    </section>
 
-    <script is:inline>
-      (function () {
-        var params = new URLSearchParams(window.location.search);
-        var ruta = params.get('ruta') === 'prueba' ? 'prueba' : 'demo';
-        document.querySelectorAll('[data-ruta]').forEach(function (el) {
-          el.hidden = el.getAttribute('data-ruta') !== ruta;
+    <section class="gracias-sec">
+      <div class="wrap faq-wrap">
+        <div>
+          <h2>Lo que suelen preguntarnos.</h2>
+          <p class="lede">Si te queda otra duda, escribinos y la vemos en la demo.</p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Tengo que instalar algo?</summary>
+            <p>No. Praxia funciona en el navegador, desde la computadora y desde el celular, con el mismo diseño.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa con los pacientes que ya tengo?</summary>
+            <p>Si los tenés en Excel o Google Sheets, los cargamos nosotros antes de que empieces. En el plan Profesional también migramos las prestaciones.</p>
+          </details>
+          <details>
+            <summary>¿Mis datos y los de mis pacientes están seguros?</summary>
+            <p>Cada clínica está aislada: ninguna puede ver datos de otra. El ingreso tiene doble factor de autenticación y hay backup diario cifrado de la base y de los archivos, fuera del proveedor principal.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta y cómo se paga?</summary>
+            <p>Desde USD 29 por mes según cuántos profesionales atienden; recepción va sin cargo. Se abona en pesos al tipo de cambio oficial del Banco Nación del día de facturación, por transferencia o Mercado Pago. La prueba de 15 días es gratis y sin tarjeta.</p>
+          </details>
+          <details>
+            <summary>¿Hay permanencia mínima?</summary>
+            <p>No. Te das de baja cuando quieras. Si pagás el año, llevás 2 meses sin cargo.</p>
+          </details>
+          <details>
+            <summary>¿Y si mi especialidad no tiene módulo propio?</summary>
+            <p>Praxia funciona igual con el núcleo común: agenda, historia clínica, recordatorios, presupuestos, caja y analítica.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var ruta = params.get('ruta') === 'prueba' ? 'prueba' : 'demo';
+      document.querySelectorAll('[data-ruta]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-ruta') !== ruta;
+      });
+
+      // La segunda captura muestra el módulo de su especialidad.
+      var esp = params.get('esp');
+      if (esp === 'odontologia' || esp === 'kinesiologia') {
+        document.querySelectorAll('[data-esp]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-esp') !== esp;
         });
+      }
 
-        // La segunda captura muestra el módulo de su especialidad.
-        var modules = {
-          odontologia: ['odontograma.webp', 'MÓDULO · ODONTOLOGÍA', 'Odontograma de un paciente en Praxia'],
-          kinesiologia: ['fkt.webp', 'MÓDULO · KINESIOLOGÍA', 'Sesiones de FKT de un paciente en Praxia'],
-        };
-        var mod = modules[params.get('esp')];
-        if (mod) {
-          document.getElementById('module-shot').src = 'assets/img/screenshots/recortes/' + mod[0];
-          document.getElementById('module-shot').alt = mod[2];
-          document.getElementById('module-tag').textContent = mod[1];
-        }
-
-        // Píxel de Meta (pixel.js): el lead y, si va a demo 1:1, el calificado.
-        // Mismo eventID que manda lead.php por la API de conversiones, así Meta
-        // los cuenta una vez. Sin eid (recarga, visita directa) no se reporta.
-        var eid = params.get('eid');
-        if (typeof window.fbq === 'function' && eid && /^[a-f0-9]{16}$/.test(eid)) {
-          var data = { content_category: ruta, especialidad: params.get('esp') || '' };
-          window.fbq('track', 'Lead', data, { eventID: eid });
-          if (ruta === 'demo') window.fbq('trackCustom', 'LeadCalificado', data, { eventID: eid + '-q' });
-        }
-      })();
-    </script>
-    <script is:inline src="assets/js/main.js?v=20261026b" defer></script>
-  </body>
-</html>
+      // Píxel de Meta (pixel.js): el lead y, si va a demo 1:1, el calificado.
+      // Mismo eventID que manda lead.php por la API de conversiones, así Meta
+      // los cuenta una vez. Sin eid (recarga, visita directa) no se reporta.
+      var eid = params.get('eid');
+      if (typeof window.fbq === 'function' && eid && /^[a-f0-9]{16}$/.test(eid)) {
+        var data = { content_category: ruta, especialidad: params.get('esp') || '' };
+        window.fbq('track', 'Lead', data, { eventID: eid });
+        if (ruta === 'demo') window.fbq('trackCustom', 'LeadCalificado', data, { eventID: eid + '-q' });
+      }
+    })();
+  </script>
+</Sitio>

@@ -1,7 +1,7 @@
 ---
 // Marco de las páginas del sitio nuevo: cabecera sobre la tinta, pie y
-// diálogo del video de 30 s. Las páginas viejas (demo, gracias, legales)
-// siguen con style.css hasta que se pasen.
+// diálogo del video de 30 s. `foco` deja la cabecera sin menú (demo y
+// gracias: que nada distraiga del formulario).
 import '../styles/sitio.css';
 
 interface Props {
@@ -9,8 +9,11 @@ interface Props {
   description: string;
   /** El Inicio enlaza sus secciones sin recargar la página. */
   inicio?: boolean;
+  /** Cabecera solo con la marca y "Volver al sitio". */
+  foco?: boolean;
+  noindex?: boolean;
 }
-const { title, description, inicio = false } = Astro.props;
+const { title, description, inicio = false, foco = false, noindex = false } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site).href;
 const ogImage = new URL('assets/img/og.png', Astro.site).href;
 
@@ -30,6 +33,7 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#1b2a3a" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
@@ -59,18 +63,24 @@ const nav = [
         <img src="assets/img/praxia-icon-blanco.svg" alt="" width="30" height="30" />
         Praxia
       </a>
-      <nav aria-label="Principal">
-        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
-      </nav>
-      <a class="btn btn-bone top-cta" href="demo.html">Pedí una demo</a>
-      <details class="menu">
-        <summary aria-label="Menú">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
-        </summary>
-        <nav aria-label="Menú">
-          {nav.map((l) => <a href={l.href}>{l.label}</a>)}
-        </nav>
-      </details>
+      {foco ? (
+        <a class="volver" href="./">Volver al sitio</a>
+      ) : (
+        <Fragment>
+          <nav aria-label="Principal">
+            {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+          </nav>
+          <a class="btn btn-bone top-cta" href="demo.html">Pedí una demo</a>
+          <details class="menu">
+            <summary aria-label="Menú">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+            </summary>
+            <nav aria-label="Menú">
+              {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+            </nav>
+          </details>
+        </Fragment>
+      )}
     </div>
   </header>
 
@@ -224,6 +234,14 @@ const nav = [
   .pie-links a:hover {
     color: var(--bone);
     text-decoration: underline;
+  }
+  .volver {
+    margin-left: auto;
+    font-size: 15px;
+    color: var(--on-ink);
+  }
+  .volver:hover {
+    color: var(--bone);
   }
   .top-cta {
     min-height: 44px;
