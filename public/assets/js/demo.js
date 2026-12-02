@@ -21,7 +21,7 @@
   var current = 0;
   var sending = false;
 
-  var WHATSAPP_URL = 'https://wa.me/message/32RX4Y3TNNZ4O1';
+  var WHATSAPP_URL = 'https://wa.me/5492233126337';
 
   form.classList.add('is-stepped');
 
