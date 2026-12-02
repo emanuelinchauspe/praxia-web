@@ -13,15 +13,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201b" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261202" />
     <script is:inline src="assets/js/pixel.js?v=20261026b"></script>
     <script is:inline src="assets/js/origen.js?v=20261026b"></script>
-    <link rel="stylesheet" href="assets/css/demo.css?v=20261201b" />
+    <link rel="stylesheet" href="assets/css/demo.css?v=20261202" />
   </head>
   <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site-header" id="site-header">
       <div class="container">
         <a href="index.html" class="brand">
@@ -32,7 +33,7 @@
       </div>
     </header>
 
-    <main class="thanks-page">
+    <main id="contenido" class="thanks-page">
       <!-- ==================== CONFIRMACIÓN ==================== -->
       <!-- Dos caminos según lo que contestó en el formulario (lo decide lead.php):
            "demo" = varios profesionales → videollamada 1:1 antes de la prueba;
@@ -40,18 +41,14 @@
            Sin JS se ve el camino "demo", que sirve para los dos. -->
       <section class="thanks-hero">
         <div class="container">
-          <p class="thanks-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Recibimos tus datos
-          </p>
           <h1 data-ruta="demo">Coordinemos tu demo.</h1>
           <h1 data-ruta="prueba" hidden>Armemos tu prueba de 15 días.</h1>
           <p class="lede" data-ruta="demo">
-            Te escribimos por WhatsApp en horario hábil para elegir día y hora. Son 30 minutos por
+            Recibimos tus datos. Te escribimos por WhatsApp en horario hábil para elegir día y hora. Son 30 minutos por
             videollamada, con el módulo de tu especialidad y tus casos reales.
           </p>
           <p class="lede" data-ruta="prueba" hidden>
-            Te escribimos por WhatsApp en horario hábil. Nosotros armamos tu clínica y cargamos tus
+            Recibimos tus datos. Te escribimos por WhatsApp en horario hábil. Nosotros armamos tu clínica y cargamos tus
             pacientes: vos solo empezás a usarla. Gratis, sin tarjeta.
           </p>
           <div class="hero-ctas">
@@ -114,7 +111,7 @@
               <span class="ficha-tag">NÚCLEO · AGENDA</span>
               <div class="ficha-shape">
                 <div class="shot-wrap">
-                  <img class="shot" src="assets/img/screenshots/recortes/agenda.png" alt="Agenda semanal de Praxia" loading="lazy" />
+                  <img class="shot" src="assets/img/screenshots/recortes/agenda.webp" alt="Agenda semanal de Praxia" loading="lazy" />
                   <div class="shot-placeholder" aria-hidden="true"></div>
                 </div>
               </div>
@@ -123,7 +120,7 @@
               <span class="ficha-tag" id="module-tag">NÚCLEO · H. CLÍNICA</span>
               <div class="ficha-shape">
                 <div class="shot-wrap">
-                  <img class="shot" id="module-shot" src="assets/img/screenshots/recortes/historia-clinica.png" alt="Historia clínica del paciente en Praxia" loading="lazy" />
+                  <img class="shot" id="module-shot" src="assets/img/screenshots/recortes/historia-clinica.webp" alt="Historia clínica del paciente en Praxia" loading="lazy" />
                   <div class="shot-placeholder" aria-hidden="true"></div>
                 </div>
               </div>
@@ -205,8 +202,8 @@
 
         // La segunda captura muestra el módulo de su especialidad.
         var modules = {
-          odontologia: ['odontograma.png', 'MÓDULO · ODONTOLOGÍA', 'Odontograma de un paciente en Praxia'],
-          kinesiologia: ['fkt.png', 'MÓDULO · KINESIOLOGÍA', 'Sesiones de FKT de un paciente en Praxia'],
+          odontologia: ['odontograma.webp', 'MÓDULO · ODONTOLOGÍA', 'Odontograma de un paciente en Praxia'],
+          kinesiologia: ['fkt.webp', 'MÓDULO · KINESIOLOGÍA', 'Sesiones de FKT de un paciente en Praxia'],
         };
         var mod = modules[params.get('esp')];
         if (mod) {
