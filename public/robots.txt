@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /gracias.html
+Disallow: /lead.php
+
+Sitemap: https://praxiagestion.com.ar/sitemap.xml

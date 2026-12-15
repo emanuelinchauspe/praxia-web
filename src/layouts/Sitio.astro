@@ -17,13 +17,61 @@ const { title, description, inicio = false, foco = false, noindex = false } = As
 const url = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site).href;
 const ogImage = new URL('assets/img/og.png', Astro.site).href;
 
-const enInicio = (ancla: string) => (inicio ? ancla : `index.html${ancla}`);
+const enInicio = (ancla: string) => (inicio ? ancla : `./${ancla}`);
 const nav = [
   { href: enInicio('#como-funciona'), label: 'Cómo funciona' },
   { href: 'especialidades.html', label: 'Especialidades' },
   { href: 'precios.html', label: 'Precios' },
   { href: 'seguridad.html', label: 'Seguridad e IA' },
 ];
+
+// Datos estructurados del Inicio: quién es Praxia y qué vende (precios =
+// precios.astro; si cambian allá, cambiarlos acá).
+const jsonLd = inicio
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${Astro.site}#org`,
+          name: 'Praxia',
+          url: Astro.site?.href,
+          logo: new URL('assets/img/praxia-icon.svg', Astro.site).href,
+          email: 'soporte@praxiagestion.com.ar',
+          areaServed: 'AR',
+          sameAs: [
+            'https://www.instagram.com/praxiagestion/',
+            'https://www.facebook.com/profile.php?id=61595106873965',
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'Praxia',
+          url: Astro.site?.href,
+          inLanguage: 'es-AR',
+          publisher: { '@id': `${Astro.site}#org` },
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Praxia',
+          applicationCategory: 'BusinessApplication',
+          applicationSubCategory: 'Gestión de clínicas y consultorios de salud',
+          operatingSystem: 'Web, Android, iOS',
+          url: Astro.site?.href,
+          description,
+          publisher: { '@id': `${Astro.site}#org` },
+          offers: {
+            '@type': 'AggregateOffer',
+            priceCurrency: 'USD',
+            lowPrice: 29,
+            highPrice: 129,
+            offerCount: 3,
+            url: new URL('precios.html', Astro.site).href,
+          },
+        },
+      ],
+    }
+  : null;
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -44,6 +92,7 @@ const nav = [
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href={url} />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

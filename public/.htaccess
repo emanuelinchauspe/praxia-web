@@ -3,6 +3,17 @@
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^(praxiaweb\.manuchoit\.com\.ar|www\.praxiagestion\.com\.ar)$ [NC]
   RewriteRule ^(.*)$ https://praxiagestion.com.ar/$1 [R=301,L]
+
+  # http → https (solo el sitio; la app tiene su propio .htaccess).
+  RewriteCond %{HTTP_HOST} ^praxiagestion\.com\.ar$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://praxiagestion.com.ar/$1 [R=301,L]
+
+  # /index.html → / (una sola URL para el Inicio). THE_REQUEST evita el bucle
+  # con DirectoryIndex.
+  RewriteCond %{HTTP_HOST} ^praxiagestion\.com\.ar$ [NC]
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://praxiagestion.com.ar/ [R=301,L]
 </IfModule>
 
 # Compresión
@@ -19,6 +30,7 @@
   ExpiresByType application/javascript "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
   ExpiresByType video/mp4 "access plus 30 days"
 </IfModule>
 
