@@ -1,0 +1,209 @@
+/* Guías (guias.html y guia-*.html). Solo tokens de sitio.css. */
+.guia-page {
+  padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 8vw, 96px);
+}
+.guia {
+  max-width: 760px;
+}
+.miga {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.miga a {
+  color: var(--spark-text);
+}
+.firma {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.guia .lede {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-top: 28px;
+}
+.guia h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 56px 0 14px;
+  text-wrap: balance;
+}
+.guia h3 {
+  margin: 32px 0 8px;
+}
+.guia p,
+.guia li {
+  max-width: 68ch;
+}
+.guia p + p,
+.guia p + ul,
+.guia ul + p,
+.guia ol + p {
+  margin-top: 14px;
+}
+.guia ul,
+.guia ol {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.guia ul {
+  list-style: disc;
+}
+.guia ol {
+  list-style: decimal;
+}
+.guia strong {
+  font-weight: 600;
+}
+.guia a:not(.btn) {
+  color: var(--ink);
+  text-decoration-color: var(--spark);
+  text-underline-offset: 3px;
+}
+.guia figure {
+  margin: 32px 0;
+}
+.guia figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Tabla comparativa: en el celular cada fila es una tarjeta. */
+.comparar {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 8px;
+  font-size: 15px;
+}
+.comparar th,
+.comparar td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.comparar thead th {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.comparar tbody th {
+  font-weight: 600;
+  width: 26%;
+}
+@media (max-width: 640px) {
+  .comparar thead {
+    display: none;
+  }
+  .comparar tr {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .comparar tbody th,
+  .comparar tbody td {
+    display: block;
+    border: 0;
+    padding: 2px 0;
+    width: auto;
+    text-align: left;
+  }
+  .comparar tbody th {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .comparar td::before {
+    content: attr(data-col) ': ';
+    color: var(--muted);
+  }
+}
+
+/* Cuenta a mano: el número grande se lee de un vistazo. */
+.cuenta {
+  margin: 24px 0;
+  padding: 20px 22px;
+  background: var(--paper);
+  border-left: 3px solid var(--spark);
+}
+.cuenta p {
+  margin: 0;
+}
+.cuenta .num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.nota {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* Índice */
+.guias-lista {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.guias-lista a {
+  display: grid;
+  gap: 6px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--ink);
+}
+.guias-titulo {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.guias-lista a:hover .guias-titulo {
+  text-decoration: underline;
+  text-decoration-color: var(--spark);
+  text-underline-offset: 3px;
+}
+.guias-desc {
+  color: var(--muted);
+}
+.guias-meta {
+  font-size: 14px;
+  color: var(--graphite);
+}
+
+/* Seguir leyendo */
+.seguir {
+  padding: 0 0 clamp(56px, 8vw, 88px);
+}
+.seguir h2 {
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.seguir ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.seguir a {
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration-color: var(--spark);
+  text-underline-offset: 3px;
+}
