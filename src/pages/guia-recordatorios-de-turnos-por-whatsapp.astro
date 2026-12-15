@@ -1,0 +1,142 @@
+---
+import Guia from '../layouts/Guia.astro';
+import ChatWhatsApp from '../components/ChatWhatsApp.astro';
+---
+<Guia slug="recordatorios-de-turnos-por-whatsapp">
+  <p class="lede">
+    Un turno que el paciente se olvidó es una hora de la agenda que nadie paga. El recordatorio del día anterior sirve
+    para dos cosas: que el paciente venga y, si no puede, que avise a tiempo para darle el horario a otro. Hay tres
+    formas de mandarlo por WhatsApp, y cada una cuesta distinto.
+  </p>
+
+  <h2>Las tres formas de recordar un turno</h2>
+  <table class="comparar">
+    <thead>
+      <tr><th scope="col">Forma</th><th scope="col">Cómo es</th><th scope="col">Cuesta</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">A mano</th>
+        <td data-col="Cómo es">Alguien mira la agenda de mañana, busca cada contacto y escribe o pega el mensaje cambiando nombre, día y hora.</td>
+        <td data-col="Cuesta">Nada en plata. Uno o dos minutos por paciente, y errores de día u hora.</td>
+      </tr>
+      <tr>
+        <th scope="row">Con el mensaje armado</th>
+        <td data-col="Cómo es">El sistema arma el texto de cada turno. Recepción toca un botón por paciente, WhatsApp se abre con todo escrito y solo falta enviar.</td>
+        <td data-col="Cuesta">Nada en plata. Unos segundos por paciente.</td>
+      </tr>
+      <tr>
+        <th scope="row">Automático</th>
+        <td data-col="Cómo es">El mensaje sale solo a la hora elegida, desde el número de la clínica, con botones para confirmar o cancelar. La agenda se actualiza con la respuesta.</td>
+        <td data-col="Cuesta">Meta cobra cada mensaje. Nadie tiene que hacer nada.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Cuánto cuesta cada una</h2>
+  <p>
+    Lo manual no se paga con plata, se paga con horas de recepción. Una cuenta rápida para un consultorio con
+    20 turnos por día:
+  </p>
+  <div class="cuenta">
+    <p>20 turnos × 1 minuto = <span class="num">20 minutos por día</span>, unas <span class="num">7 horas por mes</span> (22 días hábiles) escribiendo recordatorios.</p>
+  </div>
+  <p>
+    Con el mensaje armado ese tiempo baja a unos segundos por paciente, porque no hay que buscar el contacto ni escribir
+    nada. Sigue dependiendo de que alguien se acuerde de hacerlo todos los días.
+  </p>
+  <p>
+    El automático usa la API oficial de WhatsApp, y ahí Meta (la empresa dueña de WhatsApp) le cobra a la clínica cada
+    recordatorio, según su tarifa para Argentina. Hoy son unos USD 0,03 por mensaje. Para el mismo consultorio:
+  </p>
+  <div class="cuenta">
+    <p>20 turnos × 22 días = 440 recordatorios × USD 0,03 = <span class="num">unos USD 13 por mes</span>.</p>
+  </div>
+  <p>
+    Las respuestas que salen solas cuando el paciente toca un botón («Gracias, tu turno quedó confirmado») no se cobran,
+    porque van dentro de las 24 horas en que el paciente escribió.
+  </p>
+  <p class="nota">
+    La tarifa la fija Meta y puede cambiar. En Praxia los recordatorios no tienen costo extra: ni el automático ni el
+    del mensaje armado.
+  </p>
+
+  <h2>Qué tiene que decir el mensaje</h2>
+  <p>Corto, y con lo justo para que el paciente no tenga que preguntar nada:</p>
+  <ul>
+    <li><strong>Su nombre y el de la clínica</strong>, para que sepa quién escribe aunque no tenga el número agendado.</li>
+    <li><strong>El día escrito con palabras y la hora</strong>: «mañana, jueves 17 de diciembre a las 10:30». Con «17/12» solo, alguien se equivoca.</li>
+    <li><strong>Qué tiene que hacer</strong>: confirmar, o avisar si no puede.</li>
+    <li><strong>Nada sobre su salud.</strong> Ni el tratamiento ni el profesional si eso revela algo. El celular lo puede ver otra persona.</li>
+  </ul>
+  <p>
+    Mandalo el día anterior y a una hora en que la gente mira el celular y todavía hay tiempo de ofrecer el horario a otro
+    paciente: media mañana suele funcionar.
+  </p>
+  <figure>
+    <ChatWhatsApp
+      contacto="Clínica del Parque"
+      label="Recordatorio con el mensaje armado: la clínica le escribe a Ana con el día y la hora del turno y le pide que confirme."
+      mensajes={[
+        {
+          de: 'clinica',
+          texto: 'Hola Ana, te recordamos tu turno en Clínica del Parque mañana, jueves, 17 de diciembre a las 10:30. ¿Nos confirmás tu asistencia? Si necesitás reprogramar, respondé este mensaje.',
+          hora: '10:02',
+        },
+        { de: 'paciente', texto: 'Sí, voy. Gracias!', hora: '10:15' },
+      ]}
+    />
+    <figcaption>El recordatorio con el mensaje armado, tal como lo arma Praxia. Cada clínica puede escribir su propio texto.</figcaption>
+  </figure>
+
+  <h2>Qué pasa cuando el paciente responde</h2>
+  <p>
+    Con el mensaje armado, el paciente contesta con texto y alguien de recepción marca el turno como confirmado o lo
+    cancela. Con el automático, el paciente toca un botón y el sistema hace el resto:
+  </p>
+  <ul>
+    <li><strong>Confirmo</strong>: el turno pasa a confirmado en la agenda.</li>
+    <li><strong>Cancelar turno</strong>: el turno se cancela y el horario queda libre para otro paciente.</li>
+    <li><strong>No recibir avisos</strong>: no le llegan más mensajes automáticos.</li>
+  </ul>
+  <figure>
+    <ChatWhatsApp
+      contacto="Clínica del Parque"
+      label="Recordatorio automático: la clínica le recuerda el turno a Ana con tres botones, Ana toca Confirmo y recibe la confirmación automática."
+      mensajes={[
+        {
+          de: 'clinica',
+          texto: 'Hola Ana, te recordamos tu turno en Clínica del Parque mañana, jueves, 17 de diciembre a las 10:30. ¿Nos confirmás tu asistencia?',
+          hora: '10:00',
+          botones: ['Confirmo', 'Cancelar turno', 'No recibir avisos'],
+        },
+        { de: 'paciente', texto: 'Confirmo', hora: '10:11' },
+        { de: 'clinica', texto: 'Gracias, tu turno quedó confirmado. Te esperamos.', hora: '10:11' },
+      ]}
+    />
+    <figcaption>El recordatorio automático y la respuesta que sale sola. Textos reales de Praxia.</figcaption>
+  </figure>
+  <p>
+    Lo que más tiempo ahorra no es mandar el mensaje: es saber, a la mañana, qué turnos de hoy y de mañana siguen sin
+    confirmar. A esos se los llama, o se les avisa que el horario se libera si no confirman, y ese hueco se le ofrece a
+    otro paciente.
+  </p>
+
+  <h2>¿Hay que cambiar el número de WhatsApp?</h2>
+  <p>
+    No. El recordatorio automático sale del número de la clínica. Si ese número ya está en WhatsApp Business, en general
+    se conecta a la API sin dejar de usar la app en el celular: los mensajes de los pacientes se siguen viendo ahí. La
+    conexión se hace una sola vez, con la cuenta de Facebook de quien administra la clínica.
+  </p>
+
+  <h2>Cuál conviene</h2>
+  <ul>
+    <li><strong>Pocos turnos por día y alguien fijo en recepción</strong>: el mensaje armado alcanza y no cuesta nada.</li>
+    <li><strong>Agenda llena, varios profesionales o nadie que pueda hacerlo todos los días</strong>: el automático se paga con uno o dos turnos recuperados por mes.</li>
+    <li><strong>Lo que no conviene</strong>: escribir a mano. Se termina dejando de hacer los días de más trabajo, que son los que más importan.</li>
+  </ul>
+  <p>
+    En Praxia están los dos: podés empezar con el mensaje armado y pasar al automático cuando quieras, sin cambiar de
+    plan. Mirá los <a href="precios.html">precios</a> o cómo funciona la <a href="./#como-funciona">agenda</a>.
+  </p>
+</Guia>

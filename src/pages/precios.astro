@@ -64,6 +64,7 @@ const preguntas = [
   {
     p: '¿Cuánto cuesta WhatsApp?',
     r: 'Praxia no cobra los recordatorios. Los automáticos salen desde el número de la clínica y Meta le cobra cada mensaje a la clínica, según su tarifa vigente (hoy, unos USD 0,03). El recordatorio manual, con el mensaje ya armado, no tiene costo.',
+    mas: { href: 'guia-recordatorios-de-turnos-por-whatsapp.html', texto: 'Guía: recordatorios manuales o automáticos, y cuánto cuesta cada uno' },
   },
 ];
 ---
@@ -143,6 +144,7 @@ const preguntas = [
           <details>
             <summary>{q.p}</summary>
             <p>{q.r}</p>
+            {q.mas && <p class="faq-mas"><a href={q.mas.href}>{q.mas.texto}</a></p>}
           </details>
         ))}
       </div>

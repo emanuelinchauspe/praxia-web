@@ -12,8 +12,10 @@ interface Props {
   /** Cabecera solo con la marca y "Volver al sitio". */
   foco?: boolean;
   noindex?: boolean;
+  /** Datos estructurados propios de la página (las guías). */
+  jsonLd?: object;
 }
-const { title, description, inicio = false, foco = false, noindex = false } = Astro.props;
+const { title, description, inicio = false, foco = false, noindex = false, jsonLd: jsonLdPagina } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site).href;
 const ogImage = new URL('assets/img/og.png', Astro.site).href;
 
@@ -27,7 +29,7 @@ const nav = [
 
 // Datos estructurados del Inicio: quién es Praxia y qué vende (precios =
 // precios.astro; si cambian allá, cambiarlos acá).
-const jsonLd = inicio
+const jsonLdInicio = inicio
   ? {
       '@context': 'https://schema.org',
       '@graph': [
@@ -72,6 +74,7 @@ const jsonLd = inicio
       ],
     }
   : null;
+const jsonLd = jsonLdPagina ?? jsonLdInicio;
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -145,6 +148,7 @@ const jsonLd = inicio
       </a>
       <nav class="pie-links" aria-label="Pie">
         {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href="guias.html">Guías</a>
         <a href="privacidad.html">Privacidad</a>
         <a href="terminos.html">Condiciones</a>
         <a href="mailto:soporte@praxiagestion.com.ar">soporte@praxiagestion.com.ar</a>
