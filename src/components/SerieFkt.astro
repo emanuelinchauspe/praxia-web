@@ -1,0 +1,274 @@
+---
+// Alta de un tratamiento FKT que agenda la serie entera: se cargan los datos y
+// las sesiones caen una por una en el calendario, salteando el feriado. Hermano
+// de OdontogramaDictado (pedido de Manu, 16/12/2026). Sin JS, o con movimiento
+// reducido, se ve el resultado final; con JS arranca una vez al entrar en
+// pantalla y se repite con el botón.
+const datos = [
+  { k: 'Paciente', v: 'Giménez, Alberto · PAMI' },
+  { k: 'Diagnóstico', v: 'Lumbalgia mecánica' },
+  { k: 'Sesiones', v: '10 · martes y jueves · 9:00' },
+];
+
+// Semanas de lunes a viernes, del 30/11/2026 al 8/1/2027.
+const inicio = new Date(2026, 10, 30);
+const feriado = '2026-12-08';
+const dias: { iso: string; d: number; mes: number; sesion?: number; feriado?: boolean }[] = [];
+let n = 0;
+for (let i = 0; i < 42; i++) {
+  const f = new Date(inicio);
+  f.setDate(inicio.getDate() + i);
+  const dow = f.getDay();
+  if (dow === 0 || dow === 6) continue;
+  const iso = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
+  const dia: (typeof dias)[number] = { iso, d: f.getDate(), mes: f.getMonth() };
+  if (iso === feriado) dia.feriado = true;
+  else if ((dow === 2 || dow === 4) && iso >= '2026-12-01' && n < 10) dia.sesion = ++n;
+  dias.push(dia);
+}
+const total = n;
+---
+<div class="serie" data-serie>
+  <p class="tit">Nuevo tratamiento de FKT <span>Lic. Peralta</span></p>
+  <dl class="datos">
+    {datos.map((x, i) => (
+      <div class="dato" data-dato={i}>
+        <dt>{x.k}</dt>
+        <dd>{x.v}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="cal" role="img" aria-label={`Calendario: ${total} sesiones los martes y jueves a las 9:00, del 1 de diciembre al 5 de enero, salteando el feriado del 8 de diciembre.`}>
+    <div class="sem" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div>
+    <div class="dias" aria-hidden="true">
+      {dias.map((x) => (
+        <div class:list={['dia', { fer: x.feriado, otro: x.mes !== 11 }]} data-sesion={x.sesion}>
+          <span class="num">{x.d === 1 && x.mes === 0 ? '1 ene' : x.d}</span>
+          {x.sesion && <span class="ses num">{x.sesion}/{total}</span>}
+          {x.feriado && <span class="fer-txt">Feriado</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="pie" data-pie>
+    <p><strong>{total} sesiones agendadas.</strong> El feriado se saltea y cada una lleva su recordatorio.</p>
+    <button type="button" class="btn btn-line repetir" data-repetir hidden>Ver de nuevo</button>
+  </div>
+</div>
+
+<script>
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-serie]').forEach((raiz) => {
+    if (reducido || !('IntersectionObserver' in window)) return;
+    const datos = raiz.querySelectorAll('.dato');
+    const sesiones = [...raiz.querySelectorAll<HTMLElement>('[data-sesion]')].sort(
+      (a, b) => Number(a.dataset.sesion) - Number(b.dataset.sesion)
+    );
+    const fer = raiz.querySelector('.fer');
+    const pie = raiz.querySelector('[data-pie]')!;
+    const boton = raiz.querySelector<HTMLButtonElement>('[data-repetir]')!;
+    let timers: number[] = [];
+    const t = (ms: number, f: () => void) => timers.push(window.setTimeout(f, ms));
+    const limpiar = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      raiz.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+    };
+    const correr = () => {
+      limpiar();
+      datos.forEach((d, i) => t(300 + i * 450, () => d.classList.add('on')));
+      const base = 300 + datos.length * 450 + 300;
+      sesiones.forEach((s, i) => {
+        t(base + i * 260, () => {
+          s.classList.add('on');
+          // El feriado se marca cuando la serie llega a él.
+          if (Number(s.dataset.sesion) === 3) fer?.classList.add('on');
+        });
+      });
+      t(base + sesiones.length * 260 + 300, () => pie.classList.add('on'));
+    };
+    raiz.classList.add('animado');
+    boton.hidden = false;
+    boton.addEventListener('click', correr);
+    new IntersectionObserver(
+      (es, ob) => {
+        if (es[0].isIntersecting) {
+          correr();
+          ob.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    ).observe(raiz);
+  });
+</script>
+
+<style>
+  .serie {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    box-shadow: 0 30px 60px -40px rgba(18, 30, 41, 0.45);
+  }
+  .tit {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .tit span {
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .datos {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+  }
+  .dato {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 10px;
+    padding: 7px 12px;
+    font-size: 15px;
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .sem,
+  .dias {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .sem {
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+  }
+  .dia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .dia.otro {
+    background: transparent;
+  }
+  .ses {
+    width: fit-content;
+    max-width: 100%;
+    padding: 1px 6px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--ink);
+    background: rgba(46, 142, 168, 0.14);
+    border-left: 3px solid var(--spark);
+    border-radius: 2px;
+  }
+  .fer {
+    background: rgba(192, 90, 62, 0.1);
+    border-color: rgba(192, 90, 62, 0.35);
+  }
+  .fer-txt {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--danger-text);
+  }
+
+  .animado .dato {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animado .dato.on {
+    opacity: 1;
+    transform: none;
+  }
+  .animado .ses {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animado [data-sesion].on .ses {
+    opacity: 1;
+    transform: none;
+  }
+  .animado .fer {
+    background: var(--bone);
+    border-color: var(--rule);
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .animado .fer .fer-txt {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .animado .fer.on {
+    background: rgba(192, 90, 62, 0.1);
+    border-color: rgba(192, 90, 62, 0.35);
+  }
+  .animado .fer.on .fer-txt {
+    opacity: 1;
+  }
+
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .animado .pie {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animado .pie.on {
+    opacity: 1;
+    transform: none;
+  }
+  .pie strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .repetir {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .repetir[hidden] {
+    display: none;
+  }
+  @media (max-width: 420px) {
+    .dato {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+</style>
