@@ -1,12 +1,11 @@
 ---
 // Odontología (fase 4 del plan en docs/plan-sitio-nuevo.md). Pantallas reales
-// de Odonto Demo (scripts/capturas.mjs); la cabecera conserva el odontograma
-// que se marca al tocarlo, y la primera función muestra el odontograma completo
-// marcándose con el dictado (OdontogramaDictado, elegido por Manu el 16/12/2026).
+// de Odonto Demo (scripts/capturas.mjs). La cabecera lleva el odontograma
+// completo marcándose con el dictado y la primera función, el mismo
+// odontograma para tocar (OdontogramaDictado, elegido por Manu el 16/12/2026).
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Funcion from '../components/Funcion.astro';
-import Odontograma from '../components/Odontograma.astro';
 import OdontogramaDictado from '../components/OdontogramaDictado.astro';
 import Captura from '../components/Captura.astro';
 import Cierre from '../components/Cierre.astro';
@@ -29,7 +28,7 @@ const tambien = [
     titulo="El consultorio odontológico, <em>de la pieza a la caja</em>."
     bajada="Odontograma, periodontograma, presupuesto por pieza y laboratorio, sobre la misma agenda, historia clínica y caja que usa toda la clínica."
   >
-    <div class="piece" slot="pieza"><Odontograma /></div>
+    <div slot="pieza"><OdontogramaDictado angosto /></div>
   </Cabecera>
 
   <section class="sec" aria-labelledby="odo-titulo">
@@ -46,8 +45,8 @@ const tambien = [
               Cada cambio guarda una versión, así se ve cómo estaba la boca en cada consulta.
             </p>
             <p>
-              Y si tenés los guantes puestos, lo dictás: nombrás la pieza, la cara y lo que encontraste, y PraxIA
-              lo marca mientras hablás. Vos revisás antes de guardar.
+              Y si tenés los guantes puestos, lo dictás, como arriba: nombrás la pieza, la cara y lo que
+              encontraste, y PraxIA lo marca mientras hablás. Vos revisás antes de guardar.
             </p>
             <p>
               Para chicos, la ficha mixta muestra permanentes y de leche. Cuando erupciona una permanente, Praxia
@@ -56,7 +55,7 @@ const tambien = [
             <p class="real"><a href="assets/img/pantallas/odontograma.webp" data-visor data-alt="Odontograma en Praxia: versión actual editable, dentición permanente, mixta o temporaria, herramientas de caras y piezas, y la ficha dental con piezas marcadas en rojo y azul.">Ver la pantalla real del odontograma</a></p>
           </div>
         </div>
-        <OdontogramaDictado />
+        <OdontogramaDictado modo="tocable" />
       </div>
 
       <ol class="funciones">

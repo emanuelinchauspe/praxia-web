@@ -3,6 +3,15 @@
 // 16/12/2026 entre tres opciones). Sin JS, o con movimiento reducido, se ve el
 // resultado final. Con JS arranca una vez al entrar en pantalla y se repite
 // con el botón. Mesial y distal siguen el cuadrante: mesial hacia la línea media.
+// modo="tocable": el mismo odontograma sin dictado, con caras que se marcan al
+// tocarlas (sección de odontología, debajo del header que ya lleva el dictado).
+// angosto: 8 piezas por fila, para columnas a media página (header, Inicio).
+interface Props {
+  modo?: 'dictado' | 'tocable';
+  angosto?: boolean;
+}
+const { modo = 'dictado', angosto = false } = Astro.props;
+const tocable = modo === 'tocable';
 const caminos = {
   v: 'M0 0H60L42 18H18Z',
   der: 'M60 0V60L42 42V18Z',
@@ -34,9 +43,19 @@ const guion: Paso[] = [
   { w: 'ausente.', n: 46, aus: true },
 ];
 
-// Estado final, para el HTML sin JS.
-const final: Record<number, { m: Record<string, string>; aus?: boolean }> = {};
-for (const p of guion) {
+// Estado final, para el HTML sin JS. En modo tocable, una boca con algo más.
+type Estado = Record<number, { m: Record<string, string>; aus?: boolean }>;
+const final: Estado = tocable
+  ? {
+      16: { m: { o: 'r' } },
+      26: { m: { o: 'r' } },
+      36: { m: { m: 'a', o: 'a' } },
+      34: { m: { l: 'a' } },
+      18: { m: {}, aus: true },
+      28: { m: {}, aus: true },
+    }
+  : {};
+for (const p of tocable ? [] : guion) {
   if (!p.n || (!p.m && !p.aus)) continue;
   final[p.n] ??= { m: {} };
   Object.assign(final[p.n].m, p.m ?? {});
@@ -56,30 +75,51 @@ const caras = (n: number) => {
 const estadoTxt = (e?: string) => (e === 'r' ? 'realizado' : e === 'a' ? 'a realizar' : 'sin marcar');
 const piezas = Object.keys(final).length;
 ---
-<div class="dictado" data-dictado>
-  <p class="tit">Dictado de odontograma <span>PraxIA</span></p>
-  <p class="mic num">
-    <span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-    <span data-estado>Listo · 9 s de audio</span>
-  </p>
-  <p class="trans">
-    {guion.map((p, i) => (
-      <>
-        <span class:list={['w', { k: p.k }]} data-i={i}>{p.w}</span>{' '}
-      </>
-    ))}
-  </p>
-  <div class="boca" role="img" aria-label="Odontograma: pieza 16 con restauración oclusal realizada, pieza 36 con caries mesial y oclusal a realizar, pieza 46 ausente.">
+<div class:list={['dictado', { angosto }]} data-dictado={tocable ? undefined : JSON.stringify(guion)} data-tocable={tocable ? '' : undefined}>
+  {tocable ? (
+    <p class="tit">Acosta, Valentina <span class="num">Versión del 26/11/2026</span></p>
+  ) : (
+    <>
+      <p class="tit">Dictado de odontograma <span>PraxIA</span></p>
+      <p class="mic num">
+        <span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span data-estado>Listo · 9 s de audio</span>
+      </p>
+      <p class="trans">
+        {guion.map((p) => (
+          <>
+            <span class:list={['w', { k: p.k }]}>{p.w}</span>{' '}
+          </>
+        ))}
+      </p>
+    </>
+  )}
+  <div
+    class="boca"
+    role={tocable ? 'group' : 'img'}
+    aria-label={tocable ? 'Odontograma de ejemplo' : 'Odontograma: pieza 16 con restauración oclusal realizada, pieza 36 con caries mesial y oclusal a realizar, pieza 46 ausente.'}
+  >
     {[sup, inf].map((arcada, j) => (
       <div class:list={['arcada', { inf: j === 1 }]}>
         {arcada.map((n) => (
           <div class:list={['p', { aus: final[n]?.aus }]} data-n={n}>
-            <svg viewBox="-2 -2 64 64" aria-hidden="true">
-              {caras(n).map(({ c, d }) => (
-                <path class="cara" d={d} data-c={c} data-e={final[n]?.m[c] ?? ''}>
-                  <title>{`Pieza ${n}, ${nombres[c]}: ${estadoTxt(final[n]?.m[c])}`}</title>
-                </path>
-              ))}
+            <svg viewBox="-2 -2 64 64" aria-hidden={tocable ? undefined : 'true'}>
+              {caras(n).map(({ c, d }) =>
+                tocable ? (
+                  <path
+                    class="cara"
+                    d={d}
+                    data-c={c}
+                    data-e={final[n]?.m[c] ?? ''}
+                    data-nombre={`Pieza ${n}, cara ${nombres[c]}`}
+                    role="button"
+                    tabindex="0"
+                    aria-label={`Pieza ${n}, cara ${nombres[c]}: ${estadoTxt(final[n]?.m[c])}`}
+                  />
+                ) : (
+                  <path class="cara" d={d} data-c={c} data-e={final[n]?.m[c] ?? ''} />
+                )
+              )}
               <line class="raya" x1="6" y1="30" x2="54" y2="30" />
             </svg>
             <span class="n num">{n}</span>
@@ -88,63 +128,95 @@ const piezas = Object.keys(final).length;
       </div>
     ))}
   </div>
-  <div class="pie" data-pie>
-    <p><strong>{piezas} piezas propuestas.</strong> Nada se guarda hasta que lo revisás.</p>
-    <button type="button" class="btn btn-line repetir" data-repetir hidden>Ver de nuevo</button>
-  </div>
+  {tocable ? (
+    <p class="ley">
+      <span><i class="a"></i>A realizar</span>
+      <span><i class="r"></i>Realizado</span>
+      <span><i class="x"></i>Ausente</span>
+      <span class="toca">Tocá una cara para marcarla</span>
+    </p>
+  ) : (
+    <div class="pie" data-pie>
+      <p><strong>{piezas} piezas propuestas.</strong> Nada se guarda hasta que lo revisás.</p>
+      <button type="button" class="btn btn-line repetir" data-repetir hidden>Ver de nuevo</button>
+    </div>
+  )}
 </div>
 
-<script define:vars={{ guion }}>
-  (function () {
-    var raiz = document.querySelector('[data-dictado]');
-    if (!raiz || !('IntersectionObserver' in window)) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var palabras = raiz.querySelectorAll('.w');
-    var estado = raiz.querySelector('[data-estado]');
-    var pie = raiz.querySelector('[data-pie]');
-    var boton = raiz.querySelector('[data-repetir]');
-    var timers = [];
-    var PASO = 380;
+<script>
+  type Paso = { n?: number; m?: Record<string, string>; aus?: boolean };
+  const PASO = 380;
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function limpiar() {
+  // Dictado: arranca una vez al entrar en pantalla; "Ver de nuevo" lo repite.
+  document.querySelectorAll<HTMLElement>('[data-dictado]').forEach((raiz) => {
+    if (reducido || !('IntersectionObserver' in window)) return;
+    const guion: Paso[] = JSON.parse(raiz.dataset.dictado ?? '[]');
+    const palabras = raiz.querySelectorAll('.w');
+    const estado = raiz.querySelector('[data-estado]')!;
+    const pie = raiz.querySelector('[data-pie]')!;
+    const boton = raiz.querySelector<HTMLButtonElement>('[data-repetir]')!;
+    let timers: number[] = [];
+    const sinHot = () => raiz.querySelectorAll('.hot').forEach((x) => x.classList.remove('hot'));
+    const limpiar = () => {
       timers.forEach(clearTimeout);
       timers = [];
-      palabras.forEach(function (w) { w.classList.remove('on'); });
-      raiz.querySelectorAll('.cara').forEach(function (c) { c.dataset.e = ''; });
-      raiz.querySelectorAll('.p').forEach(function (p) { p.classList.remove('aus', 'hot'); });
+      palabras.forEach((w) => w.classList.remove('on'));
+      raiz.querySelectorAll<SVGPathElement>('.cara').forEach((c) => (c.dataset.e = ''));
+      raiz.querySelectorAll('.p').forEach((p) => p.classList.remove('aus', 'hot'));
       pie.classList.remove('on');
-    }
-    function marcar(paso) {
+    };
+    const marcar = (paso: Paso) => {
       if (!paso.n) return;
-      var p = raiz.querySelector('[data-n="' + paso.n + '"]');
-      raiz.querySelectorAll('.hot').forEach(function (x) { x.classList.remove('hot'); });
+      const p = raiz.querySelector(`[data-n="${paso.n}"]`)!;
+      sinHot();
       p.classList.add('hot');
-      if (paso.m) Object.keys(paso.m).forEach(function (c) { p.querySelector('[data-c="' + c + '"]').dataset.e = paso.m[c]; });
+      Object.entries(paso.m ?? {}).forEach(([c, e]) => (p.querySelector<SVGPathElement>(`[data-c="${c}"]`)!.dataset.e = e));
       if (paso.aus) p.classList.add('aus');
-    }
-    function correr() {
+    };
+    const correr = () => {
       limpiar();
       raiz.classList.add('grabando');
       estado.textContent = 'Escuchando…';
-      guion.forEach(function (paso, i) {
-        timers.push(setTimeout(function () { palabras[i].classList.add('on'); marcar(paso); }, 500 + i * PASO));
-      });
-      timers.push(setTimeout(function () {
-        raiz.classList.remove('grabando');
-        raiz.querySelectorAll('.hot').forEach(function (x) { x.classList.remove('hot'); });
-        estado.textContent = 'Listo · 9 s de audio';
-        pie.classList.add('on');
-      }, 900 + guion.length * PASO));
-    }
-
+      guion.forEach((paso, i) =>
+        timers.push(window.setTimeout(() => { palabras[i].classList.add('on'); marcar(paso); }, 500 + i * PASO))
+      );
+      timers.push(
+        window.setTimeout(() => {
+          raiz.classList.remove('grabando');
+          sinHot();
+          estado.textContent = 'Listo · 9 s de audio';
+          pie.classList.add('on');
+        }, 900 + guion.length * PASO)
+      );
+    };
     raiz.classList.add('animado');
     boton.hidden = false;
     boton.addEventListener('click', correr);
     limpiar();
-    new IntersectionObserver(function (es, ob) {
-      if (es[0].isIntersecting) { correr(); ob.disconnect(); }
-    }, { threshold: 0.5 }).observe(raiz);
-  })();
+    new IntersectionObserver(
+      (es, ob) => {
+        if (es[0].isIntersecting) { correr(); ob.disconnect(); }
+      },
+      { threshold: 0.4 }
+    ).observe(raiz);
+  });
+
+  // Tocable: cada cara pasa de sin marcar a "a realizar" y a "realizado".
+  const orden = ['', 'a', 'r'];
+  const texto: Record<string, string> = { '': 'sin marcar', a: 'a realizar', r: 'realizado' };
+  document.querySelectorAll<SVGPathElement>('[data-tocable] .cara').forEach((cara) => {
+    const avanzar = () => {
+      cara.closest('.p')?.classList.remove('aus');
+      const sig = orden[(orden.indexOf(cara.dataset.e ?? '') + 1) % orden.length];
+      cara.dataset.e = sig;
+      cara.setAttribute('aria-label', `${cara.dataset.nombre}: ${texto[sig]}`);
+    };
+    cara.addEventListener('click', avanzar);
+    cara.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); avanzar(); }
+    });
+  });
 </script>
 
 <style>
@@ -253,6 +325,20 @@ const piezas = Object.keys(final).length;
     font-size: 12px;
     color: var(--muted);
   }
+  [data-tocable] .cara {
+    cursor: pointer;
+  }
+  [data-tocable] .cara[data-e='']:hover {
+    fill: rgba(46, 142, 168, 0.18);
+  }
+  [data-tocable] .cara:focus {
+    outline: none;
+  }
+  [data-tocable] .cara:focus-visible {
+    outline: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
   .cara {
     fill: var(--bone);
     stroke: var(--graphite);
@@ -310,6 +396,38 @@ const piezas = Object.keys(final).length;
     font-size: 14px;
   }
 
+  .ley {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .ley i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: -1px;
+  }
+  .ley .a { background: var(--spark); }
+  .ley .r { background: var(--danger); }
+  .ley .x { height: 3px; vertical-align: 3px; background: var(--ink); }
+  .toca { display: none; }
+  :global(.js) .toca { display: inline; }
+
+  .angosto {
+    gap: 14px;
+    padding: 20px;
+  }
+  .angosto .trans {
+    font-size: 16px;
+  }
+  .angosto .arcada {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    row-gap: 10px;
+  }
   @media (max-width: 640px) {
     .arcada {
       grid-template-columns: repeat(8, minmax(0, 1fr));
