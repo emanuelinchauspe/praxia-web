@@ -1,11 +1,12 @@
 ---
 // Odontograma de pocas piezas: cada cara pasa de sin marcar a "a realizar"
-// (celeste) y a "realizado" (ladrillo), como en la app.
+// (celeste) y a "realizado" (ladrillo), como en la app. Las piezas son del
+// cuadrante 3: la mesial mira a la línea media, a la izquierda.
 const caras = [
   { id: 'v', nombre: 'vestibular', d: 'M0 0H60L42 18H18Z' },
-  { id: 'm', nombre: 'mesial', d: 'M60 0V60L42 42V18Z' },
+  { id: 'm', nombre: 'mesial', d: 'M0 0L18 18V42L0 60Z' },
   { id: 'l', nombre: 'lingual', d: 'M0 60H60L42 42H18Z' },
-  { id: 'd', nombre: 'distal', d: 'M0 0L18 18V42L0 60Z' },
+  { id: 'd', nombre: 'distal', d: 'M60 0V60L42 42V18Z' },
   { id: 'o', nombre: 'oclusal', d: 'M18 18H42V42H18Z' },
 ];
 const piezas = [

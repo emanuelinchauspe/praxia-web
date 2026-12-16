@@ -192,7 +192,7 @@ const jsonLd = jsonLdPagina ?? jsonLdInicio;
         a.addEventListener('click', (e) => {
           e.preventDefault();
           visorImg.src = a.href;
-          visorImg.alt = a.querySelector('img')?.alt ?? '';
+          visorImg.alt = a.querySelector('img')?.alt ?? a.dataset.alt ?? '';
           visor.showModal();
           visor.scrollTop = 0;
         });
