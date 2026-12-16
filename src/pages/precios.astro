@@ -4,6 +4,7 @@
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Cierre from '../components/Cierre.astro';
+import { DOLAR_ARS, enPesos } from '../data/cambio';
 
 const planes = [
   {
@@ -13,7 +14,7 @@ const planes = [
     precio: 29,
     anual: '290',
     extra: '¿Atienden 2 o 3? Sumás USD 10 por profesional.',
-    incluye: ['Migración de pacientes desde Excel o KinesioPlus', 'Puesta en marcha por videollamada', 'Soporte por email', 'PraxIA: 100 usos por mes'],
+    incluye: ['Migración de pacientes desde Excel o KinesioPlus', 'Puesta en marcha por videollamada', 'Soporte por email', 'PraxIA: 100 usos por mes, unos 5 dictados o resúmenes por día'],
   },
   {
     id: 'profesional',
@@ -22,7 +23,7 @@ const planes = [
     precio: 59,
     anual: '590',
     extra: '¿Son de 5 a 10? Sumás USD 10 por cada uno.',
-    incluye: ['Todo lo del plan Esencial', 'Migración de prestaciones', 'Capacitación para recepción', 'Soporte por WhatsApp en horario hábil', 'PraxIA: 300 usos por mes'],
+    incluye: ['Todo lo del plan Esencial', 'Migración de prestaciones', 'Capacitación para recepción', 'Soporte por WhatsApp en horario hábil', 'PraxIA: 300 usos por mes, unos 15 por día'],
   },
   {
     id: 'integral',
@@ -31,14 +32,16 @@ const planes = [
     precio: 129,
     anual: '1.290',
     extra: '¿Son más de 15? Sumás USD 5 por cada uno.',
-    incluye: ['Todo lo del plan Profesional', 'PraxIA: 600 usos por mes'],
+    incluye: ['Todo lo del plan Profesional', 'PraxIA: 600 usos por mes, unos 30 por día'],
   },
 ];
 
 const todos = [
   'Agenda, historia clínica, presupuestos, caja, liquidaciones y analítica.',
-  'El módulo de tu especialidad, más Stock, Entrenamiento y turnos online por link.',
+  'El módulo de tu especialidad, más Stock y Entrenamiento.',
+  'Turnos online por link, con seña por Mercado Pago si la querés cobrar.',
   'Recall de pacientes y avisos de saldo pendiente.',
+  'Factura electrónica de ARCA: Factura B y C, nota de crédito y PDF con QR, emitida desde la Caja y enviada por WhatsApp.',
   'Agente de WhatsApp que responde preguntas frecuentes y confirma turnos.',
   'Logo y colores de tu clínica en la app, los PDF y los consentimientos.',
   'Admin sin cargo si no atiende.',
@@ -68,6 +71,14 @@ const preguntas = [
     r: 'Praxia no cobra los recordatorios. Los automáticos salen desde el número de la clínica y Meta le cobra cada mensaje a la clínica, según su tarifa vigente (hoy, unos USD 0,03). El recordatorio manual, con el mensaje ya armado, no tiene costo.',
     mas: { href: 'guia-recordatorios-de-turnos-por-whatsapp.html', texto: 'Guía: recordatorios manuales o automáticos, y cuánto cuesta cada uno' },
   },
+  {
+    p: 'Qué cuenta como un uso de PraxIA?',
+    r: 'Cada acción es un uso: dictar una evolución o un odontograma, ordenar una evolución, pedir el resumen del paciente o la nota antes de la consulta, o armar un texto para el paciente. Cada respuesta del agente de WhatsApp también es un uso. El periodontograma dictado usa uno por cuadrante. Con 20 días de atención por mes, el plan Esencial alcanza para unos 5 por día, el Profesional para 15 y el Integral para 30. Si se terminan, PraxIA se pausa hasta el mes siguiente y todo lo demás sigue igual.',
+  },
+  {
+    p: 'Puedo facturar desde Praxia?',
+    r: 'Sí. Cada profesional o la clínica carga su CUIT y su punto de venta, y al cobrar en la Caja se emite la Factura B o C electrónica de ARCA, con su CAE. El PDF lleva el QR de ARCA y se le manda al paciente por WhatsApp. Si hace falta anularla, se hace la nota de crédito desde la misma factura.',
+  },
 ];
 ---
 <Sitio
@@ -85,6 +96,7 @@ const preguntas = [
       <output class="calc-out" for="calc-prof" aria-live="polite">
         <span class="typed ok num" id="calc-plan">Esencial · USD 49 por mes + IVA</span>
         <span class="calc-anual num" id="calc-anual">o USD 490 al año</span>
+        <span class="calc-pesos num" id="calc-pesos" data-dolar={DOLAR_ARS}>Aprox. {enPesos(49)} por mes + IVA</span>
       </output>
       <table class="tabla rayada rangos num">
         <caption class="sr">Precio por mes según cuántos profesionales atienden</caption>
@@ -107,6 +119,7 @@ const preguntas = [
             <h3>{p.nombre}</h3>
             <p class="para">{p.para}</p>
             <p class="precio num"><span>USD</span> {p.precio} <span>/ mes + IVA</span></p>
+            <p class="pesos num">Aprox. {enPesos(p.precio)} por mes + IVA</p>
             <p class="anual num">o USD {p.anual} + IVA al año, con 2 meses sin cargo</p>
             <p class="extra">{p.extra}</p>
             <ul>{p.incluye.map((i) => <li>{i}</li>)}</ul>
@@ -126,6 +139,7 @@ const preguntas = [
           <h2>Aparte, y a la vista</h2>
           <ul class="lista">
             <li>IVA: los precios son más IVA (21 %).</li>
+            <li>Pesos: el monto en pesos es aproximado, a $ {DOLAR_ARS.toLocaleString('es-AR')} por dólar. Se factura al oficial del Banco Nación del día.</li>
             <li>Módulos: ninguno. Todas las funciones vienen en todos los planes.</li>
             <li>WhatsApp automático: Meta le cobra a la clínica cada mensaje, según su tarifa vigente (hoy, unos USD 0,03).</li>
           </ul>
@@ -168,6 +182,8 @@ const preguntas = [
   const n = document.getElementById('calc-n');
   const plan = document.getElementById('calc-plan');
   const anual = document.getElementById('calc-anual');
+  const pesos = document.getElementById('calc-pesos');
+  const dolar = Number(pesos?.dataset.dolar ?? 0);
   const precio = (k: number): [string, number] => {
     if (k <= 3) return ['Esencial', 29 + (k - 1) * 10];
     if (k <= 10) return ['Profesional', 59 + Math.max(0, k - 4) * 10];
@@ -181,6 +197,7 @@ const preguntas = [
     n.textContent = String(k);
     plan.textContent = `${nombre} · USD ${fmt(mes)} por mes + IVA`;
     anual.textContent = `o USD ${fmt(mes * 10)} al año`;
+    if (pesos && dolar) pesos.textContent = `Aprox. $ ${fmt(Math.round((mes * dolar) / 100) * 100)} por mes + IVA`;
   };
   input?.addEventListener('input', pintar);
   pintar();
@@ -220,7 +237,8 @@ const preguntas = [
   .calc-out .typed {
     font-size: 17px;
   }
-  .calc-anual {
+  .calc-anual,
+  .calc-pesos {
     display: block;
     margin-top: 8px;
     color: var(--muted);
@@ -260,6 +278,11 @@ const preguntas = [
     font-weight: 500;
     font-size: 17px;
     letter-spacing: 0;
+    color: var(--muted);
+  }
+  .pesos {
+    margin-top: 6px;
+    font-size: 15px;
     color: var(--muted);
   }
   .anual {

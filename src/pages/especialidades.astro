@@ -4,13 +4,18 @@
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Cierre from '../components/Cierre.astro';
+import { testimonios } from '../data/testimonios';
+
+const paulina = testimonios.find((t) => t.id === 'paulina-psicologa');
 
 const nucleo = [
   { t: 'Agenda por profesional', d: 'Con cupo por horario, turnos fijos, sala de espera, feriados y ausencias de profesionales.' },
+  { t: 'Turnos online', d: 'El paciente reserva desde un link, con seña por Mercado Pago si la clínica la pide.' },
   { t: 'WhatsApp', d: 'Recordatorios que el paciente confirma con un botón, desde el número de la clínica.' },
   { t: 'Historia clínica', d: 'Evoluciones con versiones, fotos y estudios, y consentimientos firmados a distancia.' },
   { t: 'Presupuestos', d: 'Por fases, con firma del paciente y financiación en cuotas.' },
   { t: 'Caja', d: 'Cobros en pesos y en dólares, parte de la obra social y aranceles por plan.' },
+  { t: 'Factura electrónica', d: 'Factura B o C de ARCA al cobrar, con nota de crédito y PDF con QR enviado por WhatsApp.' },
   { t: 'Liquidaciones', d: 'Cada profesional cobra lo suyo, con el detalle por paciente, aunque compartan pacientes.' },
   { t: 'Analítica', d: 'Turnos, ausencias, ingresos y prestaciones por profesional y por mes.' },
   { t: 'Permisos por rol', d: 'Recepción, profesionales y dueño ven y hacen solo lo que les corresponde.' },
@@ -108,13 +113,37 @@ const opcionales = [
         </dl>
       </div>
       <div class="otra">
-        <h2>¿Tu especialidad no está?</h2>
+        <h2>Tu especialidad no está en la lista?</h2>
         <p class="lede">
-          Psicología, nutrición, fonoaudiología, traumatología: el núcleo ya cubre turnos, fichas, cobros y
-          liquidaciones. Contanos qué le falta a tu consultorio y lo vemos en la demo.
+          Contanos qué le falta a tu consultorio y lo vemos en la demo.
         </p>
         <a class="btn btn-ink" href="demo.html">Pedí una demo</a>
       </div>
+    </div>
+  </section>
+
+  <section class="sec otras" id="otras" aria-labelledby="otras-titulo">
+    <div class="wrap dos">
+      <div>
+        <h2 id="otras-titulo">Otras especialidades: el núcleo alcanza.</h2>
+        <p class="lede">
+          Psicología, nutrición, fonoaudiología, traumatología, clínica médica. Un consultorio de cualquier
+          especialidad usa Praxia con el núcleo: agenda, turnos online, recordatorios, historia clínica con
+          evoluciones y adjuntos, caja, factura electrónica, liquidaciones y PraxIA para dictar y resumir.
+        </p>
+        <p class="lede">
+          Lo que no hay es un módulo propio, como el odontograma en odontología o las series de sesiones en
+          kinesiología. Si tu especialidad necesita una herramienta así, contanos cuál en la demo.
+        </p>
+      </div>
+      {paulina && (
+        <figure class="cita">
+          <blockquote>
+            <p>{paulina.cita}</p>
+          </blockquote>
+          <figcaption>{paulina.firma}</figcaption>
+        </figure>
+      )}
     </div>
   </section>
 
@@ -179,6 +208,32 @@ const opcionales = [
   }
   .opcionales {
     margin-top: 24px;
+  }
+  .otras {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+  }
+  .otras .lede + .lede {
+    margin-top: 14px;
+  }
+  .cita {
+    align-self: center;
+    margin: 0;
+    padding-left: clamp(16px, 2vw, 24px);
+    border-left: 3px solid var(--spark);
+  }
+  .cita blockquote {
+    margin: 0;
+  }
+  .cita p {
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+  .cita figcaption {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--muted);
   }
   .otra .btn {
     margin-top: 24px;
