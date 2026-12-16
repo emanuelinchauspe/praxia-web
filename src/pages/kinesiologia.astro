@@ -1,17 +1,15 @@
 ---
 // Kinesiología (fase 4 del plan en docs/plan-sitio-nuevo.md). Pantallas
-// reales de Kine Demo (scripts/capturas.mjs).
+// reales de Kine Demo (scripts/capturas.mjs); la cabecera lleva el alta de un
+// tratamiento que agenda la serie sola (SerieFkt, 16/12/2026).
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Funcion from '../components/Funcion.astro';
 import Captura from '../components/Captura.astro';
 import Cierre from '../components/Cierre.astro';
+import SerieFkt from '../components/SerieFkt.astro';
 
 const tambien = [
-  {
-    t: 'Cupo por horario y turnos grupales',
-    d: 'Cada profesional atiende a varios pacientes en el mismo horario, hasta el cupo que definas. La agenda muestra cuánto se ocupó cada horario y no deja pasarse, aunque se mezclen turnos de media hora y de una hora.',
-  },
   {
     t: 'Ausentes y cambios de días',
     d: 'Si el paciente falta, la sesión se reprograma al final o en otra fecha, y la serie se renumera. Para cambiar los días o el horario de lo que queda, la vista previa marca los choques antes de confirmar.',
@@ -34,12 +32,7 @@ const tambien = [
     titulo="Las sesiones de cada tratamiento, <em>contadas solas</em>."
     bajada="Tratamientos con sesiones numeradas, cupo por horario, ausentes y feriados resueltos, sobre la misma agenda, historia clínica y caja de toda la clínica."
   >
-    <Captura
-      slot="pieza"
-      id="kine-agenda"
-      eager
-      alt="Agenda semanal de un centro de kinesiología en Praxia: cada horario muestra cuántos pacientes tiene sobre el cupo, por profesional."
-    />
+    <div slot="pieza"><SerieFkt /></div>
   </Cabecera>
 
   <section class="sec" aria-labelledby="kine-titulo">
@@ -62,6 +55,19 @@ const tambien = [
             id="kine-fkt"
             recorte={1}
             alt="Tratamiento de FKT en la ficha: 6 de 20 sesiones atendidas, días y horario, valor por sesión, diagnóstico, objetivo y las próximas sesiones con Reprogramar."
+          />
+        </Funcion>
+
+        <Funcion titulo="Cupo por horario y turnos grupales" id="cupo">
+          <p>
+            Cada profesional atiende a varios pacientes en el mismo horario, hasta el cupo que definas. La agenda
+            muestra cuánto se ocupó cada horario y no deja pasarse, aunque se mezclen turnos de media hora y de una
+            hora.
+          </p>
+          <Captura
+            slot="pieza"
+            id="kine-agenda"
+            alt="Agenda semanal de un centro de kinesiología en Praxia: cada horario muestra cuántos pacientes tiene sobre el cupo, por profesional."
           />
         </Funcion>
 
