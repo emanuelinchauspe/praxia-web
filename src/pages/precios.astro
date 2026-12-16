@@ -37,7 +37,9 @@ const planes = [
 
 const todos = [
   'Agenda, historia clínica, presupuestos, caja, liquidaciones y analítica.',
-  'El módulo de tu especialidad.',
+  'El módulo de tu especialidad, más Stock, Entrenamiento y turnos online por link.',
+  'Recall de pacientes y avisos de saldo pendiente.',
+  'Agente de WhatsApp que responde preguntas frecuentes y confirma turnos.',
   'Logo y colores de tu clínica en la app, los PDF y los consentimientos.',
   'Admin sin cargo si no atiende.',
   'Recordatorios por WhatsApp, automáticos o con el mensaje armado.',
@@ -47,7 +49,7 @@ const todos = [
 const preguntas = [
   {
     p: '¿En qué moneda pago?',
-    r: 'Los precios están en dólares y se pagan en pesos, al tipo de cambio oficial del Banco Nación del día de facturación, por transferencia o Mercado Pago.',
+    r: 'Los precios están en dólares, más IVA, y se pagan en pesos, al tipo de cambio oficial del Banco Nación del día de facturación, por transferencia o Mercado Pago.',
   },
   {
     p: '¿Cómo es la prueba de 15 días?',
@@ -70,18 +72,18 @@ const preguntas = [
 ---
 <Sitio
   title="Precios — Praxia"
-  description="Planes de Praxia desde USD 29 por mes: pagás por quien atiende y la recepción va sin cargo. Anual con 2 meses sin cargo, prueba de 15 días sin tarjeta y sin permanencia."
+  description="Planes de Praxia desde USD 29 por mes más IVA, con todas las funciones incluidas: pagás por quien atiende y la recepción va sin cargo. Anual con 2 meses sin cargo, prueba de 15 días sin tarjeta y sin permanencia."
 >
   <Cabecera
     titulo="Pagás por quien atiende. <em>La recepción va sin cargo</em>."
-    bajada="Los tres planes traen el núcleo completo y el módulo de tu especialidad. El precio depende solo de cuántos profesionales atienden."
+    bajada="Los tres planes traen todas las funciones de Praxia, sin módulos aparte. El precio depende solo de cuántos profesionales atienden."
   >
     <div class="piece calc" slot="pieza">
       <p class="piece-title">Tu clínica <span>Precio por mes</span></p>
       <label class="calc-lbl" for="calc-prof">Profesionales que atienden: <strong id="calc-n" class="num">3</strong></label>
       <input id="calc-prof" type="range" min="1" max="20" value="3" />
       <output class="calc-out" for="calc-prof" aria-live="polite">
-        <span class="typed ok num" id="calc-plan">Esencial · USD 49 por mes</span>
+        <span class="typed ok num" id="calc-plan">Esencial · USD 49 por mes + IVA</span>
         <span class="calc-anual num" id="calc-anual">o USD 490 al año</span>
       </output>
       <table class="tabla rayada rangos num">
@@ -104,8 +106,8 @@ const preguntas = [
           <article class:list={['plan', { destacado: p.id === 'profesional' }]}>
             <h3>{p.nombre}</h3>
             <p class="para">{p.para}</p>
-            <p class="precio num"><span>USD</span> {p.precio} <span>/ mes</span></p>
-            <p class="anual num">o USD {p.anual} al año, con 2 meses sin cargo</p>
+            <p class="precio num"><span>USD</span> {p.precio} <span>/ mes + IVA</span></p>
+            <p class="anual num">o USD {p.anual} + IVA al año, con 2 meses sin cargo</p>
             <p class="extra">{p.extra}</p>
             <ul>{p.incluye.map((i) => <li>{i}</li>)}</ul>
             <a class:list={['btn', p.id === 'profesional' ? 'btn-ink' : 'btn-line']} href={`demo.html?plan=${p.id}`}>
@@ -123,7 +125,8 @@ const preguntas = [
         <div>
           <h2>Aparte, y a la vista</h2>
           <ul class="lista">
-            <li>Módulos opcionales, Stock y Entrenamiento: se suman a cualquier plan. Te pasamos el precio en la demo.</li>
+            <li>IVA: los precios son más IVA (21 %).</li>
+            <li>Módulos: ninguno. Todas las funciones vienen en todos los planes.</li>
             <li>WhatsApp automático: Meta le cobra a la clínica cada mensaje, según su tarifa vigente (hoy, unos USD 0,03).</li>
           </ul>
           <h3 class="ref">Recomendá Praxia y ganan los dos</h3>
@@ -176,7 +179,7 @@ const preguntas = [
     const k = Number(input.value);
     const [nombre, mes] = precio(k);
     n.textContent = String(k);
-    plan.textContent = `${nombre} · USD ${fmt(mes)} por mes`;
+    plan.textContent = `${nombre} · USD ${fmt(mes)} por mes + IVA`;
     anual.textContent = `o USD ${fmt(mes * 10)} al año`;
   };
   input?.addEventListener('input', pintar);
