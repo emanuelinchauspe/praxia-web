@@ -1,0 +1,327 @@
+---
+// Odontograma completo que se marca mientras se dicta (elegido por Manu el
+// 16/12/2026 entre tres opciones). Sin JS, o con movimiento reducido, se ve el
+// resultado final. Con JS arranca una vez al entrar en pantalla y se repite
+// con el botón. Mesial y distal siguen el cuadrante: mesial hacia la línea media.
+const caminos = {
+  v: 'M0 0H60L42 18H18Z',
+  der: 'M60 0V60L42 42V18Z',
+  l: 'M0 60H60L42 42H18Z',
+  izq: 'M0 0L18 18V42L0 60Z',
+  o: 'M18 18H42V42H18Z',
+};
+const nombres: Record<string, string> = { v: 'vestibular', m: 'mesial', l: 'lingual', d: 'distal', o: 'oclusal' };
+const sup = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
+const inf = [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38];
+
+// Guion: cada palabra; `n` resalta la pieza y `m`/`aus` la marca al decirla.
+type Paso = { w: string; k?: boolean; n?: number; m?: Record<string, 'a' | 'r'>; aus?: boolean };
+const guion: Paso[] = [
+  { w: 'Dieciséis', k: true, n: 16 },
+  { w: 'restauración' },
+  { w: 'oclusal' },
+  { w: 'realizada.', n: 16, m: { o: 'r' } },
+  { w: 'Treinta', k: true, n: 36 },
+  { w: 'y', k: true },
+  { w: 'seis,', k: true },
+  { w: 'caries' },
+  { w: 'mesial', n: 36, m: { m: 'a' } },
+  { w: 'y' },
+  { w: 'oclusal.', n: 36, m: { o: 'a' } },
+  { w: 'Cuarenta', k: true, n: 46 },
+  { w: 'y', k: true },
+  { w: 'seis' , k: true },
+  { w: 'ausente.', n: 46, aus: true },
+];
+
+// Estado final, para el HTML sin JS.
+const final: Record<number, { m: Record<string, string>; aus?: boolean }> = {};
+for (const p of guion) {
+  if (!p.n || (!p.m && !p.aus)) continue;
+  final[p.n] ??= { m: {} };
+  Object.assign(final[p.n].m, p.m ?? {});
+  if (p.aus) final[p.n].aus = true;
+}
+
+const caras = (n: number) => {
+  const izq = [2, 3].includes(Math.floor(n / 10));
+  return [
+    { c: 'v', d: caminos.v },
+    { c: izq ? 'd' : 'm', d: caminos.der },
+    { c: 'l', d: caminos.l },
+    { c: izq ? 'm' : 'd', d: caminos.izq },
+    { c: 'o', d: caminos.o },
+  ];
+};
+const estadoTxt = (e?: string) => (e === 'r' ? 'realizado' : e === 'a' ? 'a realizar' : 'sin marcar');
+const piezas = Object.keys(final).length;
+---
+<div class="dictado" data-dictado>
+  <p class="tit">Dictado de odontograma <span>PraxIA</span></p>
+  <p class="mic num">
+    <span class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span data-estado>Listo · 9 s de audio</span>
+  </p>
+  <p class="trans">
+    {guion.map((p, i) => (
+      <>
+        <span class:list={['w', { k: p.k }]} data-i={i}>{p.w}</span>{' '}
+      </>
+    ))}
+  </p>
+  <div class="boca" role="img" aria-label="Odontograma: pieza 16 con restauración oclusal realizada, pieza 36 con caries mesial y oclusal a realizar, pieza 46 ausente.">
+    {[sup, inf].map((arcada, j) => (
+      <div class:list={['arcada', { inf: j === 1 }]}>
+        {arcada.map((n) => (
+          <div class:list={['p', { aus: final[n]?.aus }]} data-n={n}>
+            <svg viewBox="-2 -2 64 64" aria-hidden="true">
+              {caras(n).map(({ c, d }) => (
+                <path class="cara" d={d} data-c={c} data-e={final[n]?.m[c] ?? ''}>
+                  <title>{`Pieza ${n}, ${nombres[c]}: ${estadoTxt(final[n]?.m[c])}`}</title>
+                </path>
+              ))}
+              <line class="raya" x1="6" y1="30" x2="54" y2="30" />
+            </svg>
+            <span class="n num">{n}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="pie" data-pie>
+    <p><strong>{piezas} piezas propuestas.</strong> Nada se guarda hasta que lo revisás.</p>
+    <button type="button" class="btn btn-line repetir" data-repetir hidden>Ver de nuevo</button>
+  </div>
+</div>
+
+<script define:vars={{ guion }}>
+  (function () {
+    var raiz = document.querySelector('[data-dictado]');
+    if (!raiz || !('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var palabras = raiz.querySelectorAll('.w');
+    var estado = raiz.querySelector('[data-estado]');
+    var pie = raiz.querySelector('[data-pie]');
+    var boton = raiz.querySelector('[data-repetir]');
+    var timers = [];
+    var PASO = 380;
+
+    function limpiar() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      palabras.forEach(function (w) { w.classList.remove('on'); });
+      raiz.querySelectorAll('.cara').forEach(function (c) { c.dataset.e = ''; });
+      raiz.querySelectorAll('.p').forEach(function (p) { p.classList.remove('aus', 'hot'); });
+      pie.classList.remove('on');
+    }
+    function marcar(paso) {
+      if (!paso.n) return;
+      var p = raiz.querySelector('[data-n="' + paso.n + '"]');
+      raiz.querySelectorAll('.hot').forEach(function (x) { x.classList.remove('hot'); });
+      p.classList.add('hot');
+      if (paso.m) Object.keys(paso.m).forEach(function (c) { p.querySelector('[data-c="' + c + '"]').dataset.e = paso.m[c]; });
+      if (paso.aus) p.classList.add('aus');
+    }
+    function correr() {
+      limpiar();
+      raiz.classList.add('grabando');
+      estado.textContent = 'Escuchando…';
+      guion.forEach(function (paso, i) {
+        timers.push(setTimeout(function () { palabras[i].classList.add('on'); marcar(paso); }, 500 + i * PASO));
+      });
+      timers.push(setTimeout(function () {
+        raiz.classList.remove('grabando');
+        raiz.querySelectorAll('.hot').forEach(function (x) { x.classList.remove('hot'); });
+        estado.textContent = 'Listo · 9 s de audio';
+        pie.classList.add('on');
+      }, 900 + guion.length * PASO));
+    }
+
+    raiz.classList.add('animado');
+    boton.hidden = false;
+    boton.addEventListener('click', correr);
+    limpiar();
+    new IntersectionObserver(function (es, ob) {
+      if (es[0].isIntersecting) { correr(); ob.disconnect(); }
+    }, { threshold: 0.5 }).observe(raiz);
+  })();
+</script>
+
+<style>
+  .dictado {
+    display: grid;
+    gap: 18px;
+    padding: clamp(18px, 2.6vw, 32px);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    box-shadow: 0 30px 60px -40px rgba(18, 30, 41, 0.45);
+  }
+  .tit {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .tit span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .mic {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .onda {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+  }
+  .onda i {
+    width: 3px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--spark);
+  }
+  .grabando .onda i {
+    animation: onda 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+  }
+  .onda i:nth-child(2) { animation-delay: 0.15s; }
+  .onda i:nth-child(3) { animation-delay: 0.3s; }
+  .onda i:nth-child(4) { animation-delay: 0.45s; }
+  .onda i:nth-child(5) { animation-delay: 0.6s; }
+  @keyframes onda {
+    to { height: 22px; }
+  }
+  .trans {
+    min-height: 3.2em;
+    padding: 12px 14px;
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.55;
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .animado .w {
+    opacity: 0.18;
+    transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animado .w.on {
+    opacity: 1;
+  }
+  .w.k {
+    font-weight: 600;
+    color: var(--spark-text);
+  }
+
+  .arcada {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: clamp(3px, 0.6vw, 8px);
+  }
+  .arcada.inf {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .p {
+    text-align: center;
+  }
+  .p svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transition: filter 0.3s;
+  }
+  .p.hot svg {
+    filter: drop-shadow(0 4px 8px rgba(46, 142, 168, 0.4));
+  }
+  .p.hot .cara {
+    stroke: var(--spark);
+  }
+  .n {
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cara {
+    fill: var(--bone);
+    stroke: var(--graphite);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    transition: fill 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cara[data-e='a'] {
+    fill: var(--spark);
+  }
+  .cara[data-e='r'] {
+    fill: var(--danger);
+  }
+  .raya {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0;
+  }
+  .p.aus .cara {
+    fill: transparent;
+    stroke: transparent;
+  }
+  .p.aus .raya {
+    opacity: 1;
+  }
+
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .animado .pie {
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .animado .pie.on {
+    opacity: 1;
+    transform: none;
+  }
+  .pie strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .repetir[hidden] {
+    display: none;
+  }
+  .repetir {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .arcada {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      row-gap: 10px;
+    }
+    .n {
+      font-size: 11px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grabando .onda i {
+      animation: none;
+    }
+  }
+</style>

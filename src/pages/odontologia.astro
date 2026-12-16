@@ -1,11 +1,13 @@
 ---
 // Odontología (fase 4 del plan en docs/plan-sitio-nuevo.md). Pantallas reales
 // de Odonto Demo (scripts/capturas.mjs); la cabecera conserva el odontograma
-// que se marca al tocarlo.
+// que se marca al tocarlo, y la primera función muestra el odontograma completo
+// marcándose con el dictado (OdontogramaDictado, elegido por Manu el 16/12/2026).
 import Sitio from '../layouts/Sitio.astro';
 import Cabecera from '../components/Cabecera.astro';
 import Funcion from '../components/Funcion.astro';
 import Odontograma from '../components/Odontograma.astro';
+import OdontogramaDictado from '../components/OdontogramaDictado.astro';
 import Captura from '../components/Captura.astro';
 import Cierre from '../components/Cierre.astro';
 import Testimonios from '../components/Testimonios.astro';
@@ -35,23 +37,29 @@ const tambien = [
       <div class="sec-head">
         <h2 id="odo-titulo">Lo que el sillón necesita, sin otra planilla al lado.</h2>
       </div>
+      <div class="odo-ancho" id="odontograma">
+        <div class="odo-txt">
+          <h3>Odontograma por pieza y por cara, también en dentición mixta</h3>
+          <div class="cuerpo">
+            <p>
+              Rojo lo realizado y azul lo que hay que hacer, con herramientas para marcar varias piezas seguidas.
+              Cada cambio guarda una versión, así se ve cómo estaba la boca en cada consulta.
+            </p>
+            <p>
+              Y si tenés los guantes puestos, lo dictás: nombrás la pieza, la cara y lo que encontraste, y PraxIA
+              lo marca mientras hablás. Vos revisás antes de guardar.
+            </p>
+            <p>
+              Para chicos, la ficha mixta muestra permanentes y de leche. Cuando erupciona una permanente, Praxia
+              sugiere marcar ausente la de leche que reemplaza.
+            </p>
+            <p class="real"><a href="assets/img/pantallas/odontograma.webp" data-visor data-alt="Odontograma en Praxia: versión actual editable, dentición permanente, mixta o temporaria, herramientas de caras y piezas, y la ficha dental con piezas marcadas en rojo y azul.">Ver la pantalla real del odontograma</a></p>
+          </div>
+        </div>
+        <OdontogramaDictado />
+      </div>
+
       <ol class="funciones">
-        <Funcion titulo="Odontograma por pieza y por cara, también en dentición mixta" id="odontograma">
-          <p>
-            Rojo lo realizado y azul lo que hay que hacer, con herramientas para marcar varias piezas seguidas. Cada
-            cambio guarda una versión, así se ve cómo estaba la boca en cada consulta.
-          </p>
-          <p>
-            Para chicos, la ficha mixta muestra permanentes y de leche. Cuando erupciona una permanente, Praxia
-            sugiere marcar ausente la de leche que reemplaza.
-          </p>
-          <Captura
-            slot="pieza"
-            id="odontograma"
-            recorte={0.95}
-            alt="Odontograma en Praxia: versión actual editable, dentición permanente, mixta o temporaria, herramientas de caras y piezas, y la ficha dental con piezas marcadas en rojo y azul."
-          />
-        </Funcion>
 
         <Funcion titulo="Periodontograma con controles comparados" id="periodontograma">
           <p>
@@ -113,6 +121,41 @@ const tambien = [
 </Sitio>
 
 <style>
+  .odo-ancho {
+    display: grid;
+    gap: clamp(28px, 4vw, 40px);
+    margin-bottom: clamp(48px, 7vw, 88px);
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .odo-txt {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 12px clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .odo-txt h3 {
+    font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .odo-txt .cuerpo {
+    color: var(--muted);
+    max-width: 56ch;
+  }
+  .odo-txt .cuerpo p + p {
+    margin-top: 10px;
+  }
+  .real a {
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .odo-txt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .tambien {
     margin-top: clamp(64px, 9vw, 112px);
     max-width: 760px;
