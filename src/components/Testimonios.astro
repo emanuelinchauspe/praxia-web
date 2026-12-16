@@ -1,0 +1,66 @@
+---
+// Valoraciones de clientes (src/data/testimonios.ts). Con `odontologia` muestra
+// solo las de consultorios odontológicos.
+import { testimonios } from '../data/testimonios';
+
+interface Props {
+  titulo?: string;
+  odontologia?: boolean;
+}
+const { titulo = 'Lo que cuentan quienes ya trabajan con Praxia.', odontologia = false } = Astro.props;
+const lista = odontologia ? testimonios.filter((t) => t.odontologia) : testimonios;
+const idTitulo = odontologia ? 'testimonios-odo-titulo' : 'testimonios-titulo';
+---
+<section class="sec testimonios" id="testimonios" aria-labelledby={idTitulo}>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id={idTitulo}>{titulo}</h2>
+    </div>
+    <ul class="citas">
+      {lista.map((t) => (
+        <li>
+          <figure>
+            <blockquote>
+              <p>{t.cita}</p>
+            </blockquote>
+            <figcaption>{t.firma}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .testimonios {
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+  }
+  .citas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 56px);
+  }
+  figure {
+    padding-left: clamp(16px, 2vw, 24px);
+    border-left: 3px solid var(--spark);
+  }
+  blockquote {
+    margin: 0;
+  }
+  blockquote p {
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+  figcaption {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .citas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
