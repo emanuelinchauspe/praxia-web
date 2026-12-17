@@ -58,7 +58,7 @@ Todo lo que el sitio afirme tiene que existir en la app. Ante la duda, se pregun
 
 - La app real en `app.praxiagestion.com.ar` y capturas en `assets/img/screenshots/`.
 - Video del hero (`assets/video/`) y video de 30 s (en el servidor, fuera de git).
-- Clínicas reales usando Praxia: LAM y A-Mar Salud (kinesiología), MVP (kinesiología y área física), Urrutipi Estética Dental (odontología). Testimonios con permiso para publicar (15/12/2026): Josefina y Hernán de Nexo (odontología), Carola de recepción de MVP y Paulina, psicóloga. Viven en `src/data/testimonios.ts`.
+- Clínicas reales usando Praxia: LAM y A-Mar Salud (kinesiología), MVP (kinesiología y área física), Urrutipi Estética Dental (odontología). Testimonios con permiso para publicar (15/12/2026): Josefina y Hernán de Nexo (odontología), Carola de recepción de MVP y Paulina, psicóloga. El 17/12/2026 se sumó Valentina, de Jacobs Gimenez. Viven en `src/data/testimonios.ts`.
 - No hay todavía: logos de clientes, cifras publicables. No se inventan.
 
 ## Product Principles

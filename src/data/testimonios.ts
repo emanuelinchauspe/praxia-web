@@ -1,6 +1,7 @@
 // Valoraciones reales de clientes, con permiso para publicarlas con su nombre
-// (confirmado por Manu el 15/12/2026). Texto como lo escribió cada uno, con
-// tildes y puntuación corregidas. No se inventan ni se editan para vender más.
+// (confirmado por Manu el 15/12/2026; el de Valentina, el 17/12/2026). Texto como
+// lo escribió cada uno, con tildes y puntuación corregidas (el de Valentina pasa a
+// tercera persona lo que le decía a Ema). No se inventan ni se editan para vender más.
 export interface Testimonio {
   id: string;
   cita: string;
@@ -34,5 +35,11 @@ export const testimonios: Testimonio[] = [
     cita:
       'El uso de Praxia me permitió tener todo en un solo lugar, agenda con los turnos, ficha de pacientes, historias clínicas donde voy cargando todos los avances y una mejor organización financiera porque voy registrando tanto los ingresos como los gastos mensuales. Esta última función me resulta muy útil a la hora de realizar la facturación, porque puedo visualizar toda la información que necesito en una sola pantalla.',
     firma: 'Paulina, psicóloga',
+  },
+  {
+    id: 'valentina-jacobs-gimenez',
+    cita:
+      'Praxia nos ayudó a organizarnos en el consultorio: digitalizamos historias clínicas, planes de tratamiento y presupuestos, y centralizamos todo en un mismo lugar. Adjuntamos radiografías en orden cronológico y tenemos recordatorios de cuándo les tocan los controles a los pacientes. Nos simplificó el día a día y nos ayudó a ordenar las finanzas del consultorio. Estamos contentos con el sistema y con la atención de Ema, súper personalizada, con mucha paciencia y siempre con buena onda. ¡Lo recomendamos!',
+    firma: 'Valentina, Jacobs Gimenez',
   },
 ];
