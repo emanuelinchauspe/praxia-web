@@ -22,7 +22,7 @@ A las 4 y 8 semanas se reordena con las búsquedas reales de Search Console.
 | # | Guía | Búsquedas que apunta | Lleva a |
 |---|------|----------------------|---------|
 | 1 | Recordatorios de turnos por WhatsApp: manual o automático, y cuánto cuesta cada uno | recordatorio de turnos por whatsapp, cómo reducir el ausentismo de pacientes, mensaje recordatorio turno | Inicio, precios |
-| 2 | Cómo liquidar los honorarios de los profesionales de una clínica | liquidación de honorarios profesionales, porcentaje odontólogo clínica, cómo pagar a los profesionales | Inicio (caja y liquidación) |
+| 2 | Cómo liquidar los honorarios de los profesionales de una clínica (publicada 17/12/2026) | liquidación de honorarios profesionales, porcentaje odontólogo clínica, cómo pagar a los profesionales | Inicio (caja y liquidación) |
 | 3 | Cambiar de KinesioPlus a otro sistema: qué datos se pasan y cuánto tarda | alternativa a kinesioplus, exportar datos kinesioplus, sistema para kinesiología | Kinesiología |
 | 4 | Cómo organizar los tratamientos FKT: sesiones, cupo por horario y obra social | sistema turnos kinesiología, planilla sesiones fkt, cupo pacientes kinesiología | Kinesiología |
 

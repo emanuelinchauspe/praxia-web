@@ -24,6 +24,16 @@ export const guias: GuiaMeta[] = [
     actualizada: '2026-12-15',
     minutos: 7,
   },
+  {
+    slug: 'liquidacion-de-honorarios-profesionales',
+    titulo: 'Cómo liquidar los honorarios de los profesionales de una clínica',
+    corto: 'Liquidación de honorarios profesionales',
+    descripcion:
+      'Liquidar por lo cobrado o por prestación realizada, qué porcentaje se lleva cada profesional (general, por obra social o fijo), qué tiene que mostrar la liquidación y los errores más comunes.',
+    publicada: '2026-12-17',
+    actualizada: '2026-12-17',
+    minutos: 7,
+  },
 ];
 
 export const guiaUrl = (slug: string) => `guia-${slug}.html`;
