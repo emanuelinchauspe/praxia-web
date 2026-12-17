@@ -1,0 +1,136 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Captura from '../components/Captura.astro';
+---
+<Guia slug="liquidacion-de-honorarios-profesionales">
+  <p class="lede">
+    En una clínica con varios profesionales, fin de mes trae la misma pregunta: cuánto le corresponde a cada uno. Si la
+    respuesta sale de un cuaderno, de los mensajes de WhatsApp y de una planilla, alguien termina cobrando de más, de
+    menos o tarde. La liquidación de honorarios no es difícil, pero hay que decidir tres cosas antes y no cambiarlas a
+    mitad de mes.
+  </p>
+
+  <h2>Primero: ¿se liquida lo cobrado o lo atendido?</h2>
+  <p>
+    Es la decisión más importante, porque define quién se queda con el riesgo de que el paciente no pague.
+  </p>
+  <table class="comparar">
+    <thead>
+      <tr><th scope="col">Forma</th><th scope="col">Qué entra en la liquidación</th><th scope="col">Quién carga la deuda del paciente</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Por lo cobrado</th>
+        <td data-col="Qué entra en la liquidación">Lo que pagaron los pacientes del profesional en el período.</td>
+        <td data-col="Quién carga la deuda del paciente">El profesional: si el paciente debe, él cobra cuando el paciente pague.</td>
+      </tr>
+      <tr>
+        <th scope="row">Por prestación realizada</th>
+        <td data-col="Qué entra en la liquidación">Lo que atendió en el período, cada sesión o prestación registrada, la haya pagado o no el paciente.</td>
+        <td data-col="Quién carga la deuda del paciente">La clínica: le paga al profesional y después le cobra al paciente.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Por lo cobrado es lo más común en consultorios donde cada profesional maneja a sus pacientes. Por prestación
+    realizada conviene cuando la clínica cobra todo y los profesionales solo atienden: el profesional sabe que lo que
+    hizo se le paga, y la cobranza queda en manos de la administración.
+  </p>
+  <p>
+    Hay un caso intermedio que conviene tener en cuenta: las cuotas mensuales (un gimnasio, un tratamiento que se paga
+    por mes). Aunque la clínica liquide por prestación, esas suelen liquidarse recién cuando el paciente las paga.
+  </p>
+
+  <h2>Segundo: qué porcentaje se lleva cada uno</h2>
+  <p>
+    No hay un porcentaje estándar: se acuerda entre la clínica y cada profesional, y depende de quién pone el sillón o
+    la camilla, los materiales, la recepción y los pacientes. Lo que sí conviene es dejarlo por escrito y tener en
+    cuenta tres niveles:
+  </p>
+  <ul>
+    <li><strong>Un porcentaje general por profesional.</strong> Es el que se usa si no hay nada más específico.</li>
+    <li><strong>Un porcentaje por obra social.</strong> Muchas obras sociales pagan menos que el particular, y es habitual que ahí el reparto sea distinto.</li>
+    <li><strong>Un porcentaje fijo por prestación.</strong> Para casos puntuales: un bono que va entero al profesional, o una práctica con un material caro que paga la clínica.</li>
+  </ul>
+  <p>Con números de ejemplo, un profesional que se lleva el 50 % del particular y el 40 % de una obra social:</p>
+  <div class="cuenta">
+    <p>Particulares: $ 800.000 × 50 % = $ 400.000.</p>
+    <p>Obra social: $ 300.000 × 40 % = $ 120.000.</p>
+    <p>Liquidación del mes: <span class="num">$ 520.000 para el profesional</span> y <span class="num">$ 580.000 para la clínica</span>.</p>
+  </div>
+  <p class="nota">
+    Si el porcentaje cambia, el cambio corre para adelante. Lo ya liquidado no se recalcula: cada cobro o prestación
+    se liquida al porcentaje que tenía cuando se registró.
+  </p>
+
+  <h2>Tercero: qué tiene que mostrar la liquidación</h2>
+  <p>
+    Un número solo («este mes son $ 520.000») genera desconfianza aunque esté bien. La liquidación tiene que poder
+    revisarse línea por línea:
+  </p>
+  <ul>
+    <li><strong>Paciente, fecha y prestación</strong> de cada ítem, con la obra social si corresponde.</li>
+    <li><strong>El monto, la parte del profesional y la parte de la clínica</strong> de cada línea, y los totales.</li>
+    <li><strong>El período</strong> que cubre, con fecha de inicio y de fin.</li>
+    <li><strong>Cómo se le pagó</strong>: efectivo, transferencia u otro medio, y la fecha.</li>
+  </ul>
+  <p>
+    Y lo que se le paga al profesional tiene que salir de la caja como un gasto (honorarios). Si no, la caja del mes
+    muestra más plata de la que la clínica realmente tiene.
+  </p>
+
+  <h2>Los errores que más se repiten</h2>
+  <ul>
+    <li><strong>Liquidar dos veces lo mismo.</strong> Pasa cuando los períodos se pisan o cuando se liquida «a cuenta». Cada cobro o prestación tiene que quedar marcado como liquidado.</li>
+    <li><strong>Olvidar lo que se cargó tarde.</strong> Un pago que se registró el 3 con fecha del 28 del mes anterior queda afuera si nadie lo busca. Lo pendiente de períodos anteriores tiene que aparecer en la próxima liquidación.</li>
+    <li><strong>Cambiar el porcentaje y recalcular todo.</strong> Termina en discusiones sobre meses ya cerrados.</li>
+    <li><strong>No dejar elegir.</strong> A veces una prestación está en discusión (un trabajo que hay que rehacer, un pago que se va a devolver). Tiene que poder quedar afuera de esta liquidación y pasar a la próxima.</li>
+  </ul>
+
+  <h2>Cómo se hace en Praxia</h2>
+  <p>
+    La forma de liquidar se elige una vez para toda la clínica, en Configuración → Liquidación a profesionales: por lo
+    cobrado o por prestación realizada. Si se cambia, corre desde ese día y nada se liquida dos veces. En la ficha de
+    cada profesional se carga su comisión general y, si hace falta, un porcentaje distinto por obra social. En la
+    liquidación por prestación, cada prestación del catálogo puede llevar su porcentaje fijo y la opción «Liquidar al
+    cobrarse» para las cuotas mensuales.
+  </p>
+  <p>A fin de mes, en Caja → Liquidaciones:</p>
+  <ol>
+    <li>Elegís el profesional y el período (desde y hasta).</li>
+    <li>Praxia muestra lo pendiente de liquidar, lo que le toca al profesional y lo que queda para la clínica. Si hay algo de períodos anteriores cargado después, aparece incluido y avisado.</li>
+    <li>Con «Ver detalle y elegir» destildás lo que no quieras liquidar ahora: queda pendiente para la próxima.</li>
+    <li>Elegís el método de pago y tocás «Generar liquidación». Lo del profesional queda registrado como egreso de caja (Honorarios).</li>
+  </ol>
+  <figure>
+    <Captura
+      id="liquidaciones"
+      alt="Pestaña Liquidaciones de la caja de Praxia con el detalle de una liquidación: paciente, fecha, prestación, monto, parte del profesional y parte de la clínica, y el botón Descargar recibo con detalle."
+      recorte={0.65}
+    />
+    <figcaption>El detalle de una liquidación en Praxia, por paciente y prestación, con el recibo listo para descargar.</figcaption>
+  </figure>
+  <p>
+    Desde el historial se descarga el recibo en PDF, con o sin el detalle por paciente, para mandárselo al profesional.
+    Si una liquidación se hizo mal, se borra: lo que cubría vuelve a quedar pendiente y su egreso sale de la caja. Para
+    ponerse al día con meses que ya se pagaron antes de usar Praxia está la opción «Ya se le pagó por fuera de
+    Praxia», que marca todo como liquidado sin tocar la caja.
+  </p>
+  <p>
+    Quién puede liquidar se decide con un permiso: el administrador siempre, y recepción solo si se lo das. Si la
+    clínica trabaja con administración centralizada, cada profesional ve en la Caja y en la ficha solo lo que le toca
+    de cada prestación, no lo que pagó el paciente.
+  </p>
+
+  <h2>En resumen</h2>
+  <ul>
+    <li>Decidí si liquidás lo cobrado o lo atendido, y no lo cambies a mitad de mes.</li>
+    <li>Dejá por escrito el porcentaje general, el de cada obra social y las excepciones.</li>
+    <li>Entregá la liquidación con el detalle por paciente y registrá el pago como gasto de la caja.</li>
+  </ul>
+  <p>
+    La liquidación viene en todos los planes de Praxia, sin módulos aparte: mirá los <a href="precios.html">precios</a>,
+    cómo se conecta con la <a href="./#como-funciona">agenda y la caja</a>, o cómo bajar el ausentismo con los
+    <a href="guia-recordatorios-de-turnos-por-whatsapp.html">recordatorios de turnos por WhatsApp</a>.
+  </p>
+</Guia>
