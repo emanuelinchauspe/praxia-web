@@ -41,5 +41,6 @@ export const testimonios: Testimonio[] = [
     cita:
       'Praxia nos ayudó a organizarnos en el consultorio: digitalizamos historias clínicas, planes de tratamiento y presupuestos, y centralizamos todo en un mismo lugar. Adjuntamos radiografías en orden cronológico y tenemos recordatorios de cuándo les tocan los controles a los pacientes. Nos simplificó el día a día y nos ayudó a ordenar las finanzas del consultorio. Estamos contentos con el sistema y con la atención de Ema, súper personalizada, con mucha paciencia y siempre con buena onda. ¡Lo recomendamos!',
     firma: 'Valentina, Jacobs Gimenez',
+    odontologia: true,
   },
 ];
