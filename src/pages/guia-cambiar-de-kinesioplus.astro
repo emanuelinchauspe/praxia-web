@@ -1,0 +1,133 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Captura from '../components/Captura.astro';
+---
+<Guia slug="cambiar-de-kinesioplus">
+  <p class="lede">
+    Lo que frena a un centro de kinesiología para cambiar de sistema casi nunca es el sistema nuevo: es el miedo a
+    perder lo que ya está cargado. Años de pacientes, tratamientos a mitad de camino y una agenda llena para las
+    próximas semanas. La buena noticia es que KinesioPlus guarda todo en un solo archivo, y de ese archivo se puede
+    sacar casi todo.
+  </p>
+
+  <h2>Dónde guarda KinesioPlus tus datos</h2>
+  <p>
+    KinesioPlus es un programa que se instala en la computadora, y guarda pacientes, turnos y tratamientos en un archivo
+    de base de datos llamado <strong>base.dat</strong>. Al lado suele haber otro con el mismo nombre terminado en
+    <strong>.ldb</strong>: ese no sirve, es solo un candado que el programa pone mientras está abierto.
+  </p>
+  <p>
+    Para pasar los datos a otro sistema se necesita una copia de base.dat hecha <strong>con KinesioPlus cerrado en todas
+    las computadoras</strong> de la clínica. Si alguien lo deja abierto en recepción, la copia puede salir a medio
+    escribir. No hace falta exportar nada desde el programa ni pasar planillas a mano: con esa copia alcanza.
+  </p>
+  <p class="nota">
+    Esa copia tiene datos de salud de todos tus pacientes. Mandala por un medio privado y solo a quien va a hacer la
+    migración, nunca por un grupo de WhatsApp.
+  </p>
+
+  <h2>Qué datos se pasan</h2>
+  <table class="comparar">
+    <thead>
+      <tr><th scope="col">Dato</th><th scope="col">Qué pasa con él</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Pacientes</th>
+        <td data-col="Qué pasa con él">Nombre, DNI, fecha de nacimiento, teléfono, dirección, obra social y número de afiliado. Las observaciones de la ficha y su número de ficha quedan en las notas del paciente.</td>
+      </tr>
+      <tr>
+        <th scope="row">Profesional</th>
+        <td data-col="Qué pasa con él">Cada paciente queda con el profesional de su último turno, así cada uno encuentra a los suyos desde el primer día.</td>
+      </tr>
+      <tr>
+        <th scope="row">Tratamientos en curso</th>
+        <td data-col="Qué pasa con él">Los ciclos de sesiones autorizadas que todavía no terminaron, con las sesiones ya hechas. El paciente que iba por la 6 de 10 sigue en la 7.</td>
+      </tr>
+      <tr>
+        <th scope="row">Turnos</th>
+        <td data-col="Qué pasa con él">La agenda desde la fecha que se elija, con varios pacientes en el mismo horario como en KinesioPlus.</td>
+      </tr>
+      <tr>
+        <th scope="row">Cobros viejos</th>
+        <td data-col="Qué pasa con él">No se pasan: lo cobrado en KinesioPlus ya está cobrado. Las sesiones viejas entran sin generar deuda ni honorarios para liquidar.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Un detalle de cómo se cuentan las sesiones: en KinesioPlus, lo atendido y el «ausente sin aviso» consumen una sesión
+    del tratamiento; el «ausente con aviso» no, porque se reprograma. La migración respeta esa regla, así que el número de
+    sesión de cada paciente sale igual que el que tenías.
+  </p>
+
+  <h2>Lo que hay que revisar antes</h2>
+  <p>
+    Todas las bases de datos con años de uso tienen fichas raras. No es un problema de KinesioPlus: es lo que pasa
+    cuando recepción carga rápido con el paciente adelante. Antes de importar, esos casos se separan en una planilla
+    aparte para que la clínica decida qué hacer con cada uno:
+  </p>
+  <ul>
+    <li><strong>Pacientes sin DNI</strong>, o con un «0» para poder guardar la ficha.</li>
+    <li><strong>Un mismo DNI en personas distintas</strong>, casi siempre un error de tipeo o el DNI de la madre cargado en la ficha del hijo.</li>
+    <li><strong>Fichas sin nombre o sin apellido.</strong></li>
+    <li><strong>Pacientes que nunca tuvieron un turno</strong>, porque no hay forma de saber qué profesional los atiende.</li>
+  </ul>
+  <p>
+    Lo que sí se arregla solo: la misma persona cargada dos veces con el mismo DNI y apellido se une en una sola ficha, y
+    los nombres en mayúsculas («GOMEZ») pasan a escribirse normal («Gomez»).
+  </p>
+
+  <h2>Cuánto tarda</h2>
+  <p>
+    La parte técnica es lo de menos: leer el archivo e importar es lo más rápido. Lo que marca los tiempos es la
+    clínica, en estos pasos:
+  </p>
+  <ol>
+    <li><strong>La copia de base.dat.</strong> Un rato, a la hora en que nadie está usando el programa.</li>
+    <li><strong>La lista de profesionales.</strong> En KinesioPlus es común tener una agenda por esquema de días («Laura LMV», «Laura 2»). Hay que decir a qué profesional real corresponde cada una.</li>
+    <li><strong>La planilla de casos a revisar.</strong> Es lo único que lleva trabajo de la clínica, y depende de cuántas fichas raras haya. Se puede ir corrigiendo de a poco.</li>
+    <li><strong>El ensayo.</strong> Primero se hace una pasada de prueba que no guarda nada y muestra qué va a entrar. Recién cuando el resumen cierra, se importa de verdad.</li>
+  </ol>
+  <p>
+    Mientras tanto, la clínica sigue trabajando con KinesioPlus como siempre. Por eso conviene elegir un día de cambio
+    tranquilo, por ejemplo un lunes o el comienzo de mes, y no la semana de un feriado largo.
+  </p>
+
+  <h2>El día del cambio</h2>
+  <p>
+    Entre el primer import y el día en que se deja de usar KinesioPlus pasan días, y en esos días se siguen dando turnos.
+    Para no cargar nada dos veces, con una copia nueva de base.dat se pone al día lo que ya estaba importado: los turnos
+    que pasaron a atendido o ausente, los que se cancelaron o cambiaron de horario, y los turnos nuevos. Lo que la clínica
+    ya haya cargado a mano en Praxia no se duplica.
+  </p>
+  <figure>
+    <Captura
+      id="kine-fkt"
+      alt="Tratamiento de FKT en la ficha de Praxia: 6 de 20 sesiones atendidas, días y horario, valor por sesión, diagnóstico, objetivo y las próximas sesiones con Reprogramar."
+      recorte={1}
+    />
+    <figcaption>Un tratamiento en Praxia: las sesiones hechas, las que faltan y los próximos turnos. Así queda cada tratamiento migrado.</figcaption>
+  </figure>
+  <p>Tres cosas que ayudan a que la primera semana sea tranquila:</p>
+  <ul>
+    <li><strong>No borres KinesioPlus enseguida.</strong> Dejalo instalado unos meses para consultar algo viejo si hace falta, pero sin cargar nada nuevo ahí.</li>
+    <li><strong>Que recepción practique antes.</strong> Dar un turno, pasar un paciente a atendido y cobrar una sesión, en el sistema nuevo, antes del lunes.</li>
+    <li><strong>Revisá la agenda del primer día</strong> contra la de KinesioPlus. Si un turno no está, es más fácil encontrarlo esa mañana que cuando el paciente ya está en la puerta.</li>
+  </ul>
+
+  <h2>Qué mirar en el sistema nuevo</h2>
+  <p>
+    Pasar los datos sirve de poco si el sistema nuevo no trabaja como un centro de kinesiología. Antes de elegir,
+    fijate que tenga:
+  </p>
+  <ul>
+    <li><strong>Cupo por horario</strong>: varios pacientes con el mismo profesional a la misma hora, y un tope que no se pueda pasar.</li>
+    <li><strong>Tratamientos con sesiones numeradas</strong>, que muestren en qué sesión va cada paciente y cuántas le quedan.</li>
+    <li><strong>Ausentes y feriados resueltos</strong>: reprogramar sin perder la cuenta de sesiones.</li>
+    <li><strong>Honorarios</strong> calculados a partir de lo atendido, por profesional. Lo explicamos en la guía de <a href="guia-liquidacion-de-honorarios-profesionales.html">liquidación de honorarios</a>.</li>
+  </ul>
+  <p>
+    En Praxia la migración desde KinesioPlus la hacemos nosotros y está incluida en todos los planes, sin costo aparte.
+    Mirá cómo funciona Praxia para <a href="kinesiologia.html">kinesiología</a> y los <a href="precios.html">precios</a>.
+  </p>
+</Guia>

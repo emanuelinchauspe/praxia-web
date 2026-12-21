@@ -21,6 +21,7 @@ const tambien = [
   {
     t: 'Venís de KinesioPlus',
     d: 'Migramos tus pacientes, los tratamientos con sus sesiones y los turnos. El primer día abrís Praxia y la agenda ya está.',
+    link: { href: 'guia-cambiar-de-kinesioplus.html', texto: 'Qué datos se pasan y cuánto tarda' },
   },
 ];
 ---
@@ -106,7 +107,7 @@ const tambien = [
         {tambien.map((x) => (
           <div>
             <dt>{x.t}</dt>
-            <dd>{x.d}</dd>
+            <dd>{x.d}{'link' in x && x.link && <> <a href={x.link.href}>{x.link.texto}</a>.</>}</dd>
           </div>
         ))}
       </dl>
