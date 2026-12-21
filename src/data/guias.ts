@@ -34,6 +34,16 @@ export const guias: GuiaMeta[] = [
     actualizada: '2026-12-17',
     minutos: 7,
   },
+  {
+    slug: 'cambiar-de-kinesioplus',
+    titulo: 'Cambiar de KinesioPlus a otro sistema: qué datos se pasan y cuánto tarda',
+    corto: 'Cambiar de KinesioPlus a otro sistema',
+    descripcion:
+      'Dónde guarda KinesioPlus tus datos, qué se pasa a un sistema nuevo (pacientes, tratamientos con sus sesiones y turnos), qué hay que revisar antes y cómo hacer el día del cambio sin perder turnos.',
+    publicada: '2026-12-21',
+    actualizada: '2026-12-21',
+    minutos: 6,
+  },
 ];
 
 export const guiaUrl = (slug: string) => `guia-${slug}.html`;
