@@ -44,6 +44,16 @@ export const guias: GuiaMeta[] = [
     actualizada: '2026-12-21',
     minutos: 6,
   },
+  {
+    slug: 'organizar-tratamientos-fkt',
+    titulo: 'Cómo organizar los tratamientos FKT: sesiones, cupo por horario y obra social',
+    corto: 'Cómo organizar los tratamientos FKT',
+    descripcion:
+      'Qué anotar de cada tratamiento de kinesiología, cómo agendar la serie de sesiones, calcular el cupo por horario, resolver las faltas y qué hacer cuando la obra social autoriza otra cantidad.',
+    publicada: '2026-12-24',
+    actualizada: '2026-12-24',
+    minutos: 7,
+  },
 ];
 
 export const guiaUrl = (slug: string) => `guia-${slug}.html`;

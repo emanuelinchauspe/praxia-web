@@ -1,0 +1,167 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Captura from '../components/Captura.astro';
+import SerieFkt from '../components/SerieFkt.astro';
+---
+<Guia slug="organizar-tratamientos-fkt">
+  <p class="lede">
+    Un tratamiento de FKT son diez turnos, no uno. Hay que saber en qué sesión va cada paciente, cuántos entran a la
+    misma hora y qué autorizó la obra social. Cuando esas tres cosas viven en lugares distintos (la agenda, un cuaderno
+    y la orden en una carpeta), tarde o temprano se atiende una sesión de más o queda una sin cobrar.
+  </p>
+
+  <h2>Qué anotar de cada tratamiento</h2>
+  <p>
+    Lo primero es tratar al ciclo de sesiones como una unidad, con sus propios datos, y no como turnos sueltos del
+    paciente. Sirve igual si lo llevás en una planilla o en un sistema:
+  </p>
+  <table class="comparar">
+    <thead>
+      <tr><th scope="col">Dato</th><th scope="col">Para qué sirve</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Diagnóstico y objetivo</th>
+        <td data-col="Para qué sirve">Que cualquier kinesiólogo que lo atienda sepa qué se está tratando. Escribí siempre igual la misma condición: después vas a poder contar cuántas lumbalgias atendés.</td>
+      </tr>
+      <tr>
+        <th scope="row">Sesiones autorizadas</th>
+        <td data-col="Para qué sirve">Es el tope. Va la cantidad que autorizó la obra social, que puede no ser la que pidió el médico.</td>
+      </tr>
+      <tr>
+        <th scope="row">Días y horario</th>
+        <td data-col="Para qué sirve">Con eso se agendan todas las sesiones juntas y el paciente se va sabiendo cuándo termina.</td>
+      </tr>
+      <tr>
+        <th scope="row">Cobertura y valor</th>
+        <td data-col="Para qué sirve">Cuánto vale cada sesión y quién la paga: el paciente, la obra social o una parte cada uno.</td>
+      </tr>
+      <tr>
+        <th scope="row">Estado de cada sesión</th>
+        <td data-col="Para qué sirve">Pendiente, atendida, ausente o reprogramada, con su fecha. De acá sale en qué número va.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    En una planilla, usá una fila por sesión y no una por paciente. Con una fila por paciente y diez columnas de fechas,
+    la primera reprogramación ya no tiene dónde anotarse.
+  </p>
+
+  <h2>Agendá la serie entera el primer día</h2>
+  <p>
+    Dar los turnos de a uno, al terminar cada sesión, tiene dos problemas: el horario que el paciente usa siempre puede
+    estar ocupado la semana siguiente, y nadie sabe cuánto lugar queda en la agenda del mes. Si agendás la serie
+    completa, el lugar está reservado desde el principio. Para saber cuánto dura:
+  </p>
+  <div class="cuenta">
+    <p>10 sesiones ÷ 2 por semana = <span class="num">5 semanas</span>. Con 3 por semana, algo más de <span class="num">3 semanas</span>. Cada feriado que cae en esos días corre el final una sesión.</p>
+  </div>
+  <figure>
+    <SerieFkt />
+    <figcaption>Ejemplo de una serie de diez sesiones, martes y jueves a las 9. El feriado del 8 de diciembre se saltea y la serie termina el 5 de enero.</figcaption>
+  </figure>
+  <p>
+    En Praxia cargás la cantidad de sesiones, la fecha de inicio y el horario, y se crea un turno por cada sesión en los
+    días de atención del profesional. Si un día el paciente viene a otra hora, se puede poner un horario distinto según
+    el día. Los feriados que la clínica tiene cargados y las ausencias del profesional se saltean.
+  </p>
+
+  <h2>Definí el cupo por horario</h2>
+  <p>
+    En kinesiología es normal atender a varios pacientes a la misma hora. El cupo es cuántos puede tener cada
+    kinesiólogo a la vez, y conviene fijarlo antes de llenar la agenda, mirando las camillas, los equipos y cuánta
+    atención directa necesita cada paciente. Después sirve para saber cuántos tratamientos entran:
+  </p>
+  <div class="cuenta">
+    <p>Cupo 4 × 4 horas por día × 5 días = <span class="num">80 sesiones de una hora por semana</span>.</p>
+    <p>Con pacientes que vienen dos veces por semana, son <span class="num">40 tratamientos en curso</span> por kinesiólogo.</p>
+  </div>
+  <p>
+    Lo que más confunde es mezclar turnos de media hora y de una hora. Lo que cuenta es cuántos pacientes hay
+    <strong>al mismo tiempo</strong>, no cuántos turnos tocan ese horario. Por ejemplo, con cupo 3: si hay dos pacientes de
+    9:00 a 9:30 y otros dos de 9:30 a 10:00, un turno de 9:00 a 10:00 entra, porque nunca va a haber más de tres juntos.
+    Sumando los turnos a ojo daría cinco, y le dirías que no a un paciente teniendo lugar.
+  </p>
+  <figure>
+    <Captura
+      id="kine-agenda"
+      alt="Agenda semanal de un centro de kinesiología en Praxia: cada media hora muestra cuántos pacientes tiene cada profesional."
+    />
+    <figcaption>La semana en Praxia, con tres kinesiólogos: cada celda dice cuántos pacientes hay a esa hora.</figcaption>
+  </figure>
+  <p>
+    Praxia hace esa cuenta sola y no deja dar un turno que pase el cupo. Si necesitás una excepción, como una evaluación
+    corta, se puede crear un tipo de turno que no ocupe cupo.
+  </p>
+
+  <h2>Qué hacer cuando el paciente falta</h2>
+  <p>
+    Poné una regla y que recepción la aplique siempre igual. Primero se marca la falta, para que quede registrada, y
+    recién después se decide si esa sesión se recupera. Si se recupera, hay dos caminos:
+  </p>
+  <ul>
+    <li><strong>Al final del tratamiento</strong>: se agrega una sesión después de la última, en los días de siempre. Es lo más simple y no mueve nada de lo ya agendado.</li>
+    <li><strong>En otra fecha</strong>: cuando no conviene cortar el ritmo, se busca un lugar esa misma semana.</li>
+  </ul>
+  <p>
+    El error típico es contar dos veces: la falta y su reemplazo, y que un tratamiento de 10 termine en 11 o 12. En
+    Praxia, al marcar ausente una sesión se puede reprogramar de las dos formas, y las sesiones se vuelven a numerar por
+    fecha: la reemplazada queda en el historial sin número y el total sigue siendo el autorizado.
+  </p>
+  <p>
+    Si el paciente deja de venir, no dejes sus turnos ocupando lugar. Cerrá el tratamiento, liberá las sesiones que
+    faltaban y conservá las hechas. En Praxia es <strong>Interrumpir tratamiento</strong>, y se puede anotar el motivo.
+  </p>
+
+  <h2>Obra social: cuando autoriza otra cantidad</h2>
+  <p>
+    El médico pide diez y la obra social autoriza siete. Si nadie corrige la agenda, las últimas tres se atienden sin que
+    esté claro quién las paga. Tres costumbres evitan casi todos esos casos:
+  </p>
+  <ol>
+    <li><strong>Corregí la cantidad el mismo día</strong> en que llega la autorización, y sacá de la agenda las sesiones que sobran.</li>
+    <li><strong>Avisale al paciente antes de la última autorizada</strong>, así llega a tiempo con una orden nueva o decide si sigue como particular.</li>
+    <li><strong>Tené una lista de valores por obra social</strong>, con lo que cobra la clínica y lo que le toca al kinesiólogo. Que nadie tenga que acordarse.</li>
+  </ol>
+  <p>
+    En Praxia lo primero es <strong>Cambiar cantidad de sesiones</strong>: si bajás de diez a siete, te muestra qué fechas
+    se quitan antes de guardar; si subís, agrega las nuevas al final. Los valores se cargan una vez por obra social, y
+    puede haber más de uno para la misma (por ejemplo, con copago). Cada sesión toma el suyo al marcarla atendida, o
+    queda sin cargo para el paciente si la obra social la liquida por fuera.
+  </p>
+  <figure>
+    <Captura
+      id="kine-fkt"
+      alt="Tratamiento de FKT en la ficha de Praxia: 6 de 20 sesiones atendidas, días y horario, valor por sesión, diagnóstico, objetivo y las próximas sesiones con Reprogramar."
+      recorte={1}
+    />
+    <figcaption>Un tratamiento en Praxia: cuántas sesiones van, el valor de cada una y las próximas fechas.</figcaption>
+  </figure>
+  <p class="nota">
+    Cada obra social tiene sus reglas sobre faltas, plazos y papeles, y cambian. Confirmalas con cada una: Praxia lleva la
+    cuenta de las sesiones, pero no tramita la autorización.
+  </p>
+
+  <h2>Un control de diez minutos por semana</h2>
+  <p>Con lo anterior ordenado, alcanza con mirar cuatro cosas una vez por semana:</p>
+  <ul>
+    <li><strong>Sesiones pasadas sin marcar.</strong> Si nadie puso si el paciente vino, la cuenta está mal y esa sesión no se cobró.</li>
+    <li><strong>Tratamientos por terminar.</strong> A quien le quedan una o dos sesiones hay que preguntarle si sigue.</li>
+    <li><strong>Ausentes sin reprogramar.</strong> Son los pacientes que están por abandonar.</li>
+    <li><strong>Horarios completos y horarios vacíos</strong> de la semana que viene, para ofrecer los segundos.</li>
+  </ul>
+
+  <h2>¿Planilla o sistema?</h2>
+  <p>
+    Con un kinesiólogo y pocos tratamientos a la vez, una planilla bien armada alcanza. Deja de alcanzar cuando hay varios
+    profesionales, cupo compartido y reprogramaciones todos los días, porque cada cambio hay que hacerlo en la agenda, en
+    la cuenta de sesiones y en el cobro. También se complica a fin de mes: lo que gana cada kinesiólogo sale de las
+    sesiones atendidas, como contamos en la guía de
+    <a href="guia-liquidacion-de-honorarios-profesionales.html">liquidación de honorarios</a>.
+  </p>
+  <p>
+    Mirá cómo trabaja Praxia para <a href="kinesiologia.html">kinesiología</a> y los
+    <a href="precios.html">precios</a>. Si hoy usás KinesioPlus, los tratamientos en curso
+    <a href="guia-cambiar-de-kinesioplus.html">se pasan con sus sesiones hechas</a>.
+  </p>
+</Guia>
