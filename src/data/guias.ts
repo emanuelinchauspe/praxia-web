@@ -54,6 +54,16 @@ export const guias: GuiaMeta[] = [
     actualizada: '2026-12-24',
     minutos: 7,
   },
+  {
+    slug: 'odontograma-digital',
+    titulo: 'Odontograma digital: qué tiene que tener para usarlo todos los días',
+    corto: 'Odontograma digital: qué tiene que tener',
+    descripcion:
+      'Qué mirar en un odontograma digital antes de elegirlo: caras y colores, versiones por fecha, dentición mixta, periodontograma con comparación y paso al presupuesto. Con seis preguntas para la demo.',
+    publicada: '2026-12-28',
+    actualizada: '2026-12-28',
+    minutos: 7,
+  },
 ];
 
 export const guiaUrl = (slug: string) => `guia-${slug}.html`;

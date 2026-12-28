@@ -1,0 +1,176 @@
+---
+import Guia from '../layouts/Guia.astro';
+import Captura from '../components/Captura.astro';
+import OdontogramaMixto from '../components/OdontogramaMixto.astro';
+---
+<Guia slug="odontograma-digital">
+  <p class="lede">
+    Casi todos los sistemas para odontólogos dicen que tienen odontograma. La diferencia se nota con el uso: cuando
+    querés saber cómo estaba una pieza hace un año, cuando llega un chico de ocho o cuando hay que pasar lo que
+    encontraste a un presupuesto. Esto es lo que conviene mirar antes de elegir uno.
+  </p>
+
+  <h2>Lo que tiene que tener, en una lista</h2>
+  <table class="comparar">
+    <thead>
+      <tr><th scope="col">Qué</th><th scope="col">Por qué importa</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Pieza y cara</th>
+        <td data-col="Por qué importa">Una caries está en una cara, no «en la 36». Sin las cinco caras, el dibujo no alcanza para planificar.</td>
+      </tr>
+      <tr>
+        <th scope="row">Realizado y a realizar</th>
+        <td data-col="Por qué importa">Son dos preguntas distintas: qué tiene hecho el paciente y qué le falta. Se tienen que distinguir de un vistazo.</td>
+      </tr>
+      <tr>
+        <th scope="row">Historial por fecha</th>
+        <td data-col="Por qué importa">Si cada cambio pisa al anterior, perdés cómo llegó el paciente.</td>
+      </tr>
+      <tr>
+        <th scope="row">Dentición mixta</th>
+        <td data-col="Por qué importa">Un chico tiene piezas de leche y permanentes a la vez. Con una ficha de adulto o una infantil, siempre falta algo.</td>
+      </tr>
+      <tr>
+        <th scope="row">Periodontograma aparte</th>
+        <td data-col="Por qué importa">El sondaje son números por sitio, y no entran en el dibujo de caras.</td>
+      </tr>
+      <tr>
+        <th scope="row">Conexión con el presupuesto</th>
+        <td data-col="Por qué importa">Lo que quedó a realizar se presupuesta sin volver a escribir las piezas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Por pieza y por cara, con números FDI</h2>
+  <p>
+    La numeración FDI, la de dos dígitos, es la que se usa en la Argentina: el primero es el cuadrante y el segundo, la
+    posición desde la línea media. Las permanentes van de la 11 a la 48 y las de leche, de la 51 a la 85. En cada pieza
+    se marcan cinco caras: mesial, distal, oclusal, vestibular y palatina o lingual.
+  </p>
+  <p>
+    Además de las caras, hace falta un estado para la pieza entera: ausente, corona, endodoncia, implante, extracción,
+    prótesis. Y un lugar para una nota, porque siempre hay algo que no entra en un símbolo.
+  </p>
+  <figure>
+    <Captura
+      id="odontograma"
+      alt="Odontograma en Praxia: selector de versión por fecha, dentición permanente, mixta o temporaria, herramientas para marcar caras y piezas, y la ficha dental con marcas en rojo y azul."
+      recorte={1.05}
+    />
+    <figcaption>El odontograma en Praxia. Elegís una herramienta y marcás varias piezas seguidas. Tocá la imagen para verla entera.</figcaption>
+  </figure>
+
+  <h2>Rojo y azul: que todos lean lo mismo</h2>
+  <p>
+    Praxia usa <strong>rojo para lo realizado y azul para lo que hay que hacer</strong>. No todas las fichas usan los
+    colores igual, y ahí está el riesgo: si en el consultorio hay dos criterios, alguien puede leer como pendiente un
+    arreglo que ya está hecho. Antes de cargar el primer paciente:
+  </p>
+  <ul>
+    <li><strong>Fijate qué significa cada color</strong> en el sistema y que la referencia esté a la vista, al lado del dibujo.</li>
+    <li><strong>Avisales a todos los profesionales</strong>, sobre todo si vienen de una ficha en papel con otro criterio.</li>
+    <li><strong>Revisá qué pide cada obra social</strong> en su propia ficha, que puede ser distinto de lo que usás adentro.</li>
+  </ul>
+
+  <h2>Una versión por fecha, no un dibujo que se pisa</h2>
+  <p>
+    En papel, el odontograma se corrige encima y al año nadie sabe qué estaba desde el principio. En un sistema debería
+    pasar lo contrario: cada vez que guardás, queda una foto con fecha y la anterior no se toca. Sirve para mostrarle
+    al paciente cuánto avanzó, para retomar un tratamiento que quedó por la mitad y para saber cómo llegó a la primera
+    consulta.
+  </p>
+  <p>
+    En Praxia el botón es <strong>Guardar nueva versión</strong>, y se le puede poner una nota. Las versiones anteriores
+    se eligen por fecha y son de solo lectura: se edita siempre la última.
+  </p>
+
+  <h2>Dentición mixta: la prueba más rápida</h2>
+  <p>
+    Si atendés chicos, pedí que te muestren un paciente de ocho años. Con una ficha de 32 piezas no hay dónde anotar las
+    de leche, y con una de 20 no hay dónde anotar los primeros molares permanentes. Hacen falta las dos juntas:
+  </p>
+  <div class="cuenta">
+    <p>32 permanentes + 20 de leche = <span class="num">52 piezas</span>, en cuatro filas.</p>
+  </div>
+  <figure>
+    <OdontogramaMixto />
+    <figcaption>Ejemplo de dentición mixta con los textos y los símbolos de Praxia: las permanentes afuera y las de leche en el medio.</figcaption>
+  </figure>
+  <p>
+    En Praxia, al elegir la dentición mixta, las permanentes entran como «sin erupcionar» y las vas marcando a medida que
+    salen. Cuando registrás que salió una, te propone marcar ausente la de leche que reemplaza. La dentición se puede
+    cambiar después sin empezar de nuevo, y si el cambio saca piezas con algo anotado, avisa cuáles son.
+  </p>
+
+  <h2>Periodontograma: números por sitio y comparación</h2>
+  <p>
+    El periodontograma registra seis sitios por pieza, tres por vestibular y tres por palatino o lingual. En una boca
+    completa, solo con la profundidad de sondaje y el nivel de inserción:
+  </p>
+  <div class="cuenta">
+    <p>32 piezas × 6 sitios = <span class="num">192 sitios</span> × 2 medidas = <span class="num">384 números</span> por control.</p>
+  </div>
+  <p>Con esa cantidad, dos cosas deciden si se usa o se abandona:</p>
+  <ul>
+    <li><strong>Cuánto tarda la carga.</strong> El cursor tiene que pasar solo al sitio siguiente, sin mouse. Y lo que se puede calcular no se carga: el margen gingival sale de las otras dos medidas.</li>
+    <li><strong>Que compare con el control anterior.</strong> Un número suelto dice poco. Lo que querés ver es qué bolsas se redujeron y cuáles aumentaron desde la última vez.</li>
+  </ul>
+  <figure>
+    <Captura
+      id="periodontograma"
+      alt="Periodontograma en Praxia: resumen del control, comparación con el control anterior con las bolsas que se redujeron y la grilla del maxilar superior."
+      recorte={1.1}
+    />
+    <figcaption>Un control comparado con el anterior: el sangrado bajó del 10 % al 1 %. Paciente de demostración.</figcaption>
+  </figure>
+  <p>
+    Praxia sigue la ficha de la SAP: además del sondaje y la inserción, lleva sangrado, supuración, biofilm, movilidad,
+    furcación, encía queratinizada y pronóstico de cada pieza. En cada control nuevo, las piezas ausentes y los
+    implantes ya vienen marcados del anterior.
+  </p>
+
+  <h2>Cargar con los guantes puestos</h2>
+  <p>
+    El odontograma se llena mientras mirás la boca, y ahí no hay una mano libre. Las opciones son que un asistente anote
+    lo que vas diciendo, cargarlo de memoria al terminar o dictarlo. La segunda es la que más errores trae.
+  </p>
+  <p>
+    Si el sistema tiene dictado, fijate que te muestre lo que entendió <strong>antes</strong> de guardarlo. En Praxia
+    decís, por ejemplo, «16 caries ocluso distal, 26 con corona, 46 ausente», y aparece la lista de cambios para que
+    destildes lo que no va. El periodontograma se dicta por cuadrante. El dictado usa PraxIA, que en los tres planes
+    viene con una cantidad de usos por mes.
+  </p>
+
+  <h2>Del odontograma al presupuesto</h2>
+  <p>
+    Lo que quedó en azul es, en la práctica, el plan de tratamiento. Si para presupuestarlo hay que abrir otra pantalla y
+    escribir las piezas de memoria, alguna se pierde. En Praxia, al cargar una prestación en el presupuesto aparecen las
+    piezas que están a realizar en el último odontograma, con el motivo, y se suman con un toque.
+  </p>
+  <p>
+    También conviene poder sacarlo del sistema. El odontograma y el periodontograma se exportan en PDF dentro del
+    informe del paciente, para una derivación o para quien pide una copia.
+  </p>
+
+  <h2>Seis preguntas para hacer en una demo</h2>
+  <ol>
+    <li>¿Puedo ver el odontograma de este paciente como estaba hace seis meses?</li>
+    <li>¿Cómo cargo a un chico de ocho años?</li>
+    <li>¿Qué significa cada color?</li>
+    <li>¿Cuántos toques hacen falta para marcar cinco piezas ausentes?</li>
+    <li>¿El periodontograma compara dos controles?</li>
+    <li>¿Lo que está a realizar pasa al presupuesto?</li>
+  </ol>
+  <p>
+    Pedí que te lo muestren funcionando, no en una lista de funciones. Si atendés solo adultos y no hacés periodoncia,
+    la segunda y la quinta te pueden dar igual; la primera, no.
+  </p>
+  <p>
+    En la página de <a href="odontologia.html">odontología</a> hay un odontograma para tocar, y en
+    <a href="precios.html">precios</a>, lo que cuesta cada plan: el odontograma y el periodontograma vienen en los tres.
+    Si trabajan varios profesionales, seguí con la guía de
+    <a href="guia-liquidacion-de-honorarios-profesionales.html">liquidación de honorarios</a>.
+  </p>
+</Guia>

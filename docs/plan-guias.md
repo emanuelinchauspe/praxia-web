@@ -31,7 +31,7 @@ A las 4 y 8 semanas se reordena con las búsquedas reales de Search Console.
 | # | Guía | Búsquedas | Lleva a |
 |---|------|-----------|---------|
 | 5 | Facturación electrónica ARCA para consultorios y profesionales de la salud | factura electrónica arca odontólogo, monotributo profesional de la salud factura | Precios |
-| 6 | Odontograma digital: qué tiene que tener (dentición mixta, periodontograma) | odontograma digital, odontograma online, periodontograma | Odontología |
+| 6 | Odontograma digital: qué tiene que tener (dentición mixta, periodontograma) (publicada 28/12/2026) | odontograma digital, odontograma online, periodontograma | Odontología |
 | 7 | Historia clínica electrónica en un consultorio chico: qué pide la ley | historia clínica electrónica ley 26.529, historia clínica digital consultorio | Seguridad |
 | 8 | Turnos online para el consultorio: cómo dejar que el paciente reserve solo | turnos online consultorio, agenda online odontólogo | Precios (Autoagenda) |
 | 9 | Presupuesto odontológico en cuotas: cómo armarlo y cobrarlo | presupuesto odontológico, financiar tratamiento dental en cuotas | Odontología |
